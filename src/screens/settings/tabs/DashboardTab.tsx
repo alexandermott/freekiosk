@@ -13,13 +13,13 @@ import {
   DashboardTile,
   DashboardIconSize,
   DASHBOARD_ICON_SIZES,
-  DEFAULT_DASHBOARD_ICON_SIZE,
 } from '../../../types/dashboard';
 import { getTileColor, MATERIAL_PALETTE } from '../../../utils/dashboardColors';
 import { StorageService } from '../../../utils/storage';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import { useTranslation } from 'react-i18next';
 import { hasUsableHost } from '../../../utils/urlInput';
+import { DEFAULT_SETTINGS as DEFAULTS } from '../../../config/defaults';
 
 interface DashboardTabProps {
   dashboardModeEnabled: boolean;
@@ -44,7 +44,7 @@ const DashboardTab: React.FC<DashboardTabProps> = ({ dashboardModeEnabled }) => 
   const [editIconMode, setEditIconMode] = useState<DashboardTile['iconMode']>('favicon');
   const [editIconValue, setEditIconValue] = useState('');
   const [editIconColor, setEditIconColor] = useState<string | undefined>(undefined);
-  const [iconSize, setIconSize] = useState<DashboardIconSize>(DEFAULT_DASHBOARD_ICON_SIZE);
+  const [iconSize, setIconSize] = useState<DashboardIconSize>(DEFAULTS.dashboardIconSize);
   const [navAutoHide, setNavAutoHide] = useState(false);
   const [navAutoHideSeconds, setNavAutoHideSeconds] = useState(4);
   const [swipeBetweenTiles, setSwipeBetweenTiles] = useState(false);

@@ -29,7 +29,6 @@ import { ScheduledEvent, getActiveEvent } from '../types/planner';
 import {
   DashboardTile,
   DashboardIconSize,
-  DEFAULT_DASHBOARD_ICON_SIZE,
   parseDashboardIconSize,
 } from '../types/dashboard';
 import DashboardGrid from '../components/DashboardGrid';
@@ -44,6 +43,7 @@ import { revokeSettingsAccess } from '../utils/authState';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import { CloudSyncService, CONFIG_UPDATED_EVENT, FORCE_UNENROLL_EVENT } from '../utils/CloudSyncService';
 import { CLOUD_ENABLED } from '../config/features';
+import { DEFAULT_SETTINGS as DEFAULTS } from '../config/defaults';
 
 const { HttpServerModule } = NativeModules;
 
@@ -285,7 +285,7 @@ const KioskScreen: React.FC<KioskScreenProps> = ({ navigation }) => {
   // Dashboard states
   const [dashboardModeEnabled, setDashboardModeEnabled] = useState<boolean>(false);
   const [dashboardTiles, setDashboardTiles] = useState<DashboardTile[]>([]);
-  const [dashboardIconSize, setDashboardIconSize] = useState<DashboardIconSize>(DEFAULT_DASHBOARD_ICON_SIZE);
+  const [dashboardIconSize, setDashboardIconSize] = useState<DashboardIconSize>(DEFAULTS.dashboardIconSize);
   const [dashboardShowGrid, setDashboardShowGrid] = useState<boolean>(true);
   // Dashboard nav auto-hide: on a tile page the nav bar is hidden until a two-finger
   // swipe down, then shown as an overlay (no reflow) and hidden again after N s.

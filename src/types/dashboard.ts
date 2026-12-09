@@ -12,6 +12,10 @@ export interface DashboardTile {
 export type DashboardIconSize = 'small' | 'medium' | 'large' | 'xlarge';
 
 export const DASHBOARD_ICON_SIZES: DashboardIconSize[] = ['small', 'medium', 'large', 'xlarge'];
+
+// NOTE: DEFAULT_DASHBOARD_ICON_SIZE is not used anywhere except DEFAULT_SETTINGS.dashboardIconSize
+//       in /config/defaults to avoid circular import; all former references to DASHBOARD_ICON_SIZE
+//       have been changed to DEFAULT_SETTINGS.dashboardIconSize for consistency.
 export const DEFAULT_DASHBOARD_ICON_SIZE: DashboardIconSize = 'medium';
 
 export interface DashboardIconMetrics {

@@ -13,11 +13,11 @@ import {
   DashboardTile,
   DashboardIconSize,
   DASHBOARD_ICON_METRICS,
-  DEFAULT_DASHBOARD_ICON_SIZE,
   DashboardIconMetrics,
 } from '../types/dashboard';
 import { getTileColor } from '../utils/dashboardColors';
 import { useTranslation } from 'react-i18next';
+import { DEFAULT_SETTINGS as DEFAULTS } from '../config/defaults';
 
 interface DashboardGridProps {
   tiles: DashboardTile[];
@@ -74,11 +74,11 @@ const DashboardGrid: React.FC<DashboardGridProps> = ({
   tiles,
   onTilePress,
   onUserInteraction,
-  iconSize = DEFAULT_DASHBOARD_ICON_SIZE,
+  iconSize = DEFAULTS.dashboardIconSize,
 }) => {
   const { t } = useTranslation();
   const { width } = useWindowDimensions();
-  const m = DASHBOARD_ICON_METRICS[iconSize] ?? DASHBOARD_ICON_METRICS[DEFAULT_DASHBOARD_ICON_SIZE];
+  const m = DASHBOARD_ICON_METRICS[iconSize] ?? DASHBOARD_ICON_METRICS[DEFAULTS.dashboardIconSize];
   const numColumns = Math.max(1, Math.floor(width / (m.tileWidth + TILE_GAP)));
   const tileStyle = useMemo(() => ({ width: m.tileWidth }), [m.tileWidth]);
   const labelStyle = useMemo(
