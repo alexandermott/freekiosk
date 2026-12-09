@@ -4,7 +4,7 @@ import { BlockingRegion } from '../types/blockingOverlay';
 import { ScreenScheduleRule } from '../types/screenScheduler';
 import { DashboardTile, DashboardIconSize, DEFAULT_DASHBOARD_ICON_SIZE } from '../types/dashboard';
 import { MediaItem, MediaFitMode } from '../types/mediaPlayer';
-import { defaultMediaCacheEnabled, defaultMediaUnattended } from '../utils/MediaCache';
+// import { defaultMediaCacheEnabled, defaultMediaUnattended } from '../utils/MediaCache';
 
 // TODO: make sure applied when reset settings
 
@@ -45,7 +45,6 @@ export interface Settings {
   externalAppPackage: string | null; // KEYS.EXTERNAL_APP_PACKAGE
   externalAppMode: 'single' | 'multi'; // KEYS.EXTERNAL_APP_MODE
   // KEYS.MULTI_APP_APPEARANCE: StorageService getter does straight getItem() call to AsyncStorage, no fallback
-
   autoRelaunchApp: boolean; // KEYS.AUTO_RELAUNCH_APP
   overlayButtonVisible: boolean; // KEYS.OVERLAY_BUTTON_VISIBLE
   overlayButtonPosition: 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'; // KEYS.OVERLAY_BUTTON_POSITION
@@ -64,7 +63,7 @@ export interface Settings {
   backButtonMode: 'test' | 'timer' | 'immediate'; // KEYS.BACK_BUTTON_MODE; no explicit check for 'immediate' in KioskScreen.tsx
   backButtonTimerDelay: number; // KEYS.BACK_BUTTON_TIMER_DELAY
   keyboardMode: 'default' | 'force_numeric' | 'smart'; // KEYS.KEYBOARD_MODE
-  ScreenOrientation: 'auto' | 'portrait' | 'landscape' | 'reverse_portrait' | 'reverse_landscape'; // KEYS.SCREEN_ORIENTATION
+  screenOrientation: 'auto' | 'portrait' | 'landscape' | 'reverse_portrait' | 'reverse_landscape'; // KEYS.SCREEN_ORIENTATION
   // PIN Mode
   pinMode: 'numeric' | 'alphanumeric'; // KEYS.PIN_MODE
   // URL Rotation
@@ -167,7 +166,7 @@ export interface Settings {
   // WebView Zoom Level
   webviewZoomLevel: number; // KEYS.WEBVIEW_ZOOM_LEVEL
   // WebView Zoom Mode ('standard' = CSS zoom | 'fit' = viewport reflow, #188)
-  webviewZoomMode: 'standard'; // KEYS.WEBVIEW_ZOOM_MODE
+  webviewZoomMode: 'standard' | 'fit'; // KEYS.WEBVIEW_ZOOM_MODE; getWebviewZoomMode() can return any string, but these are the only two known modes
   disableUserZoom: boolean; // KEYS.DISABLE_USER_ZOOM
   // Custom User Agent
   customUserAgent: string; // KEYS.CUSTOM_USER_AGENT
@@ -212,8 +211,8 @@ export interface Settings {
   mediaPlayerTransition: boolean; // KEYS.MEDIA_PLAYER_TRANSITION
   mediaPlayerTransitionDuration: number; // KEYS.MEDIA_PLAYER_TRANSITION_DURATION
   mediaPlayerMute: boolean; // KEYS.MEDIA_PLAYER_MUTE
-  mediaPlayerCache: boolean; // KEYS.MEDIA_PLAYER_CACHE
-  mediaPlayerUnattended: boolean; // KEYS.MEDIA_PLAYER_UNATTENDED
+  // KEYS.MEDIA_PLAYER_CACHE; defaultMediaCacheEnabled()
+  // KEYS.MEDIA_PLAYER_UNATTENDED; defaultMediaUnattended()
   // KEYS.MEDIA_PLAYER_CACHE_LIMIT_MB: no StorageService getter or setter
   // Legacy screensaver keys for backward compatibility
   screensaverDelay: number; // KEYS.SCREENSAVER_DELAY
@@ -328,8 +327,8 @@ export const DEFAULT_SETTINGS: Settings = {
   mediaPlayerTransition: true, 
   mediaPlayerTransitionDuration: 500, // milliseconds
   mediaPlayerMute: false, 
-  mediaPlayerCache: defaultMediaCacheEnabled(), 
-  mediaPlayerUnattended: defaultMediaUnattended(), 
+  // KEYS.MEDIA_PLAYER_CACHE; defaultMediaCacheEnabled()
+  // KEYS.MEDIA_PLAYER_UNATTENDED; defaultMediaUnattended()
   // KEYS.MEDIA_PLAYER_CACHE_LIMIT_MB; no StorageService getter
 
   /** App exclusive options **/
@@ -371,7 +370,9 @@ export const DEFAULT_SETTINGS: Settings = {
   // Screensaver
   screensaverEnabled: false, 
   screensaverInactivityEnabled: true, 
-  screensaverInactivityDelay: 60000, // milliseconds
+  // NOTE: ternary in StorageService.getScreensaverInactivityDelay() returned 60000, but catch block returned 600000,
+  //       kept 60000 and updated catch block to match StorageService.exportConfig()
+  screensaverInactivityDelay: 600000, // milliseconds
   screensaverMotionEnabled: false, 
   screensaverMotionSensitivity: 'medium', // 'low' | 'medium' | 'high'
   screensaverMotionDelay: 30000, // milliseconds
@@ -385,6 +386,8 @@ export const DEFAULT_SETTINGS: Settings = {
   screensaverKeepExternalApp: false, 
   screensaverFadeSeconds: 0, // seconds
   // Legacy screensaver keys for backward compatibility
+  // NOTE: ternary in StorageService.getScreensaverDelay() returned 60000, but catch block returned 600000,
+  //       kept 60000 and updated catch block to match StorageService.exportConfig()
   screensaverDelay: 60000, // milliseconds
   motionDetectionEnabled: false, 
   motionSensitivity: 'medium', // 'low' | 'medium' | 'high'
@@ -419,7 +422,7 @@ export const DEFAULT_SETTINGS: Settings = {
   pausePageWhenScreenOff: false,
   intercomMode: false, 
   // Screen Orientation
-  ScreenOrientation: 'auto', // 'auto' | 'portrait' | 'landscape' | 'reverse_portrait' | 'reverse_landscape'
+  screenOrientation: 'auto', // 'auto' | 'portrait' | 'landscape' | 'reverse_portrait' | 'reverse_landscape'
   // Keyboard Mode
   keyboardMode: 'default', // 'default' | 'force_numeric' | 'smart'
 

@@ -5,13 +5,13 @@ import { ScreenScheduleRule } from '../types/screenScheduler';
 import {
   DashboardTile,
   DashboardIconSize,
-  DEFAULT_DASHBOARD_ICON_SIZE,
   parseDashboardIconSize,
 } from '../types/dashboard';
 import { ManagedApp } from '../types/managedApps';
 import { MultiAppAppearance, normalizeMultiAppAppearance, parseMultiAppAppearance } from '../types/multiAppAppearance';
 import { MediaItem, MediaFitMode } from '../types/mediaPlayer';
 import { saveSecureApiKey, getSecureApiKey, clearSecureApiKey, clearSecureMqttPassword } from './secureStorage';
+import { DEFAULT_SETTINGS as DEFAULTS } from '../config/defaults'
 
 export const KEYS = {
   URL: '@kiosk_url',
@@ -321,7 +321,7 @@ export const StorageService = {
       return url;
     } catch (error) {
       console.error('Error getting URL:', error);
-      return null;
+      return DEFAULTS.url; //null;
     }
   },
 
@@ -340,7 +340,7 @@ export const StorageService = {
       return pin;
     } catch (error) {
       console.error('Error getting PIN:', error);
-      return null;
+      return DEFAULTS.pin; //null;
     }
   },
 
@@ -356,10 +356,10 @@ export const StorageService = {
   getHideErrorUrl: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.HIDE_ERROR_URL);
-      return value ? JSON.parse(value) : false;
+      return value ? JSON.parse(value) : DEFAULTS.hideErrorUrl; //false;
     } catch (error) {
       console.error('Error getting hide error URL:', error);
-      return false;
+      return DEFAULTS.hideErrorUrl; //false;
     }
   },
 
@@ -374,10 +374,10 @@ export const StorageService = {
   getAlwaysLoadFromNetwork: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.ALWAYS_LOAD_FROM_NETWORK);
-      return value ? JSON.parse(value) : false;
+      return value ? JSON.parse(value) : DEFAULTS.alwaysLoadFromNetwork; //false;
     } catch (error) {
       console.error('Error getting always load from network:', error);
-      return false;
+      return DEFAULTS.alwaysLoadFromNetwork; //false;
     }
   },
 
@@ -392,10 +392,10 @@ export const StorageService = {
   getAutoReload: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.AUTO_RELOAD);
-      return value ? JSON.parse(value) : false;
+      return value ? JSON.parse(value) : DEFAULTS.autoReload; //false;
     } catch (error) {
       console.error('Error getting auto reload:', error);
-      return false;
+      return DEFAULTS.autoReload; //false;
     }
   },
 
@@ -412,10 +412,10 @@ export const StorageService = {
     try {
       const value = await AsyncStorage.getItem(KEYS.KIOSK_ENABLED);
       // Par défaut FALSE (kiosk activé si null)
-      return value === null ? false : JSON.parse(value);
+      return value === null ? DEFAULTS.kioskEnabled : JSON.parse(value); //false
     } catch (error) {
       console.error('Error getting kiosk enabled:', error);
-      return false; // Default OFF
+      return DEFAULTS.kioskEnabled; //false; // Default OFF
     }
   },
 
@@ -431,10 +431,10 @@ export const StorageService = {
   getAutoLaunch: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.AUTO_LAUNCH);
-      return value ? JSON.parse(value) : false;
+      return value ? JSON.parse(value) : DEFAULTS.autoLaunch; //false;
     } catch (error) {
       console.error('Error getting auto launch:', error);
-      return false;
+      return DEFAULTS.autoLaunch; //false;
     }
   },
 
@@ -450,10 +450,10 @@ export const StorageService = {
   getScreenLockCompat: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.SCREEN_LOCK_COMPAT);
-      return value ? JSON.parse(value) : false;
+      return value ? JSON.parse(value) : DEFAULTS.screenLockCompat; //false;
     } catch (error) {
       console.error('Error getting screen lock compatibility:', error);
-      return false;
+      return DEFAULTS.screenLockCompat; //false;
     }
   },
 
@@ -470,10 +470,10 @@ export const StorageService = {
   getAllowRemoteScreenshot: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.ALLOW_REMOTE_SCREENSHOT);
-      return value ? JSON.parse(value) : false;
+      return value ? JSON.parse(value) : DEFAULTS.allowRemoteScreenshot; //false;
     } catch (error) {
       console.error('Error getting allow remote screenshot:', error);
-      return false;
+      return DEFAULTS.allowRemoteScreenshot; //false;
     }
   },
 
@@ -490,10 +490,10 @@ export const StorageService = {
   getAllowHardwareScreenshot: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.ALLOW_HARDWARE_SCREENSHOT);
-      return value ? JSON.parse(value) : false;
+      return value ? JSON.parse(value) : DEFAULTS.allowHardwareScreenshot; //false;
     } catch (error) {
       console.error('Error getting allow hardware screenshot:', error);
-      return false;
+      return DEFAULTS.allowHardwareScreenshot; //false;
     }
   },
 
@@ -520,20 +520,20 @@ export const StorageService = {
   getAllowNfcTags: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.ALLOW_NFC_TAGS);
-      return value ? JSON.parse(value) : false;
+      return value ? JSON.parse(value) : DEFAULTS.allowNfcTags; //false;
     } catch (error) {
       console.error('Error getting allow NFC tags:', error);
-      return false;
+      return DEFAULTS.allowNfcTags; //false;
     }
   },
 
   getAllowUsbDebugDialog: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.ALLOW_USB_DEBUG_DIALOG);
-      return value ? JSON.parse(value) : false;
+      return value ? JSON.parse(value) : DEFAULTS.allowUsbDebugDialog; //false;
     } catch (error) {
       console.error('Error getting allow USB debugging dialog:', error);
-      return false;
+      return DEFAULTS.allowUsbDebugDialog; //false;
     }
   },
 
@@ -549,10 +549,10 @@ export const StorageService = {
   getDefaultLauncher: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.DEFAULT_LAUNCHER);
-      return value ? JSON.parse(value) : false;
+      return value ? JSON.parse(value) : DEFAULTS.defaultLauncher; //false;
     } catch (error) {
       console.error('Error getting default launcher:', error);
-      return false;
+      return DEFAULTS.defaultLauncher; //false;
     }
   },
 
@@ -568,10 +568,10 @@ export const StorageService = {
   getIntercomMode: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.INTERCOM_MODE);
-      return value ? JSON.parse(value) : false;
+      return value ? JSON.parse(value) : DEFAULTS.intercomMode; //false;
     } catch (error) {
       console.error('Error getting intercom mode:', error);
-      return false;
+      return DEFAULTS.intercomMode; //false;
     }
   },
 
@@ -814,10 +814,10 @@ export const StorageService = {
     try {
       const value = await AsyncStorage.getItem(KEYS.SCREENSAVER_ENABLED);
       // Par défaut FALSE si clé absente
-      return value === null ? false : JSON.parse(value);
+      return value === null ? DEFAULTS.screensaverEnabled : JSON.parse(value); //false
     } catch (error) {
       console.error('Error getting screensaver enabled:', error);
-      return false;
+      return DEFAULTS.screensaverEnabled; //false;
     }
   },
 
@@ -833,10 +833,12 @@ export const StorageService = {
     try {
       const value = await AsyncStorage.getItem(KEYS.SCREENSAVER_DELAY);
       // Par défaut 600000 ms (10 minutes) si clé absente
-      return value === null ? 60000 : JSON.parse(value);
+      return value === null ? DEFAULTS.screensaverDelay : JSON.parse(value); //60000
     } catch (error) {
       console.error('Error getting screensaver delay:', error);
-      return 600000;
+      // NOTE: was 600000; changed to 60000 in DEFAULTS to match exportConfig()
+      //       and missing key check above
+      return DEFAULTS.screensaverDelay;
     }
   },
 
@@ -853,10 +855,10 @@ export const StorageService = {
     try {
       const value = await AsyncStorage.getItem(KEYS.DEFAULT_BRIGHTNESS);
       // Par défaut 0.5 (50%) si clé absente
-      return value === null ? 0.5 : JSON.parse(value);
+      return value === null ? DEFAULTS.defaultBrightness : JSON.parse(value); //0.5
     } catch (error) {
       console.error('Error getting default brightness:', error);
-      return 0.5;
+      return DEFAULTS.defaultBrightness; //0.5;
     }
   },
 
@@ -872,10 +874,10 @@ export const StorageService = {
   getMotionDetectionEnabled: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.MOTION_DETECTION_ENABLED);
-      return value === null ? false : JSON.parse(value);
+      return value === null ? DEFAULTS.motionDetectionEnabled : JSON.parse(value); //false
     } catch (error) {
       console.error('Error getting motion detection enabled:', error);
-      return false;
+      return DEFAULTS.motionDetectionEnabled; //false;
     }
   },
 
@@ -890,10 +892,10 @@ export const StorageService = {
   getMotionSensitivity: async (): Promise<string> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.MOTION_SENSITIVITY);
-      return value === null ? 'medium' : value;
+      return value === null ? DEFAULTS.motionSensitivity : value; //'medium'
     } catch (error) {
       console.error('Error getting motion sensitivity:', error);
-      return 'medium';
+      return DEFAULTS.motionSensitivity; //'medium';
     }
   },
 
@@ -909,10 +911,10 @@ export const StorageService = {
     try {
       const value = await AsyncStorage.getItem(KEYS.MOTION_DELAY);
       // Par défaut 30000 ms (30 secondes) si clé absente
-      return value === null ? 30000 : JSON.parse(value);
+      return value === null ? DEFAULTS.motionDelay : JSON.parse(value); //30000
     } catch (error) {
       console.error('Error getting motion delay:', error);
-      return 30000;
+      return DEFAULTS.motionDelay; //30000;
     }
   },
 
@@ -929,10 +931,10 @@ export const StorageService = {
     try {
       const value = await AsyncStorage.getItem(KEYS.MOTION_CAMERA_POSITION);
       // Default 'front' = comportement actuel si clé absente
-      return (value as 'front' | 'back') || 'front';
+      return (value as 'front' | 'back') || DEFAULTS.motionCameraPosition; //'front'
     } catch (error) {
       console.error('Error getting motion camera position:', error);
-      return 'front'; // Fallback = comportement actuel
+      return DEFAULTS.motionCameraPosition; //'front'; // Fallback = comportement actuel
     }
   },
 
@@ -948,10 +950,10 @@ export const StorageService = {
   getScreensaverInactivityEnabled: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.SCREENSAVER_INACTIVITY_ENABLED);
-      return value === null ? true : JSON.parse(value); // Par défaut ON
+      return value === null ? DEFAULTS.screensaverInactivityEnabled : JSON.parse(value); //true // Par défaut ON
     } catch (error) {
       console.error('Error getting screensaver inactivity enabled:', error);
-      return true;
+      return DEFAULTS.screensaverInactivityEnabled; //true;
     }
   },
 
@@ -966,10 +968,10 @@ export const StorageService = {
   getScreensaverInactivityDelay: async (): Promise<number> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.SCREENSAVER_INACTIVITY_DELAY);
-      return value === null ? 600000 : JSON.parse(value); // Par défaut 10 minutes
+      return value === null ? DEFAULTS.screensaverInactivityDelay : JSON.parse(value); //600000 // Par défaut 10 minutes
     } catch (error) {
       console.error('Error getting screensaver inactivity delay:', error);
-      return 600000;
+      return DEFAULTS.screensaverInactivityDelay //600000;
     }
   },
 
@@ -984,10 +986,10 @@ export const StorageService = {
   getScreensaverMotionEnabled: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.SCREENSAVER_MOTION_ENABLED);
-      return value === null ? false : JSON.parse(value); // Par défaut OFF
+      return value === null ? DEFAULTS.screensaverMotionEnabled : JSON.parse(value); //false // Par défaut OFF
     } catch (error) {
       console.error('Error getting screensaver motion enabled:', error);
-      return false;
+      return DEFAULTS.screensaverMotionEnabled; //false;
     }
   },
 
@@ -1002,10 +1004,10 @@ export const StorageService = {
   getScreensaverMotionSensitivity: async (): Promise<string> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.SCREENSAVER_MOTION_SENSITIVITY);
-      return value === null ? 'medium' : value;
+      return value === null ? DEFAULTS.screensaverMotionSensitivity : value; //'medium'
     } catch (error) {
       console.error('Error getting screensaver motion sensitivity:', error);
-      return 'medium';
+      return DEFAULTS.screensaverMotionSensitivity; //'medium';
     }
   },
 
@@ -1020,10 +1022,10 @@ export const StorageService = {
   getScreensaverMotionDelay: async (): Promise<number> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.SCREENSAVER_MOTION_DELAY);
-      return value === null ? 30000 : JSON.parse(value); // Par défaut 30 secondes
+      return value === null ? DEFAULTS.screensaverMotionDelay : JSON.parse(value); //30000 // Par défaut 30 secondes
     } catch (error) {
       console.error('Error getting screensaver motion delay:', error);
-      return 30000;
+      return DEFAULTS.screensaverMotionDelay; //30000;
     }
   },
 
@@ -1038,10 +1040,10 @@ export const StorageService = {
   getScreensaverProximityEnabled: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.SCREENSAVER_PROXIMITY_ENABLED);
-      return value === null ? false : JSON.parse(value);
+      return value === null ? DEFAULTS.screensaverProximityEnabled : JSON.parse(value); //false
     } catch (error) {
       console.error('Error getting screensaver proximity enabled:', error);
-      return false;
+      return DEFAULTS.screensaverProximityEnabled; //false;
     }
   },
 
@@ -1056,10 +1058,10 @@ export const StorageService = {
   getScreensaverMotionRequireFace: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.SCREENSAVER_MOTION_REQUIRE_FACE);
-      return value === null ? false : JSON.parse(value);
+      return value === null ? DEFAULTS.screensaverMotionRequireFace : JSON.parse(value); //false
     } catch (error) {
       console.error('Error getting screensaver motion require face:', error);
-      return false;
+      return DEFAULTS.screensaverMotionRequireFace; //false;
     }
   },
 
@@ -1074,10 +1076,10 @@ export const StorageService = {
   getScreensaverBrightness: async (): Promise<number> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.SCREENSAVER_BRIGHTNESS);
-      return value === null ? 0 : JSON.parse(value); // Par défaut 0% (black screen)
+      return value === null ? DEFAULTS.screensaverBrightness : JSON.parse(value); //0 // Par défaut 0% (black screen)
     } catch (error) {
       console.error('Error getting screensaver brightness:', error);
-      return 0;
+      return DEFAULTS.screensaverBrightness; //0;
     }
   },
 
@@ -1092,10 +1094,10 @@ export const StorageService = {
   getScreensaverType: async (): Promise<'dim' | 'url' | 'video'> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.SCREENSAVER_TYPE);
-      return (value === 'url' || value === 'video') ? value : 'dim';
+      return (value === 'url' || value === 'video') ? value : DEFAULTS.screensaverType; //'dim'
     } catch (error) {
       console.error('Error getting screensaver type:', error);
-      return 'dim';
+      return DEFAULTS.screensaverType; //'dim';
     }
   },
 
@@ -1110,10 +1112,10 @@ export const StorageService = {
   getScreensaverUrl: async (): Promise<string> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.SCREENSAVER_URL);
-      return value ?? '';
+      return value ?? DEFAULTS.screensaverUrl; //'';
     } catch (error) {
       console.error('Error getting screensaver URL:', error);
-      return '';
+      return DEFAULTS.screensaverUrl; //'';
     }
   },
 
@@ -1128,10 +1130,10 @@ export const StorageService = {
   getScreensaverVideoItems: async <T = unknown>(): Promise<T[]> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.SCREENSAVER_VIDEO_ITEMS);
-      return value === null ? [] : JSON.parse(value);
+      return value === null ? (DEFAULTS.screensaverVideoItems as T[]) : JSON.parse(value); //[]
     } catch (error) {
       console.error('Error getting screensaver video items:', error);
-      return [];
+      return DEFAULTS.screensaverVideoItems as T[]; //[];
     }
   },
 
@@ -1146,10 +1148,10 @@ export const StorageService = {
   getScreensaverVideoLoop: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.SCREENSAVER_VIDEO_LOOP);
-      return value === null ? true : JSON.parse(value);
+      return value === null ? DEFAULTS.screensaverVideoLoop : JSON.parse(value); //true
     } catch (error) {
       console.error('Error getting screensaver video loop:', error);
-      return true;
+      return DEFAULTS.screensaverVideoLoop; //true;
     }
   },
 
@@ -1166,10 +1168,10 @@ export const StorageService = {
   getScreensaverKeepExternalApp: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.SCREENSAVER_KEEP_EXTERNAL_APP);
-      return value === null ? false : JSON.parse(value);
+      return value === null ? DEFAULTS.screensaverKeepExternalApp : JSON.parse(value); //false
     } catch (error) {
       console.error('Error getting screensaver keep-external-app:', error);
-      return false;
+      return DEFAULTS.screensaverKeepExternalApp; //false;
     }
   },
 
@@ -1186,10 +1188,10 @@ export const StorageService = {
   getScreensaverFadeSeconds: async (): Promise<number> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.SCREENSAVER_FADE_SECONDS);
-      return value === null ? 0 : clampScreensaverFadeSeconds(JSON.parse(value));
+      return value === null ? DEFAULTS.screensaverFadeSeconds : clampScreensaverFadeSeconds(JSON.parse(value)); //0
     } catch (error) {
       console.error('Error getting screensaver fade seconds:', error);
-      return 0;
+      return DEFAULTS.screensaverFadeSeconds; //0;
     }
   },
 
@@ -1206,10 +1208,10 @@ export const StorageService = {
     try {
       const value = await AsyncStorage.getItem(KEYS.DISPLAY_MODE);
       if (value === 'external_app' || value === 'media_player') return value;
-      return 'webview'; // Par défaut 'webview'
+      return DEFAULTS.displayMode; //'webview'; // Par défaut 'webview'
     } catch (error) {
       console.error('Error getting display mode:', error);
-      return 'webview';
+      return DEFAULTS.displayMode; //'webview';
     }
   },
 
@@ -1228,7 +1230,7 @@ export const StorageService = {
       return value;
     } catch (error) {
       console.error('Error getting external app package:', error);
-      return null;
+      return DEFAULTS.externalAppPackage; //null;
     }
   },
 
@@ -1244,10 +1246,10 @@ export const StorageService = {
   getExternalAppMode: async (): Promise<'single' | 'multi'> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.EXTERNAL_APP_MODE);
-      return value === 'multi' ? 'multi' : 'single'; // Default 'single' for backward compat
+      return value === 'multi' ? 'multi' : DEFAULTS.externalAppMode; //'single' // Default 'single' for backward compat
     } catch (error) {
       console.error('Error getting external app mode:', error);
-      return 'single';
+      return DEFAULTS.externalAppMode; //'single';
     }
   },
 
@@ -1271,10 +1273,10 @@ export const StorageService = {
   getAutoRelaunchApp: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.AUTO_RELAUNCH_APP);
-      return value === null ? true : JSON.parse(value); // Par défaut true
+      return value === null ? DEFAULTS.autoRelaunchApp : JSON.parse(value); //true // Par défaut true
     } catch (error) {
       console.error('Error getting auto relaunch app:', error);
-      return true;
+      return DEFAULTS.autoRelaunchApp; //true;
     }
   },
 
@@ -1291,7 +1293,7 @@ export const StorageService = {
   getManagedApps: async (): Promise<ManagedApp[]> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.MANAGED_APPS);
-      if (!value) return [];
+      if (!value) return DEFAULTS.managedApps; //[];
       const parsed = JSON.parse(value);
       // Ensure backward compatibility: add missing fields with defaults
       return parsed.map((app: any) => ({
@@ -1304,7 +1306,7 @@ export const StorageService = {
       }));
     } catch (error) {
       console.error('Error getting managed apps:', error);
-      return [];
+      return DEFAULTS.managedApps; //[];
     }
   },
 
@@ -1360,10 +1362,10 @@ export const StorageService = {
   getOverlayButtonVisible: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.OVERLAY_BUTTON_VISIBLE);
-      return value === null ? false : JSON.parse(value); // Par défaut false (invisible)
+      return value === null ? DEFAULTS.overlayButtonVisible : JSON.parse(value); //false // Par défaut false (invisible)
     } catch (error) {
       console.error('Error getting overlay button visible:', error);
-      return false;
+      return DEFAULTS.overlayButtonVisible; //false;
     }
   },
 
@@ -1379,10 +1381,10 @@ export const StorageService = {
   getOverlayButtonPosition: async (): Promise<string> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.OVERLAY_BUTTON_POSITION);
-      return value ?? 'bottom-right'; // Par défaut bottom-right
+      return value ?? DEFAULTS.overlayButtonPosition; //'bottom-right' // Par défaut bottom-right
     } catch (error) {
       console.error('Error getting overlay button position:', error);
-      return 'bottom-right';
+      return DEFAULTS.overlayButtonPosition; //'bottom-right';
     }
   },
 
@@ -1398,10 +1400,10 @@ export const StorageService = {
   getPinMaxAttempts: async (): Promise<number> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.PIN_MAX_ATTEMPTS);
-      return value === null ? 5 : JSON.parse(value); // Par défaut 5
+      return value === null ? DEFAULTS.pinMaxAttempts : JSON.parse(value); //5 // Par défaut 5
     } catch (error) {
       console.error('Error getting PIN max attempts:', error);
-      return 5;
+      return DEFAULTS.pinMaxAttempts; //5;
     }
   },
 
@@ -1417,10 +1419,10 @@ export const StorageService = {
   getPinMode: async (): Promise<'numeric' | 'alphanumeric'> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.PIN_MODE);
-      return (value as 'numeric' | 'alphanumeric') || 'numeric'; // Default: numeric
+      return (value as 'numeric' | 'alphanumeric') || DEFAULTS.pinMode; //'numeric' // Default: numeric
     } catch (error) {
       console.error('Error getting PIN mode:', error);
-      return 'numeric';
+      return DEFAULTS.pinMode; //'numeric';
     }
   },
 
@@ -1436,10 +1438,10 @@ export const StorageService = {
   getStatusBarEnabled: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.STATUS_BAR_ENABLED);
-      return value === null ? false : JSON.parse(value); // Par défaut false (désactivée)
+      return value === null ? DEFAULTS.statusBarEnabled : JSON.parse(value); //false // Par défaut false (désactivée)
     } catch (error) {
       console.error('Error getting status bar enabled:', error);
-      return false;
+      return DEFAULTS.statusBarEnabled; //false;
     }
   },
 
@@ -1455,10 +1457,10 @@ export const StorageService = {
   getStatusBarOnOverlay: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.STATUS_BAR_ON_OVERLAY);
-      return value === null ? true : JSON.parse(value); // Par défaut true (activée)
+      return value === null ? DEFAULTS.statusBarOnOverlay : JSON.parse(value); //true // Par défaut true (activée)
     } catch (error) {
       console.error('Error getting status bar on overlay:', error);
-      return true;
+      return DEFAULTS.statusBarOnOverlay; //true;
     }
   },
 
@@ -1474,10 +1476,10 @@ export const StorageService = {
   getStatusBarOnReturn: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.STATUS_BAR_ON_RETURN);
-      return value === null ? true : JSON.parse(value); // Par défaut true (activée)
+      return value === null ? DEFAULTS.statusBarOnReturn : JSON.parse(value); //true // Par défaut true (activée)
     } catch (error) {
       console.error('Error getting status bar on return:', error);
-      return true;
+      return DEFAULTS.statusBarOnReturn; //true;
     }
   },
 
@@ -1493,10 +1495,10 @@ export const StorageService = {
   getStatusBarShowBattery: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.STATUS_BAR_SHOW_BATTERY);
-      return value === null ? true : JSON.parse(value);
+      return value === null ? DEFAULTS.statusBarShowBattery : JSON.parse(value); //true
     } catch (error) {
       console.error('Error getting status bar show battery:', error);
-      return true;
+      return DEFAULTS.statusBarShowBattery; //true;
     }
   },
 
@@ -1511,10 +1513,10 @@ export const StorageService = {
   getStatusBarShowWifi: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.STATUS_BAR_SHOW_WIFI);
-      return value === null ? true : JSON.parse(value);
+      return value === null ? DEFAULTS.statusBarShowWifi : JSON.parse(value); //true
     } catch (error) {
       console.error('Error getting status bar show wifi:', error);
-      return true;
+      return DEFAULTS.statusBarShowWifi; //true;
     }
   },
 
@@ -1529,10 +1531,10 @@ export const StorageService = {
   getStatusBarShowBluetooth: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.STATUS_BAR_SHOW_BLUETOOTH);
-      return value === null ? true : JSON.parse(value);
+      return value === null ? DEFAULTS.statusBarShowBluetooth : JSON.parse(value); //true
     } catch (error) {
       console.error('Error getting status bar show bluetooth:', error);
-      return true;
+      return DEFAULTS.statusBarShowBluetooth; //true;
     }
   },
 
@@ -1547,10 +1549,10 @@ export const StorageService = {
   getStatusBarShowVolume: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.STATUS_BAR_SHOW_VOLUME);
-      return value === null ? true : JSON.parse(value);
+      return value === null ? DEFAULTS.statusBarShowVolume : JSON.parse(value); //true
     } catch (error) {
       console.error('Error getting status bar show volume:', error);
-      return true;
+      return DEFAULTS.statusBarShowVolume; //true;
     }
   },
 
@@ -1565,10 +1567,10 @@ export const StorageService = {
   getStatusBarShowTime: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.STATUS_BAR_SHOW_TIME);
-      return value === null ? true : JSON.parse(value);
+      return value === null ? DEFAULTS.statusBarShowTime : JSON.parse(value); //true
     } catch (error) {
       console.error('Error getting status bar show time:', error);
-      return true;
+      return DEFAULTS.statusBarShowTime; //true;
     }
   },
 
@@ -1583,10 +1585,10 @@ export const StorageService = {
   getStatusBarTheme: async (): Promise<'dark' | 'light'> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.STATUS_BAR_THEME);
-      return value === 'light' ? 'light' : 'dark';
+      return value === 'light' ? 'light' : DEFAULTS.statusBarTheme; //'dark'
     } catch (error) {
       console.error('Error getting status bar theme:', error);
-      return 'dark';
+      return DEFAULTS.statusBarTheme; //'dark';
     }
   },
 
@@ -1603,7 +1605,7 @@ export const StorageService = {
       return await AsyncStorage.getItem(KEYS.LANGUAGE);
     } catch (error) {
       console.error('Error getting language:', error);
-      return null;
+      return DEFAULTS.language; //null;
     }
   },
 
@@ -1619,10 +1621,10 @@ export const StorageService = {
   getExternalAppTestMode: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.EXTERNAL_APP_TEST_MODE);
-      return value === null ? true : JSON.parse(value); // Par défaut true (activé pour sécurité)
+      return value === null ? DEFAULTS.externalAppTestMode : JSON.parse(value); //true // Par défaut true (activé pour sécurité)
     } catch (error) {
       console.error('Error getting external app test mode:', error);
-      return true;
+      return DEFAULTS.externalAppTestMode; //true;
     }
   },
 
@@ -1637,10 +1639,10 @@ export const StorageService = {
 
   getScreenOrientation: async (): Promise<string> => {
     try {
-      return (await AsyncStorage.getItem(KEYS.SCREEN_ORIENTATION)) || 'auto';
+      return (await AsyncStorage.getItem(KEYS.SCREEN_ORIENTATION)) || DEFAULTS.screenOrientation; //'auto'
     } catch (error) {
       console.error('Error getting screen orientation:', error);
-      return 'auto';
+      return DEFAULTS.screenOrientation; //'auto';
     }
   },
 
@@ -1655,10 +1657,10 @@ export const StorageService = {
   getKeyboardMode: async (): Promise<string> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.KEYBOARD_MODE);
-      return value || 'default'; // default, force_numeric, smart
+      return value || DEFAULTS.keyboardMode; //'default' // default, force_numeric, smart
     } catch (error) {
       console.error('Error getting keyboard mode:', error);
-      return 'default';
+      return DEFAULTS.keyboardMode; //'default';
     }
   },
 
@@ -1674,10 +1676,10 @@ export const StorageService = {
   getBackButtonMode: async (): Promise<string> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.BACK_BUTTON_MODE);
-      return value || 'test'; // Par défaut test (sécurité)
+      return value || DEFAULTS.backButtonMode; //'test' // Par défaut test (sécurité)
     } catch (error) {
       console.error('Error getting back button mode:', error);
-      return 'test';
+      return DEFAULTS.backButtonMode; //'test';
     }
   },
 
@@ -1693,11 +1695,11 @@ export const StorageService = {
   getBackButtonTimerDelay: async (): Promise<number> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.BACK_BUTTON_TIMER_DELAY);
-      const delay = value ? parseInt(value, 10) : 10;
-      return isNaN(delay) ? 10 : Math.max(1, Math.min(3600, delay));
+      const delay = value ? parseInt(value, 10) : DEFAULTS.backButtonTimerDelay; //10
+      return isNaN(delay) ? DEFAULTS.backButtonTimerDelay : Math.max(1, Math.min(3600, delay)); //10
     } catch (error) {
       console.error('Error getting back button timer delay:', error);
-      return 10;
+      return DEFAULTS.backButtonTimerDelay; //10;
     }
   },
 
@@ -1714,10 +1716,10 @@ export const StorageService = {
   getUrlRotationEnabled: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.URL_ROTATION_ENABLED);
-      return value ? JSON.parse(value) : false;
+      return value ? JSON.parse(value) : DEFAULTS.urlRotationEnabled; //false;
     } catch (error) {
       console.error('Error getting URL rotation enabled:', error);
-      return false;
+      return DEFAULTS.urlRotationEnabled; //false;
     }
   },
 
@@ -1732,10 +1734,10 @@ export const StorageService = {
   getUrlRotationList: async (): Promise<string[]> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.URL_ROTATION_LIST);
-      return value ? JSON.parse(value) : [];
+      return value ? JSON.parse(value) : DEFAULTS.urlRotationList; //[];
     } catch (error) {
       console.error('Error getting URL rotation list:', error);
-      return [];
+      return DEFAULTS.urlRotationList; //[];
     }
   },
 
@@ -1750,11 +1752,11 @@ export const StorageService = {
   getUrlRotationInterval: async (): Promise<number> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.URL_ROTATION_INTERVAL);
-      const interval = value ? parseInt(value, 10) : 30;
-      return isNaN(interval) ? 30 : Math.max(5, interval);
+      const interval = value ? parseInt(value, 10) : DEFAULTS.urlRotationInterval; //30
+      return isNaN(interval) ? DEFAULTS.urlRotationInterval : Math.max(5, interval); //30
     } catch (error) {
       console.error('Error getting URL rotation interval:', error);
-      return 30;
+      return DEFAULTS.urlRotationInterval; //30;
     }
   },
 
@@ -1769,10 +1771,10 @@ export const StorageService = {
   getUrlRotationPauseOnTouch: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.URL_ROTATION_PAUSE_ON_TOUCH);
-      return value ? JSON.parse(value) : false;
+      return value ? JSON.parse(value) : DEFAULTS.urlRotationPauseOnTouch; //false;
     } catch (error) {
       console.error('Error getting URL rotation pause on touch:', error);
-      return false;
+      return DEFAULTS.urlRotationPauseOnTouch; //false;
     }
   },
 
@@ -1787,11 +1789,11 @@ export const StorageService = {
   getUrlRotationResumeDelay: async (): Promise<number> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.URL_ROTATION_RESUME_DELAY);
-      const delay = value ? parseInt(value, 10) : 60;
-      return isNaN(delay) ? 60 : Math.max(5, delay);
+      const delay = value ? parseInt(value, 10) : DEFAULTS.urlRotationResumeDelay; //60
+      return isNaN(delay) ? DEFAULTS.urlRotationResumeDelay : Math.max(5, delay); //60
     } catch (error) {
       console.error('Error getting URL rotation resume delay:', error);
-      return 60;
+      return DEFAULTS.urlRotationResumeDelay; //60;
     }
   },
 
@@ -1808,10 +1810,10 @@ export const StorageService = {
   getUrlPlannerEnabled: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.URL_PLANNER_ENABLED);
-      return value ? JSON.parse(value) : false;
+      return value ? JSON.parse(value) : DEFAULTS.urlPlannerEnabled; //false;
     } catch (error) {
       console.error('Error getting URL planner enabled:', error);
-      return false;
+      return DEFAULTS.urlPlannerEnabled; //false;
     }
   },
 
@@ -1826,10 +1828,10 @@ export const StorageService = {
   getUrlPlannerEvents: async (): Promise<any[]> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.URL_PLANNER_EVENTS);
-      return value ? JSON.parse(value) : [];
+      return value ? JSON.parse(value) : DEFAULTS.urlPlannerEvents; //[];
     } catch (error) {
       console.error('Error getting URL planner events:', error);
-      return [];
+      return DEFAULTS.urlPlannerEvents; //[];
     }
   },
 
@@ -1846,10 +1848,10 @@ export const StorageService = {
   getRestApiEnabled: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.REST_API_ENABLED);
-      return value ? JSON.parse(value) : false;
+      return value ? JSON.parse(value) : DEFAULTS.restApiEnabled; //false;
     } catch (error) {
       console.error('Error getting REST API enabled:', error);
-      return false;
+      return DEFAULTS.restApiEnabled; //false;
     }
   },
 
@@ -1864,11 +1866,11 @@ export const StorageService = {
   getRestApiPort: async (): Promise<number> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.REST_API_PORT);
-      const port = value ? parseInt(value, 10) : 8080;
-      return isNaN(port) ? 8080 : port;
+      const port = value ? parseInt(value, 10) : DEFAULTS.restApiPort; //8080
+      return isNaN(port) ? DEFAULTS.restApiPort : port; //8080
     } catch (error) {
       console.error('Error getting REST API port:', error);
-      return 8080;
+      return DEFAULTS.restApiPort; //8080;
     }
   },
 
@@ -1885,7 +1887,7 @@ export const StorageService = {
       return await getSecureApiKey();
     } catch (error) {
       console.error('Error getting REST API key:', error);
-      return '';
+      return DEFAULTS.restApiKey; //'';
     }
   },
 
@@ -1900,10 +1902,10 @@ export const StorageService = {
   getRestApiAllowControl: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.REST_API_ALLOW_CONTROL);
-      return value ? JSON.parse(value) : true;
+      return value ? JSON.parse(value) : DEFAULTS.restApiAllowControl; //true;
     } catch (error) {
       console.error('Error getting REST API allow control:', error);
-      return true;
+      return DEFAULTS.restApiAllowControl; //true;
     }
   },
 
@@ -1919,10 +1921,10 @@ export const StorageService = {
   getCameraStreamEnabled: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.CAMERA_STREAM_ENABLED);
-      return value ? JSON.parse(value) : false;
+      return value ? JSON.parse(value) : DEFAULTS.cameraStreamEnabled; //false;
     } catch (error) {
       console.error('Error getting camera stream enabled:', error);
-      return false;
+      return DEFAULTS.cameraStreamEnabled; //false;
     }
   },
 
@@ -1937,10 +1939,10 @@ export const StorageService = {
   getCameraStreamCamera: async (): Promise<'front' | 'back'> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.CAMERA_STREAM_CAMERA);
-      return value === 'back' ? 'back' : 'front';
+      return value === 'back' ? 'back' : DEFAULTS.cameraStreamCamera; //'front'
     } catch (error) {
       console.error('Error getting camera stream camera:', error);
-      return 'front';
+      return DEFAULTS.cameraStreamCamera; //'front';
     }
   },
 
@@ -1955,11 +1957,11 @@ export const StorageService = {
   getCameraStreamFps: async (): Promise<number> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.CAMERA_STREAM_FPS);
-      const fps = value ? parseInt(value, 10) : 10;
-      return isNaN(fps) ? 10 : Math.min(30, Math.max(1, fps));
+      const fps = value ? parseInt(value, 10) : DEFAULTS.cameraStreamFps; //10
+      return isNaN(fps) ? DEFAULTS.cameraStreamFps : Math.min(30, Math.max(1, fps)); //10
     } catch (error) {
       console.error('Error getting camera stream fps:', error);
-      return 10;
+      return DEFAULTS.cameraStreamFps; //10;
     }
   },
 
@@ -1974,11 +1976,11 @@ export const StorageService = {
   getCameraStreamQuality: async (): Promise<number> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.CAMERA_STREAM_QUALITY);
-      const quality = value ? parseInt(value, 10) : 60;
-      return isNaN(quality) ? 60 : Math.min(100, Math.max(1, quality));
+      const quality = value ? parseInt(value, 10) : DEFAULTS.cameraStreamQuality; //60
+      return isNaN(quality) ? DEFAULTS.cameraStreamQuality : Math.min(100, Math.max(1, quality)); //60
     } catch (error) {
       console.error('Error getting camera stream quality:', error);
-      return 60;
+      return DEFAULTS.cameraStreamQuality; //60;
     }
   },
 
@@ -1993,11 +1995,11 @@ export const StorageService = {
   getCameraStreamWidth: async (): Promise<number> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.CAMERA_STREAM_WIDTH);
-      const width = value ? parseInt(value, 10) : 1280;
-      return isNaN(width) ? 1280 : Math.min(3840, Math.max(160, width));
+      const width = value ? parseInt(value, 10) : DEFAULTS.cameraStreamWidth; //1280
+      return isNaN(width) ? DEFAULTS.cameraStreamWidth : Math.min(3840, Math.max(160, width)); //1280
     } catch (error) {
       console.error('Error getting camera stream width:', error);
-      return 1280;
+      return DEFAULTS.cameraStreamWidth; //1280;
     }
   },
 
@@ -2013,12 +2015,12 @@ export const StorageService = {
   getCameraStreamRotate: async (): Promise<number> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.CAMERA_STREAM_ROTATE);
-      const rotate = value ? parseInt(value, 10) : -1;
-      if (isNaN(rotate)) return -1;
-      return [0, 90, 180, 270].includes(rotate) ? rotate : -1;
+      const rotate = value ? parseInt(value, 10) : DEFAULTS.cameraStreamRotate; //-1
+      if (isNaN(rotate)) return DEFAULTS.cameraStreamRotate; //-1
+      return [0, 90, 180, 270].includes(rotate) ? rotate : DEFAULTS.cameraStreamRotate; //-1
     } catch (error) {
       console.error('Error getting camera stream rotation:', error);
-      return -1;
+      return DEFAULTS.cameraStreamRotate; //-1;
     }
   },
 
@@ -2034,10 +2036,12 @@ export const StorageService = {
   getAllowPowerButton: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.ALLOW_POWER_BUTTON);
-      return value ? JSON.parse(value) : true; // Default ON - prevents Samsung/OneUI audio mute in lock task mode
+      return value ? JSON.parse(value) : DEFAULTS.allowPowerButton; //true // Default ON - prevents Samsung/OneUI audio mute in lock task mode
     } catch (error) {
       console.error('Error getting allow power button:', error);
-      return false;
+      // NOTE: catch returned false while missing key check above
+      //       returned true; changed catch to match missing key
+      return DEFAULTS.allowPowerButton; //false; 
     }
   },
 
@@ -2053,10 +2057,10 @@ export const StorageService = {
   getBlockFactoryReset: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.BLOCK_FACTORY_RESET);
-      return value ? JSON.parse(value) : false; // Default OFF - opt-in, no behavior change for existing installs
+      return value ? JSON.parse(value) : DEFAULTS.blockFactoryReset; //false // Default OFF - opt-in, no behavior change for existing installs
     } catch (error) {
       console.error('Error getting block factory reset:', error);
-      return false;
+      return DEFAULTS.blockFactoryReset; //false;
     }
   },
 
@@ -2072,10 +2076,10 @@ export const StorageService = {
   getAllowNotifications: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.ALLOW_NOTIFICATIONS);
-      return value ? JSON.parse(value) : false; // Default OFF for maximum security
+      return value ? JSON.parse(value) : DEFAULTS.allowNotifications; //false // Default OFF for maximum security
     } catch (error) {
       console.error('Error getting allow notifications:', error);
-      return false;
+      return DEFAULTS.allowNotifications; //false;
     }
   },
 
@@ -2091,10 +2095,10 @@ export const StorageService = {
   getAllowSystemInfo: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.ALLOW_SYSTEM_INFO);
-      return value ? JSON.parse(value) : false; // Default OFF
+      return value ? JSON.parse(value) : DEFAULTS.allowSystemInfo; //false // Default OFF
     } catch (error) {
       console.error('Error getting allow system info:', error);
-      return false;
+      return DEFAULTS.allowSystemInfo; //false;
     }
   },
 
@@ -2110,10 +2114,10 @@ export const StorageService = {
   getReturnTapCount: async (): Promise<number> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.RETURN_TAP_COUNT);
-      return value ? JSON.parse(value) : 5; // Default 5 taps
+      return value ? JSON.parse(value) : DEFAULTS.returnTapCount; //5 // Default 5 taps
     } catch (error) {
       console.error('Error getting return tap count:', error);
-      return 5;
+      return DEFAULTS.returnTapCount; //5;
     }
   },
 
@@ -2129,10 +2133,10 @@ export const StorageService = {
   getReturnTapTimeout: async (): Promise<number> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.RETURN_TAP_TIMEOUT);
-      return value ? JSON.parse(value) : 1500; // Default 1500ms
+      return value ? JSON.parse(value) : DEFAULTS.returnTapTimeout; //1500 // Default 1500ms
     } catch (error) {
       console.error('Error getting return tap timeout:', error);
-      return 1500;
+      return DEFAULTS.returnTapTimeout; //1500;
     }
   },
 
@@ -2148,10 +2152,10 @@ export const StorageService = {
   getReturnMode: async (): Promise<string> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.RETURN_MODE);
-      return value || 'tap_anywhere'; // Default tap_anywhere
+      return value || DEFAULTS.returnMode; //'tap_anywhere' // Default tap_anywhere
     } catch (error) {
       console.error('Error getting return mode:', error);
-      return 'tap_anywhere';
+      return DEFAULTS.returnMode; //'tap_anywhere';
     }
   },
 
@@ -2167,10 +2171,10 @@ export const StorageService = {
   getReturnButtonPosition: async (): Promise<string> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.RETURN_BUTTON_POSITION);
-      return value || 'bottom-right'; // Default bottom-right
+      return value || DEFAULTS.returnButtonPosition; //'bottom-right' // Default bottom-right
     } catch (error) {
       console.error('Error getting return button position:', error);
-      return 'bottom-right';
+      return DEFAULTS.returnButtonPosition; //'bottom-right';
     }
   },
 
@@ -2186,10 +2190,10 @@ export const StorageService = {
   getVolumeUp5TapEnabled: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.VOLUME_UP_5TAP_ENABLED);
-      return value ? JSON.parse(value) : true; // Default ON for backward compatibility
+      return value ? JSON.parse(value) : DEFAULTS.volumeUp5tapEnabled; //true // Default ON for backward compatibility
     } catch (error) {
       console.error('Error getting volume up 5-tap enabled:', error);
-      return true;
+      return DEFAULTS.volumeUp5tapEnabled; //true;
     }
   },
   // VOLUME CONTROL POLICY (#358)
@@ -2207,10 +2211,10 @@ export const StorageService = {
 
       return ['normal', 'locked', 'minimum'].includes(value || '')
         ? value!
-        : 'normal';
+        : DEFAULTS.volumeControlMode; //'normal';
     } catch (error) {
       console.error('Error getting volume control mode:', error);
-      return 'normal';
+      return DEFAULTS.volumeControlMode; //'normal';
     }
   },
 
@@ -2225,11 +2229,11 @@ export const StorageService = {
   getVolumeMinimumPercent: async (): Promise<number> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.VOLUME_MINIMUM_PERCENT);
-      const parsed = value === null ? 20 : Number(value);
-      return Number.isFinite(parsed) ? Math.max(0, Math.min(100, parsed)) : 20;
+      const parsed = value === null ? DEFAULTS.volumeMinimumPercent : Number(value); //20
+      return Number.isFinite(parsed) ? Math.max(0, Math.min(100, parsed)) : DEFAULTS.volumeMinimumPercent; //20
     } catch (error) {
       console.error('Error getting minimum volume:', error);
-      return 20;
+      return DEFAULTS.volumeMinimumPercent; //20;
     }
   },
 
@@ -2245,10 +2249,10 @@ export const StorageService = {
   getBlockingOverlaysEnabled: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.BLOCKING_OVERLAYS_ENABLED);
-      return value ? JSON.parse(value) : false;
+      return value ? JSON.parse(value) : DEFAULTS.blockingOverlaysEnabled; //false;
     } catch (error) {
       console.error('Error getting blocking overlays enabled:', error);
-      return false;
+      return DEFAULTS.blockingOverlaysEnabled; //false;
     }
   },
 
@@ -2263,10 +2267,10 @@ export const StorageService = {
   getBlockingOverlaysRegions: async (): Promise<BlockingRegion[]> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.BLOCKING_OVERLAYS_REGIONS);
-      return value ? JSON.parse(value) : [];
+      return value ? JSON.parse(value) : DEFAULTS.blockingOverlaysRegions; //[];
     } catch (error) {
       console.error('Error getting blocking overlays regions:', error);
-      return [];
+      return DEFAULTS.blockingOverlaysRegions; //[];
     }
   },
 
@@ -2282,10 +2286,10 @@ export const StorageService = {
   getWebViewBackButtonEnabled: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.WEBVIEW_BACK_BUTTON_ENABLED);
-      return value ? JSON.parse(value) : false;
+      return value ? JSON.parse(value) : DEFAULTS.webviewBackButtonEnabled; //false;
     } catch (error) {
       console.error('Error getting webview back button enabled:', error);
-      return false;
+      return DEFAULTS.webviewBackButtonEnabled; //false;
     }
   },
 
@@ -2300,10 +2304,10 @@ export const StorageService = {
   getWebViewBackButtonXPercent: async (): Promise<number> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.WEBVIEW_BACK_BUTTON_X_PERCENT);
-      return value ? JSON.parse(value) : 2; // 2% from left by default
+      return value ? JSON.parse(value) : DEFAULTS.webviewBackButtonXPercent; //2 // 2% from left by default
     } catch (error) {
       console.error('Error getting webview back button X percent:', error);
-      return 2;
+      return DEFAULTS.webviewBackButtonXPercent; //2;
     }
   },
 
@@ -2318,10 +2322,10 @@ export const StorageService = {
   getWebViewBackButtonYPercent: async (): Promise<number> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.WEBVIEW_BACK_BUTTON_Y_PERCENT);
-      return value ? JSON.parse(value) : 10; // 10% from top by default (to avoid StatusBar)
+      return value ? JSON.parse(value) : DEFAULTS.webviewBackButtonYPercent; //10 // 10% from top by default (to avoid StatusBar)
     } catch (error) {
       console.error('Error getting webview back button Y percent:', error);
-      return 10;
+      return DEFAULTS.webviewBackButtonYPercent; //10;
     }
   },
 
@@ -2339,10 +2343,10 @@ export const StorageService = {
       const value = await AsyncStorage.getItem(KEYS.RESTART_BUTTON_ENABLED);
       // Off by default: it draws a visible control over the kiosk page and lets anyone
       // standing in front of the screen restart the WebView, so it is opt-in.
-      return value ? JSON.parse(value) : false;
+      return value ? JSON.parse(value) : DEFAULTS.restartButtonEnabled; //false;
     } catch (error) {
       console.error('Error getting restart button enabled:', error);
-      return false;
+      return DEFAULTS.restartButtonEnabled; //false;
     }
   },
 
@@ -2357,10 +2361,10 @@ export const StorageService = {
   getRestartButtonLongPressSeconds: async (): Promise<number> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.RESTART_BUTTON_LONG_PRESS_SECONDS);
-      return value ? JSON.parse(value) : 5; // 5s long-press by default
+      return value ? JSON.parse(value) : DEFAULTS.restartButtonLongPressSeconds; //5 // 5s long-press by default
     } catch (error) {
       console.error('Error getting restart button long-press seconds:', error);
-      return 5;
+      return DEFAULTS.restartButtonLongPressSeconds; //5;
     }
   },
 
@@ -2376,10 +2380,10 @@ export const StorageService = {
   getDisableOverscroll: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.DISABLE_OVERSCROLL);
-      return value ? JSON.parse(value) : false;
+      return value ? JSON.parse(value) : DEFAULTS.disableOverscroll; //false;
     } catch (error) {
       console.error('Error getting disable overscroll:', error);
-      return false;
+      return DEFAULTS.disableOverscroll; //false;
     }
   },
 
@@ -2395,10 +2399,10 @@ export const StorageService = {
   getPullToRefresh: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.PULL_TO_REFRESH);
-      return value ? JSON.parse(value) : false;
+      return value ? JSON.parse(value) : DEFAULTS.pullToRefresh; //false;
     } catch (error) {
       console.error('Error getting pull to refresh:', error);
-      return false;
+      return DEFAULTS.pullToRefresh; //false;
     }
   },
 
@@ -2415,10 +2419,10 @@ export const StorageService = {
   getSessionResetButtonEnabled: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.SESSION_RESET_BUTTON_ENABLED);
-      return value ? JSON.parse(value) : false;
+      return value ? JSON.parse(value) : DEFAULTS.sessionResetButtonEnabled; //false;
     } catch (error) {
       console.error('Error getting session reset button enabled:', error);
-      return false;
+      return DEFAULTS.sessionResetButtonEnabled; //false;
     }
   },
 
@@ -2434,10 +2438,10 @@ export const StorageService = {
   getAutoBrightnessEnabled: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.AUTO_BRIGHTNESS_ENABLED);
-      return value ? JSON.parse(value) : false; // Default: OFF for backward compatibility
+      return value ? JSON.parse(value) : DEFAULTS.autoBrightnessEnabled; //false // Default: OFF for backward compatibility
     } catch (error) {
       console.error('Error getting auto brightness enabled:', error);
-      return false;
+      return DEFAULTS.autoBrightnessEnabled; //false;
     }
   },
 
@@ -2452,10 +2456,10 @@ export const StorageService = {
   getAutoBrightnessMin: async (): Promise<number> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.AUTO_BRIGHTNESS_MIN);
-      return value ? JSON.parse(value) : 0.1; // Default: 10%
+      return value ? JSON.parse(value) : DEFAULTS.autoBrightnessMin; //0.1 // Default: 10%
     } catch (error) {
       console.error('Error getting auto brightness min:', error);
-      return 0.1;
+      return DEFAULTS.autoBrightnessMin; //0.1;
     }
   },
 
@@ -2470,10 +2474,10 @@ export const StorageService = {
   getAutoBrightnessMax: async (): Promise<number> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.AUTO_BRIGHTNESS_MAX);
-      return value ? JSON.parse(value) : 1.0; // Default: 100%
+      return value ? JSON.parse(value) : DEFAULTS.autoBrightnessMax; //1.0 // Default: 100%
     } catch (error) {
       console.error('Error getting auto brightness max:', error);
-      return 1.0;
+      return DEFAULTS.autoBrightnessMax; //1.0;
     }
   },
 
@@ -2488,10 +2492,10 @@ export const StorageService = {
   getAutoBrightnessOffset: async (): Promise<number> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.AUTO_BRIGHTNESS_OFFSET);
-      return value ? JSON.parse(value) : 0.0; // Default: no offset
+      return value ? JSON.parse(value) : DEFAULTS.autoBrightnessOffset; //0.0 // Default: no offset
     } catch (error) {
       console.error('Error getting auto brightness offset:', error);
-      return 0.0;
+      return DEFAULTS.autoBrightnessOffset; //0.0;
     }
   },
 
@@ -2506,10 +2510,10 @@ export const StorageService = {
   getAutoBrightnessUpdateInterval: async (): Promise<number> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.AUTO_BRIGHTNESS_UPDATE_INTERVAL);
-      return value ? JSON.parse(value) : 1000; // Default: 1 second
+      return value ? JSON.parse(value) : DEFAULTS.autoBrightnessUpdateInterval; //1000 // Default: 1 second
     } catch (error) {
       console.error('Error getting auto brightness update interval:', error);
-      return 1000;
+      return DEFAULTS.autoBrightnessUpdateInterval; //1000;
     }
   },
 
@@ -2524,10 +2528,10 @@ export const StorageService = {
   getAutoBrightnessSavedManual: async (): Promise<number | null> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.AUTO_BRIGHTNESS_SAVED_MANUAL);
-      return value ? JSON.parse(value) : null; // Null if never saved
+      return value ? JSON.parse(value) : DEFAULTS.autoBrightnessSavedManual; //null // Null if never saved
     } catch (error) {
       console.error('Error getting auto brightness saved manual:', error);
-      return null;
+      return DEFAULTS.autoBrightnessSavedManual; //null;
     }
   },
 
@@ -2544,10 +2548,10 @@ export const StorageService = {
   getBrightnessManagementEnabled: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.BRIGHTNESS_MANAGEMENT_ENABLED);
-      return value ? JSON.parse(value) : true; // Default: true (app manages brightness) for backward compat
+      return value ? JSON.parse(value) : DEFAULTS.brightnessManagementEnabled; //true // Default: true (app manages brightness) for backward compat
     } catch (error) {
       console.error('Error getting brightness management enabled:', error);
-      return true;
+      return DEFAULTS.brightnessManagementEnabled; //true;
     }
   },
 
@@ -2564,10 +2568,10 @@ export const StorageService = {
   getScreenSchedulerEnabled: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.SCREEN_SCHEDULER_ENABLED);
-      return value ? JSON.parse(value) : false; // Default: OFF
+      return value ? JSON.parse(value) : DEFAULTS.screenSchedulerEnabled; //false // Default: OFF
     } catch (error) {
       console.error('Error getting screen scheduler enabled:', error);
-      return false;
+      return DEFAULTS.screenSchedulerEnabled; //false;
     }
   },
 
@@ -2582,10 +2586,10 @@ export const StorageService = {
   getScreenSchedulerRules: async (): Promise<ScreenScheduleRule[]> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.SCREEN_SCHEDULER_RULES);
-      return value ? JSON.parse(value) : [];
+      return value ? JSON.parse(value) : DEFAULTS.screenSchedulerRules; //[];
     } catch (error) {
       console.error('Error getting screen scheduler rules:', error);
-      return [];
+      return DEFAULTS.screenSchedulerRules; //[];
     }
   },
 
@@ -2600,10 +2604,10 @@ export const StorageService = {
   getScreenSchedulerWakeOnTouch: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.SCREEN_SCHEDULER_WAKE_ON_TOUCH);
-      return value ? JSON.parse(value) : true; // Default: ON (allow wake on touch)
+      return value ? JSON.parse(value) : DEFAULTS.screenSchedulerWakeOnTouch; //true // Default: ON (allow wake on touch)
     } catch (error) {
       console.error('Error getting screen scheduler wake on touch:', error);
-      return true;
+      return DEFAULTS.screenSchedulerWakeOnTouch; //true;
     }
   },
 
@@ -2620,10 +2624,10 @@ export const StorageService = {
   getKeepScreenOn: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.KEEP_SCREEN_ON);
-      return value !== null ? JSON.parse(value) : true; // Default: ON (screen always on)
+      return value !== null ? JSON.parse(value) : DEFAULTS.keepScreenOn; //true // Default: ON (screen always on)
     } catch (error) {
       console.error('Error getting keep screen on:', error);
-      return true;
+      return DEFAULTS.keepScreenOn; //true;
     }
   },
 
@@ -2640,10 +2644,10 @@ export const StorageService = {
   getAutoWakeOnScreenOff: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.AUTO_WAKE_ON_SCREEN_OFF);
-      return value !== null ? JSON.parse(value) : false; // Default: OFF
+      return value !== null ? JSON.parse(value) : DEFAULTS.autoWakeOnScreenOff; //false // Default: OFF
     } catch (error) {
       console.error('Error getting auto wake on screen off:', error);
-      return false;
+      return DEFAULTS.autoWakeOnScreenOff; //false;
     }
   },
 
@@ -2660,10 +2664,10 @@ export const StorageService = {
   getInactivityReturnEnabled: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.INACTIVITY_RETURN_ENABLED);
-      return value ? JSON.parse(value) : false; // Default: OFF
+      return value ? JSON.parse(value) : DEFAULTS.inactivityReturnEnabled; //false // Default: OFF
     } catch (error) {
       console.error('Error getting inactivity return enabled:', error);
-      return false;
+      return DEFAULTS.inactivityReturnEnabled; //false;
     }
   },
 
@@ -2678,10 +2682,10 @@ export const StorageService = {
   getInactivityReturnDelay: async (): Promise<number> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.INACTIVITY_RETURN_DELAY);
-      return value ? JSON.parse(value) : 60; // Default: 60 seconds
+      return value ? JSON.parse(value) : DEFAULTS.inactivityReturnDelay; //60 // Default: 60 seconds
     } catch (error) {
       console.error('Error getting inactivity return delay:', error);
-      return 60;
+      return DEFAULTS.inactivityReturnDelay; //60;
     }
   },
 
@@ -2696,10 +2700,10 @@ export const StorageService = {
   getInactivityReturnResetOnNav: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.INACTIVITY_RETURN_RESET_ON_NAV);
-      return value ? JSON.parse(value) : true; // Default: ON
+      return value ? JSON.parse(value) : DEFAULTS.inactivityReturnResetOnNav; //true // Default: ON
     } catch (error) {
       console.error('Error getting inactivity return reset on nav:', error);
-      return true;
+      return DEFAULTS.inactivityReturnResetOnNav; //true;
     }
   },
 
@@ -2714,10 +2718,10 @@ export const StorageService = {
   getInactivityReturnClearCache: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.INACTIVITY_RETURN_CLEAR_CACHE);
-      return value ? JSON.parse(value) : false; // Default: OFF
+      return value ? JSON.parse(value) : DEFAULTS.inactivityReturnClearCache; //false // Default: OFF
     } catch (error) {
       console.error('Error getting inactivity return clear cache:', error);
-      return false;
+      return DEFAULTS.inactivityReturnClearCache; //false;
     }
   },
 
@@ -2732,10 +2736,10 @@ export const StorageService = {
   getInactivityReturnScrollTop: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.INACTIVITY_RETURN_SCROLL_TOP);
-      return value ? JSON.parse(value) : true; // Default: ON
+      return value ? JSON.parse(value) : DEFAULTS.inactivityReturnScrollTop; //true // Default: ON
     } catch (error) {
       console.error('Error getting inactivity return scroll top:', error);
-      return true;
+      return DEFAULTS.inactivityReturnScrollTop; //true;
     }
   },
 
@@ -2752,10 +2756,10 @@ export const StorageService = {
   getUrlFilterEnabled: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.URL_FILTER_ENABLED);
-      return value ? JSON.parse(value) : false;
+      return value ? JSON.parse(value) : DEFAULTS.urlFilterEnabled; //false;
     } catch (error) {
       console.error('Error getting URL filter enabled:', error);
-      return false;
+      return DEFAULTS.urlFilterEnabled; //false;
     }
   },
 
@@ -2770,10 +2774,10 @@ export const StorageService = {
   getUrlFilterMode: async (): Promise<string> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.URL_FILTER_MODE);
-      return value || 'blacklist';
+      return value || DEFAULTS.urlFilterMode; //'blacklist';
     } catch (error) {
       console.error('Error getting URL filter mode:', error);
-      return 'blacklist';
+      return DEFAULTS.urlFilterMode; //'blacklist';
     }
   },
 
@@ -2788,10 +2792,10 @@ export const StorageService = {
   getUrlFilterList: async (): Promise<string[]> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.URL_FILTER_LIST);
-      return value ? JSON.parse(value) : [];
+      return value ? JSON.parse(value) : DEFAULTS.urlFilterList; //[];
     } catch (error) {
       console.error('Error getting URL filter list:', error);
-      return [];
+      return DEFAULTS.urlFilterList; //[];
     }
   },
 
@@ -2806,10 +2810,10 @@ export const StorageService = {
   getUrlFilterShowFeedback: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.URL_FILTER_SHOW_FEEDBACK);
-      return value ? JSON.parse(value) : false;
+      return value ? JSON.parse(value) : DEFAULTS.urlFilterShowFeedback; //false;
     } catch (error) {
       console.error('Error getting URL filter show feedback:', error);
-      return false;
+      return DEFAULTS.urlFilterShowFeedback; //false;
     }
   },
 
@@ -2826,10 +2830,10 @@ export const StorageService = {
   getPdfViewerEnabled: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.PDF_VIEWER_ENABLED);
-      return value ? JSON.parse(value) : false;
+      return value ? JSON.parse(value) : DEFAULTS.pdfViewerEnabled; //false;
     } catch (error) {
       console.error('Error getting PDF viewer enabled:', error);
-      return false;
+      return DEFAULTS.pdfViewerEnabled; //false;
     }
   },
 
@@ -2846,10 +2850,10 @@ export const StorageService = {
   getWindowPrintEnabled: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.WINDOW_PRINT_ENABLED);
-      return value ? JSON.parse(value) : false;
+      return value ? JSON.parse(value) : DEFAULTS.windowPrintEnabled; //false;
     } catch (error) {
       console.error('Error getting print enabled:', error);
-      return false;
+      return DEFAULTS.windowPrintEnabled; //false;
     }
   },
 
@@ -2864,10 +2868,10 @@ export const StorageService = {
   getPrintPaperSize: async (): Promise<string> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.PRINT_PAPER_SIZE);
-      return value || 'A4';
+      return value || DEFAULTS.printPaperSize; //'A4';
     } catch (error) {
       console.error('Error getting print paper size:', error);
-      return 'A4';
+      return DEFAULTS.printPaperSize; //'A4';
     }
   },
 
@@ -2882,10 +2886,10 @@ export const StorageService = {
   getSilentPrintEnabled: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.SILENT_PRINT_ENABLED);
-      return value ? JSON.parse(value) : false;
+      return value ? JSON.parse(value) : DEFAULTS.silentPrintEnabled; //false;
     } catch (error) {
       console.error('Error getting silent print enabled:', error);
-      return false;
+      return DEFAULTS.silentPrintEnabled; //false;
     }
   },
 
@@ -2900,10 +2904,10 @@ export const StorageService = {
   getSilentPrintWindowPrint: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.SILENT_PRINT_WINDOW_PRINT);
-      return value ? JSON.parse(value) : false;
+      return value ? JSON.parse(value) : DEFAULTS.silentPrintWindowPrint; //false;
     } catch (error) {
       console.error('Error getting silent print window print:', error);
-      return false;
+      return DEFAULTS.silentPrintWindowPrint; //false;
     }
   },
 
@@ -2919,10 +2923,10 @@ export const StorageService = {
     try {
       const value = await AsyncStorage.getItem(KEYS.ESC_POS_WIDTH_DOTS);
       const parsed = value ? parseInt(value, 10) : NaN;
-      return Number.isFinite(parsed) ? parsed : 384;
+      return Number.isFinite(parsed) ? parsed : DEFAULTS.escPosWidthDots; //384;
     } catch (error) {
       console.error('Error getting ESC/POS width:', error);
-      return 384;
+      return DEFAULTS.escPosWidthDots; //384;
     }
   },
 
@@ -2937,10 +2941,10 @@ export const StorageService = {
   getEscPosCut: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.ESC_POS_CUT);
-      return value ? JSON.parse(value) : false;
+      return value ? JSON.parse(value) : DEFAULTS.escPosCut; //false;
     } catch (error) {
       console.error('Error getting ESC/POS cut:', error);
-      return false;
+      return DEFAULTS.escPosCut; //false;
     }
   },
 
@@ -2956,10 +2960,10 @@ export const StorageService = {
     try {
       const value = await AsyncStorage.getItem(KEYS.ESC_POS_FEED_LINES);
       const parsed = value ? parseInt(value, 10) : NaN;
-      return Number.isFinite(parsed) ? parsed : 0;
+      return Number.isFinite(parsed) ? parsed : DEFAULTS.escPosFeedLines; //0;
     } catch (error) {
       console.error('Error getting ESC/POS feed lines:', error);
-      return 0;
+      return DEFAULTS.escPosFeedLines; //0;
     }
   },
 
@@ -2974,10 +2978,10 @@ export const StorageService = {
   getPrintOrigins: async (): Promise<string[] | null> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.PRINT_ORIGINS);
-      return toPrintOrigins(value ? JSON.parse(value) : null);
+      return toPrintOrigins(value ? JSON.parse(value) : DEFAULTS.printOrigins); //null
     } catch (error) {
       console.error('Error getting print origins:', error);
-      return null;
+      return DEFAULTS.printOrigins; //null;
     }
   },
 
@@ -2994,10 +2998,10 @@ export const StorageService = {
   getWebViewZoomLevel: async (): Promise<number> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.WEBVIEW_ZOOM_LEVEL);
-      return value ? JSON.parse(value) : 100;
+      return value ? JSON.parse(value) : DEFAULTS.webviewZoomLevel; //100;
     } catch (error) {
       console.error('Error getting WebView zoom level:', error);
-      return 100;
+      return DEFAULTS.webviewZoomLevel; //100;
     }
   },
 
@@ -3014,15 +3018,25 @@ export const StorageService = {
     }
   },
 
+  // NOTE: should only be 'standard' or 'fit'; alt. implementation below
   getWebViewZoomMode: async (): Promise<string> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.WEBVIEW_ZOOM_MODE);
-      return value || 'standard';
+      return value || DEFAULTS.webviewZoomMode; //'standard';
     } catch (error) {
       console.error('Error getting WebView zoom mode:', error);
-      return 'standard';
+      return DEFAULTS.webviewZoomMode; //'standard';
     }
   },
+  // getWebViewZoomMode: async (): Promise<'fit' | 'standard'> => {
+  //   try {
+  //     const value = await AsyncStorage.getItem(KEYS.WEBVIEW_ZOOM_MODE);
+  //     return value === 'fit' ? 'fit' : DEFAULTS.webviewZoomMode;
+  //   } catch (error) {
+  //     console.error('Error getting WebView zoom mode:', error);
+  //     return DEFAULTS.webviewZoomMode; //'standard';
+  //   }
+  // },
 
   // ============ Disable User Zoom ============
 
@@ -3037,10 +3051,10 @@ export const StorageService = {
   getDisableUserZoom: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.DISABLE_USER_ZOOM);
-      return value ? JSON.parse(value) : false;
+      return value ? JSON.parse(value) : DEFAULTS.disableUserZoom; //false;
     } catch (error) {
       console.error('Error getting disable user zoom:', error);
-      return false;
+      return DEFAULTS.disableUserZoom; //false;
     }
   },
 
@@ -3057,10 +3071,10 @@ export const StorageService = {
   getCustomUserAgent: async (): Promise<string> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.CUSTOM_USER_AGENT);
-      return value ?? '';
+      return value ?? DEFAULTS.customUserAgent; //'';
     } catch (error) {
       console.error('Error getting custom user agent:', error);
-      return '';
+      return DEFAULTS.customUserAgent; //'';
     }
   },
 
@@ -3078,10 +3092,10 @@ export const StorageService = {
     try {
       const value = await AsyncStorage.getItem(KEYS.PAUSE_WEB_MEDIA_WHEN_HIDDEN);
       // Default ON
-      return value === null ? true : value === 'true';
+      return value === null ? DEFAULTS.pauseWebMediaWhenHidden : value === 'true'; //true
     } catch (error) {
       console.error('Error getting pause web media when hidden:', error);
-      return true;
+      return DEFAULTS.pauseWebMediaWhenHidden; //true;
     }
   },
 
@@ -3099,10 +3113,10 @@ export const StorageService = {
     try {
       const value = await AsyncStorage.getItem(KEYS.PAUSE_PAGE_WHEN_SCREEN_OFF);
       // Default OFF: a dashboard or a page with sound is meant to keep running
-      return value === 'true';
+      return value === null ? DEFAULTS.pausePageWhenScreenOff : value === 'true'; //false
     } catch (error) {
       console.error('Error getting pause page when screen off:', error);
-      return false;
+      return DEFAULTS.pausePageWhenScreenOff; //false;
     }
   },
 
@@ -3119,10 +3133,10 @@ export const StorageService = {
   getMqttEnabled: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.MQTT_ENABLED);
-      return value ? JSON.parse(value) : false;
+      return value ? JSON.parse(value) : DEFAULTS.mqttEnabled; //false;
     } catch (error) {
       console.error('Error getting MQTT enabled:', error);
-      return false;
+      return DEFAULTS.mqttEnabled; //false;
     }
   },
 
@@ -3137,10 +3151,10 @@ export const StorageService = {
   getMqttBrokerUrl: async (): Promise<string> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.MQTT_BROKER_URL);
-      return value || '';
+      return value || DEFAULTS.mqttBrokerUrl; //'';
     } catch (error) {
       console.error('Error getting MQTT broker URL:', error);
-      return '';
+      return DEFAULTS.mqttBrokerUrl; //'';
     }
   },
 
@@ -3155,11 +3169,11 @@ export const StorageService = {
   getMqttPort: async (): Promise<number> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.MQTT_PORT);
-      const port = value ? parseInt(value, 10) : 1883;
-      return isNaN(port) ? 1883 : port;
+      const port = value ? parseInt(value, 10) : DEFAULTS.mqttPort; //1883
+      return isNaN(port) ? DEFAULTS.mqttPort : port; //1883
     } catch (error) {
       console.error('Error getting MQTT port:', error);
-      return 1883;
+      return DEFAULTS.mqttPort; //1883;
     }
   },
 
@@ -3174,10 +3188,10 @@ export const StorageService = {
   getMqttUsername: async (): Promise<string> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.MQTT_USERNAME);
-      return value || '';
+      return value || DEFAULTS.mqttUsername; //'';
     } catch (error) {
       console.error('Error getting MQTT username:', error);
-      return '';
+      return DEFAULTS.mqttUsername; //'';
     }
   },
 
@@ -3192,10 +3206,10 @@ export const StorageService = {
   getMqttClientId: async (): Promise<string> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.MQTT_CLIENT_ID);
-      return value || '';
+      return value || DEFAULTS.mqttClientId; //'';
     } catch (error) {
       console.error('Error getting MQTT client ID:', error);
-      return '';
+      return DEFAULTS.mqttClientId; //'';
     }
   },
 
@@ -3210,10 +3224,10 @@ export const StorageService = {
   getMqttBaseTopic: async (): Promise<string> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.MQTT_BASE_TOPIC);
-      return value || 'freekiosk';
+      return value || DEFAULTS.mqttBaseTopic; //'freekiosk';
     } catch (error) {
       console.error('Error getting MQTT base topic:', error);
-      return 'freekiosk';
+      return DEFAULTS.mqttBaseTopic; //'freekiosk';
     }
   },
 
@@ -3228,10 +3242,10 @@ export const StorageService = {
   getMqttDiscoveryPrefix: async (): Promise<string> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.MQTT_DISCOVERY_PREFIX);
-      return value || 'homeassistant';
+      return value || DEFAULTS.mqttDiscoveryPrefix; //'homeassistant';
     } catch (error) {
       console.error('Error getting MQTT discovery prefix:', error);
-      return 'homeassistant';
+      return DEFAULTS.mqttDiscoveryPrefix; //'homeassistant';
     }
   },
 
@@ -3246,11 +3260,11 @@ export const StorageService = {
   getMqttStatusInterval: async (): Promise<number> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.MQTT_STATUS_INTERVAL);
-      const interval = value ? parseInt(value, 10) : 30;
-      return isNaN(interval) ? 30 : Math.max(5, interval);
+      const interval = value ? parseInt(value, 10) : DEFAULTS.mqttStatusInterval; //30
+      return isNaN(interval) ? DEFAULTS.mqttStatusInterval : Math.max(5, interval); //30
     } catch (error) {
       console.error('Error getting MQTT status interval:', error);
-      return 30;
+      return DEFAULTS.mqttStatusInterval; //30;
     }
   },
 
@@ -3265,10 +3279,10 @@ export const StorageService = {
   getMqttAllowControl: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.MQTT_ALLOW_CONTROL);
-      return value ? JSON.parse(value) : true;
+      return value ? JSON.parse(value) : DEFAULTS.mqttAllowControl; //true;
     } catch (error) {
       console.error('Error getting MQTT allow control:', error);
-      return true;
+      return DEFAULTS.mqttAllowControl; //true;
     }
   },
 
@@ -3283,10 +3297,10 @@ export const StorageService = {
   getMqttDeviceName: async (): Promise<string> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.MQTT_DEVICE_NAME);
-      return value || '';
+      return value || DEFAULTS.mqttDeviceName; //'';
     } catch (error) {
       console.error('Error getting MQTT device name:', error);
-      return '';
+      return DEFAULTS.mqttDeviceName; //'';
     }
   },
 
@@ -3301,10 +3315,10 @@ export const StorageService = {
   getMqttMotionAlwaysOn: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.MQTT_MOTION_ALWAYS_ON);
-      return value ? JSON.parse(value) : false;
+      return value ? JSON.parse(value) : DEFAULTS.mqttMotionAlwaysOn; //false;
     } catch (error) {
       console.error('Error getting MQTT motion always on:', error);
-      return false;
+      return DEFAULTS.mqttMotionAlwaysOn; //false;
     }
   },
 
@@ -3320,10 +3334,10 @@ export const StorageService = {
   getMqttScreenshotEnabled: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.MQTT_SCREENSHOT_ENABLED);
-      return value ? JSON.parse(value) : false;
+      return value ? JSON.parse(value) : DEFAULTS.mqttScreenshotEnabled; //false;
     } catch (error) {
       console.error('Error getting MQTT screenshot enabled:', error);
-      return false;
+      return DEFAULTS.mqttScreenshotEnabled; //false;
     }
   },
 
@@ -3338,10 +3352,10 @@ export const StorageService = {
   getMqttScreenshotAuto: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.MQTT_SCREENSHOT_AUTO);
-      return value ? JSON.parse(value) : false;
+      return value ? JSON.parse(value) : DEFAULTS.mqttScreenshotAuto; //false;
     } catch (error) {
       console.error('Error getting MQTT screenshot auto-publish:', error);
-      return false;
+      return DEFAULTS.mqttScreenshotAuto; //false;
     }
   },
 
@@ -3356,11 +3370,11 @@ export const StorageService = {
   getMqttScreenshotInterval: async (): Promise<number> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.MQTT_SCREENSHOT_INTERVAL);
-      const interval = value ? parseInt(value, 10) : 60;
-      return isNaN(interval) ? 60 : Math.min(3600, Math.max(5, interval));
+      const interval = value ? parseInt(value, 10) : DEFAULTS.mqttScreenshotInterval; //60
+      return isNaN(interval) ? DEFAULTS.mqttScreenshotInterval : Math.min(3600, Math.max(5, interval)); //60
     } catch (error) {
       console.error('Error getting MQTT screenshot interval:', error);
-      return 60;
+      return DEFAULTS.mqttScreenshotInterval; //60;
     }
   },
 
@@ -3375,11 +3389,11 @@ export const StorageService = {
   getMqttScreenshotQuality: async (): Promise<number> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.MQTT_SCREENSHOT_QUALITY);
-      const quality = value ? parseInt(value, 10) : 70;
-      return isNaN(quality) ? 70 : Math.min(100, Math.max(1, quality));
+      const quality = value ? parseInt(value, 10) : DEFAULTS.mqttScreenshotQuality; //70
+      return isNaN(quality) ? DEFAULTS.mqttScreenshotQuality : Math.min(100, Math.max(1, quality)); //70
     } catch (error) {
       console.error('Error getting MQTT screenshot quality:', error);
-      return 70;
+      return DEFAULTS.mqttScreenshotQuality; //70;
     }
   },
 
@@ -3394,12 +3408,12 @@ export const StorageService = {
   getMqttScreenshotMaxWidth: async (): Promise<number> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.MQTT_SCREENSHOT_MAX_WIDTH);
-      const width = value ? parseInt(value, 10) : 1280;
+      const width = value ? parseInt(value, 10) : DEFAULTS.mqttScreenshotMaxWidth; //1280
       // 0 means "keep native resolution"
-      return isNaN(width) ? 1280 : Math.max(0, width);
+      return isNaN(width) ? DEFAULTS.mqttScreenshotMaxWidth : Math.max(0, width); //1280
     } catch (error) {
       console.error('Error getting MQTT screenshot max width:', error);
-      return 1280;
+      return DEFAULTS.mqttScreenshotMaxWidth; //1280;
     }
   },
 
@@ -3414,10 +3428,10 @@ export const StorageService = {
   getMqttCameraEnabled: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.MQTT_CAMERA_ENABLED);
-      return value ? JSON.parse(value) : false;
+      return value ? JSON.parse(value) : DEFAULTS.mqttCameraEnabled; //false;
     } catch (error) {
       console.error('Error getting MQTT camera enabled:', error);
-      return false;
+      return DEFAULTS.mqttCameraEnabled; //false;
     }
   },
 
@@ -3432,10 +3446,10 @@ export const StorageService = {
   getMqttCameraAuto: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.MQTT_CAMERA_AUTO);
-      return value ? JSON.parse(value) : false;
+      return value ? JSON.parse(value) : DEFAULTS.mqttCameraAuto; //false;
     } catch (error) {
       console.error('Error getting MQTT camera auto-publish:', error);
-      return false;
+      return DEFAULTS.mqttCameraAuto; //false;
     }
   },
 
@@ -3450,11 +3464,11 @@ export const StorageService = {
   getMqttCameraInterval: async (): Promise<number> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.MQTT_CAMERA_INTERVAL);
-      const interval = value ? parseInt(value, 10) : 300;
-      return isNaN(interval) ? 300 : Math.min(3600, Math.max(5, interval));
+      const interval = value ? parseInt(value, 10) : DEFAULTS.mqttCameraInterval; //300
+      return isNaN(interval) ? DEFAULTS.mqttCameraInterval : Math.min(3600, Math.max(5, interval)); //300
     } catch (error) {
       console.error('Error getting MQTT camera interval:', error);
-      return 300;
+      return DEFAULTS.mqttCameraInterval; //300;
     }
   },
 
@@ -3469,11 +3483,11 @@ export const StorageService = {
   getMqttCameraQuality: async (): Promise<number> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.MQTT_CAMERA_QUALITY);
-      const quality = value ? parseInt(value, 10) : 70;
-      return isNaN(quality) ? 70 : Math.min(100, Math.max(1, quality));
+      const quality = value ? parseInt(value, 10) : DEFAULTS.mqttCameraQuality; //70
+      return isNaN(quality) ? DEFAULTS.mqttCameraQuality : Math.min(100, Math.max(1, quality)); //70
     } catch (error) {
       console.error('Error getting MQTT camera quality:', error);
-      return 70;
+      return DEFAULTS.mqttCameraQuality; //70;
     }
   },
 
@@ -3489,10 +3503,10 @@ export const StorageService = {
   getBetaUpdatesEnabled: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.BETA_UPDATES_ENABLED);
-      return value ? JSON.parse(value) : false; // Default OFF
+      return value ? JSON.parse(value) : DEFAULTS.betaUpdatesEnabled; //false // Default OFF
     } catch (error) {
       console.error('Error getting beta updates enabled:', error);
-      return false;
+      return DEFAULTS.betaUpdatesEnabled; //false;
     }
   },
 
@@ -3514,10 +3528,10 @@ export const StorageService = {
   getMediaPlayerItems: async (): Promise<MediaItem[]> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.MEDIA_PLAYER_ITEMS);
-      return value ? JSON.parse(value) : [];
+      return value ? JSON.parse(value) : DEFAULTS.mediaPlayerItems; //[];
     } catch (error) {
       console.error('Error getting media player items:', error);
-      return [];
+      return DEFAULTS.mediaPlayerItems; //[];
     }
   },
 
@@ -3532,10 +3546,10 @@ export const StorageService = {
   getMediaPlayerAutoPlay: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.MEDIA_PLAYER_AUTOPLAY);
-      return value !== null ? JSON.parse(value) : true;
+      return value !== null ? JSON.parse(value) : DEFAULTS.mediaPlayerAutoplay; //true;
     } catch (error) {
       console.error('Error getting media player autoplay:', error);
-      return true;
+      return DEFAULTS.mediaPlayerAutoplay; //true;
     }
   },
 
@@ -3550,10 +3564,10 @@ export const StorageService = {
   getMediaPlayerLoop: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.MEDIA_PLAYER_LOOP);
-      return value !== null ? JSON.parse(value) : true;
+      return value !== null ? JSON.parse(value) : DEFAULTS.mediaPlayerLoop; //true;
     } catch (error) {
       console.error('Error getting media player loop:', error);
-      return true;
+      return DEFAULTS.mediaPlayerLoop; //true;
     }
   },
 
@@ -3568,10 +3582,10 @@ export const StorageService = {
   getMediaPlayerShuffle: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.MEDIA_PLAYER_SHUFFLE);
-      return value !== null ? JSON.parse(value) : false;
+      return value !== null ? JSON.parse(value) : DEFAULTS.mediaPlayerShuffle; //false;
     } catch (error) {
       console.error('Error getting media player shuffle:', error);
-      return false;
+      return DEFAULTS.mediaPlayerShuffle; //false;
     }
   },
 
@@ -3586,10 +3600,10 @@ export const StorageService = {
   getMediaPlayerImageDuration: async (): Promise<number> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.MEDIA_PLAYER_IMAGE_DURATION);
-      return value !== null ? parseInt(value, 10) : 10;
+      return value !== null ? parseInt(value, 10) : DEFAULTS.mediaPlayerImageDuration; //10;
     } catch (error) {
       console.error('Error getting media player image duration:', error);
-      return 10;
+      return DEFAULTS.mediaPlayerImageDuration; //10;
     }
   },
 
@@ -3604,10 +3618,10 @@ export const StorageService = {
   getMediaPlayerShowControls: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.MEDIA_PLAYER_SHOW_CONTROLS);
-      return value !== null ? JSON.parse(value) : false;
+      return value !== null ? JSON.parse(value) : DEFAULTS.mediaPlayerShowControls; //false;
     } catch (error) {
       console.error('Error getting media player show controls:', error);
-      return false;
+      return DEFAULTS.mediaPlayerShowControls; //false;
     }
   },
 
@@ -3623,10 +3637,10 @@ export const StorageService = {
     try {
       const value = await AsyncStorage.getItem(KEYS.MEDIA_PLAYER_FIT_MODE);
       if (value === 'cover' || value === 'fill' || value === 'contain') return value;
-      return 'contain';
+      return DEFAULTS.mediaPlayerFitMode; //'contain';
     } catch (error) {
       console.error('Error getting media player fit mode:', error);
-      return 'contain';
+      return DEFAULTS.mediaPlayerFitMode; //'contain';
     }
   },
 
@@ -3641,10 +3655,10 @@ export const StorageService = {
   getMediaPlayerBgColor: async (): Promise<string> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.MEDIA_PLAYER_BG_COLOR);
-      return value || '#000000';
+      return value || DEFAULTS.mediaPlayerBgColor; //'#000000';
     } catch (error) {
       console.error('Error getting media player bg color:', error);
-      return '#000000';
+      return DEFAULTS.mediaPlayerBgColor; //'#000000';
     }
   },
 
@@ -3659,10 +3673,10 @@ export const StorageService = {
   getMediaPlayerTransition: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.MEDIA_PLAYER_TRANSITION);
-      return value !== null ? JSON.parse(value) : true;
+      return value !== null ? JSON.parse(value) : DEFAULTS.mediaPlayerTransition; //true;
     } catch (error) {
       console.error('Error getting media player transition:', error);
-      return true;
+      return DEFAULTS.mediaPlayerTransition; //true;
     }
   },
 
@@ -3677,10 +3691,10 @@ export const StorageService = {
   getMediaPlayerTransitionDuration: async (): Promise<number> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.MEDIA_PLAYER_TRANSITION_DURATION);
-      return value !== null ? parseInt(value, 10) : 500;
+      return value !== null ? parseInt(value, 10) : DEFAULTS.mediaPlayerTransitionDuration; //500;
     } catch (error) {
       console.error('Error getting media player transition duration:', error);
-      return 500;
+      return DEFAULTS.mediaPlayerTransitionDuration; //500;
     }
   },
 
@@ -3695,10 +3709,10 @@ export const StorageService = {
   getMediaPlayerMute: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.MEDIA_PLAYER_MUTE);
-      return value !== null ? JSON.parse(value) : false;
+      return value !== null ? JSON.parse(value) : DEFAULTS.mediaPlayerMute; //false;
     } catch (error) {
       console.error('Error getting media player mute:', error);
-      return false;
+      return DEFAULTS.mediaPlayerMute; //false;
     }
   },
 
@@ -3750,10 +3764,10 @@ export const StorageService = {
   getDashboardModeEnabled: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.DASHBOARD_MODE_ENABLED);
-      return value === null ? false : JSON.parse(value);
+      return value === null ? DEFAULTS.dashboardModeEnabled : JSON.parse(value); //false
     } catch (error) {
       console.error('Error getting dashboard mode enabled:', error);
-      return false;
+      return DEFAULTS.dashboardModeEnabled; //false;
     }
   },
 
@@ -3768,10 +3782,10 @@ export const StorageService = {
   getDashboardTiles: async (): Promise<DashboardTile[]> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.DASHBOARD_TILES);
-      return value === null ? [] : JSON.parse(value);
+      return value === null ? DEFAULTS.dashboardTiles : JSON.parse(value); //[]
     } catch (error) {
       console.error('Error getting dashboard tiles:', error);
-      return [];
+      return DEFAULTS.dashboardTiles; //[];
     }
   },
 
@@ -3788,7 +3802,7 @@ export const StorageService = {
       return parseDashboardIconSize(await AsyncStorage.getItem(KEYS.DASHBOARD_ICON_SIZE));
     } catch (error) {
       console.error('Error getting dashboard icon size:', error);
-      return DEFAULT_DASHBOARD_ICON_SIZE;
+      return DEFAULTS.dashboardIconSize; //DEFAULT_DASHBOARD_ICON_SIZE;
     }
   },
 
@@ -3804,10 +3818,10 @@ export const StorageService = {
     try {
       const value = await AsyncStorage.getItem(KEYS.DASHBOARD_NAV_AUTO_HIDE);
       // Off by default so the navigation bar keeps its current always-visible behaviour.
-      return value ? JSON.parse(value) : false;
+      return value ? JSON.parse(value) : DEFAULTS.dashboardNavAutoHide; //false;
     } catch (error) {
       console.error('Error getting dashboard nav auto-hide:', error);
-      return false;
+      return DEFAULTS.dashboardNavAutoHide; //false;
     }
   },
 
@@ -3822,10 +3836,10 @@ export const StorageService = {
   getDashboardNavAutoHideSeconds: async (): Promise<number> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.DASHBOARD_NAV_AUTO_HIDE_SECONDS);
-      return value ? JSON.parse(value) : 4; // hide 4s after the last interaction by default
+      return value ? JSON.parse(value) : DEFAULTS.dashboardNavAutoHideSeconds; //4 // hide 4s after the last interaction by default
     } catch (error) {
       console.error('Error getting dashboard nav auto-hide seconds:', error);
-      return 4;
+      return DEFAULTS.dashboardNavAutoHideSeconds; //4;
     }
   },
 
@@ -3840,10 +3854,10 @@ export const StorageService = {
   getDashboardSwipeBetweenTiles: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.DASHBOARD_SWIPE_BETWEEN_TILES);
-      return value ? JSON.parse(value) : false; // off by default
+      return value ? JSON.parse(value) : DEFAULTS.dashboardSwipeBetweenTiles; //false // off by default
     } catch (error) {
       console.error('Error getting dashboard swipe between tiles:', error);
-      return false;
+      return DEFAULTS.dashboardSwipeBetweenTiles; //false;
     }
   },
 
@@ -3858,10 +3872,10 @@ export const StorageService = {
   getDashboardKeepTilesLoaded: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.DASHBOARD_KEEP_TILES_LOADED);
-      return value ? JSON.parse(value) : false; // off by default: uses more memory
+      return value ? JSON.parse(value) : DEFAULTS.dashboardKeepTilesLoaded; //false // off by default: uses more memory
     } catch (error) {
       console.error('Error getting dashboard keep tiles loaded:', error);
-      return false;
+      return DEFAULTS.dashboardKeepTilesLoaded; //false;
     }
   },
 
@@ -3875,10 +3889,10 @@ export const StorageService = {
 
   getDashboardStartTile: async (): Promise<string> => {
     try {
-      return (await AsyncStorage.getItem(KEYS.DASHBOARD_START_TILE)) || ''; // '' = the grid
+      return (await AsyncStorage.getItem(KEYS.DASHBOARD_START_TILE)) || DEFAULTS.dashboardStartTile; //'' // '' = the grid
     } catch (error) {
       console.error('Error getting dashboard start tile:', error);
-      return '';
+      return DEFAULTS.dashboardStartTile; //'';
     }
   },
 
@@ -3893,10 +3907,10 @@ export const StorageService = {
   getHttpBasicAuthUsername: async (): Promise<string> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.HTTP_BASIC_AUTH_USERNAME);
-      return value ?? '';
+      return value ?? DEFAULTS.httpBasicAuthUsername; //'';
     } catch (error) {
       console.error('Error getting HTTP basic auth username:', error);
-      return '';
+      return DEFAULTS.httpBasicAuthUsername; //'';
     }
   },
 
@@ -3922,7 +3936,7 @@ export const StorageService = {
 
   getConfigUpdatedAt: async (): Promise<string | null> => {
     try { return await AsyncStorage.getItem(KEYS.CONFIG_UPDATED_AT); }
-    catch { return null; }
+    catch { return DEFAULTS.configUpdatedAt; } //null
   },
 
   saveConfigUpdatedAt: async (ts: string): Promise<void> => {
@@ -3933,8 +3947,8 @@ export const StorageService = {
   getConfigVersion: async (): Promise<number> => {
     try {
       const v = await AsyncStorage.getItem(KEYS.CONFIG_VERSION);
-      return v ? parseInt(v, 10) : 0;
-    } catch { return 0; }
+      return v ? parseInt(v, 10) : DEFAULTS.configVersion; //0
+    } catch { return DEFAULTS.configVersion; } //0
   },
 
   saveConfigVersion: async (version: number): Promise<void> => {
@@ -3944,7 +3958,7 @@ export const StorageService = {
 
   getLastSentConfigHash: async (): Promise<string | null> => {
     try { return await AsyncStorage.getItem(KEYS.LAST_SENT_CONFIG_HASH); }
-    catch { return null; }
+    catch { return DEFAULTS.lastSentConfigHash; } //null
   },
 
   saveLastSentConfigHash: async (hash: string): Promise<void> => {
@@ -3973,7 +3987,7 @@ export const StorageService = {
 
   isCloudPromoDismissed: async (): Promise<boolean> => {
     try { return (await AsyncStorage.getItem(KEYS.CLOUD_PROMO_DISMISSED)) === 'true'; }
-    catch (error) { console.error('Error reading cloud promo flag:', error); return false; }
+    catch (error) { console.error('Error reading cloud promo flag:', error); return DEFAULTS.cloudPromoDismissed; } //false
   },
 
   dismissCloudPromo: async (): Promise<void> => {
@@ -3986,9 +4000,9 @@ export const StorageService = {
   getPendingReports: async (): Promise<unknown[]> => {
     try {
       const raw = await AsyncStorage.getItem(KEYS.CLOUD_PENDING_REPORTS);
-      const parsed = raw ? JSON.parse(raw) : [];
-      return Array.isArray(parsed) ? parsed : [];
-    } catch { return []; }
+      const parsed = raw ? JSON.parse(raw) : DEFAULTS.cloudPendingReports; //[]
+      return Array.isArray(parsed) ? parsed : DEFAULTS.cloudPendingReports; //[]
+    } catch { return DEFAULTS.cloudPendingReports; } //[]
   },
 
   savePendingReports: async (reports: unknown[]): Promise<void> => {
@@ -3999,9 +4013,9 @@ export const StorageService = {
   getInflightCommand: async (): Promise<Record<string, unknown> | null> => {
     try {
       const raw = await AsyncStorage.getItem(KEYS.CLOUD_INFLIGHT_COMMAND);
-      const parsed = raw ? JSON.parse(raw) : null;
-      return isPlainObject(parsed) ? parsed : null;
-    } catch { return null; }
+      const parsed = raw ? JSON.parse(raw) : DEFAULTS.cloudInflightCommand; //null
+      return isPlainObject(parsed) ? parsed : DEFAULTS.cloudInflightCommand; //null
+    } catch { return DEFAULTS.cloudInflightCommand; } //null
   },
 
   saveInflightCommand: async (cmd: Record<string, unknown> | null): Promise<void> => {
@@ -4611,7 +4625,7 @@ export const StorageService = {
       return legacyValues.some(([, stored]) => stored ? JSON.parse(stored) : false);
     } catch (error) {
       console.error('Error getting lockscreen controls enabled:', error);
-      return false;
+      return DEFAULTS.lockscreenControlsEnabled; //false;
     }
   },
 
@@ -4626,10 +4640,10 @@ export const StorageService = {
   getLockscreenWifiEnabled: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.LOCKSCREEN_WIFI_ENABLED);
-      return value ? JSON.parse(value) : false;
+      return value ? JSON.parse(value) : DEFAULTS.lockscreenWifiEnabled; //false;
     } catch (error) {
       console.error('Error getting lockscreen wifi enabled:', error);
-      return false;
+      return DEFAULTS.lockscreenWifiEnabled; //false;
     }
   },
 
@@ -4644,10 +4658,10 @@ export const StorageService = {
   getLockscreenBluetoothEnabled: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.LOCKSCREEN_BLUETOOTH_ENABLED);
-      return value ? JSON.parse(value) : false;
+      return value ? JSON.parse(value) : DEFAULTS.lockscreenBluetoothEnabled; //false;
     } catch (error) {
       console.error('Error getting lockscreen bluetooth enabled:', error);
-      return false;
+      return DEFAULTS.lockscreenBluetoothEnabled; //false;
     }
   },
 
@@ -4662,10 +4676,10 @@ export const StorageService = {
   getLockscreenEmergencyCallEnabled: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.LOCKSCREEN_EMERGENCY_CALL_ENABLED);
-      return value ? JSON.parse(value) : false;
+      return value ? JSON.parse(value) : DEFAULTS.lockscreenEmergencyCallEnabled; //false;
     } catch (error) {
       console.error('Error getting lockscreen emergency call enabled:', error);
-      return false;
+      return DEFAULTS.lockscreenEmergencyCallEnabled; //false;
     }
   },
 
@@ -4680,10 +4694,10 @@ export const StorageService = {
   getLockscreenAudioEnabled: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.LOCKSCREEN_AUDIO_ENABLED);
-      return value ? JSON.parse(value) : false;
+      return value ? JSON.parse(value) : DEFAULTS.lockscreenAudioEnabled; //false;
     } catch (error) {
       console.error('Error getting lockscreen audio enabled:', error);
-      return false;
+      return DEFAULTS.lockscreenAudioEnabled; //false;
     }
   },
 
@@ -4698,10 +4712,10 @@ export const StorageService = {
   getLockscreenFlashlightEnabled: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.LOCKSCREEN_FLASHLIGHT_ENABLED);
-      return value ? JSON.parse(value) : false;
+      return value ? JSON.parse(value) : DEFAULTS.lockscreenFlashlightEnabled; //false;
     } catch (error) {
       console.error('Error getting lockscreen flashlight enabled:', error);
-      return false;
+      return DEFAULTS.lockscreenFlashlightEnabled; //false;
     }
   },
 
@@ -4716,10 +4730,10 @@ export const StorageService = {
   getLockscreenBrightnessEnabled: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.LOCKSCREEN_BRIGHTNESS_ENABLED);
-      return value ? JSON.parse(value) : false;
+      return value ? JSON.parse(value) : DEFAULTS.lockscreenBrightnessEnabled; //false;
     } catch (error) {
       console.error('Error getting lockscreen brightness enabled:', error);
-      return false;
+      return DEFAULTS.lockscreenBrightnessEnabled; //false;
     }
   },
 
@@ -4734,10 +4748,10 @@ export const StorageService = {
   getLockscreenRotationLockEnabled: async (): Promise<boolean> => {
     try {
       const value = await AsyncStorage.getItem(KEYS.LOCKSCREEN_ROTATION_LOCK_ENABLED);
-      return value ? JSON.parse(value) : false;
+      return value ? JSON.parse(value) : DEFAULTS.lockscreenRotationLockEnabled; //false;
     } catch (error) {
       console.error('Error getting lockscreen rotation lock enabled:', error);
-      return false;
+      return DEFAULTS.lockscreenRotationLockEnabled; //false;
     }
   },
 
