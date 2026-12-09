@@ -13,6 +13,7 @@ import { SupportedLanguage } from '../i18n'
 export interface Settings {
   initialPin: string; // Not in KEYS; used in PinScreen.tsx (hard coded '1234')
   initialLanguage: SupportedLanguage; // Not in KEYS; used in SettingsScreenNew.tsx
+  defaultTab: 'general' | 'dashboard' | 'display' | 'security' | 'advanced'; // Not in KEYS; used in SettingsScreenNew
 
   url: string | null; // KEYS.URL
   pin: string | null; // KEYS.PIN
@@ -259,6 +260,7 @@ export interface Settings {
 export const DEFAULT_SETTINGS: Settings = {
   initialPin: '1234', // Not used in StorageService; PinScreen.tsx was hard-coded '1234'
   initialLanguage: 'en', // Not used in StorageService; SettingsScreenNew.tsx was hard-coded 'en'
+  defaultTab: 'general', // Not used in StorageService; SettingsScreenNew.tsx was hard-coded 'general'
 
   /* General Tab */ 
 
@@ -540,18 +542,22 @@ export const DEFAULT_SETTINGS: Settings = {
 
 // For hiding components/cards in settings menus
 // NOTE: not for use in states; these are constants that will permanently hide settings menu options
-export interface SettingsVisability {
-  // SettingsScreenNew
-  // // showRecurringEditor: boolean;
-  // // showOneTimeEditor: boolean;
-  // // showScheduleRuleEditor: boolean;
+export interface SettingsVisibility {
+  // Tabs
+  tabGeneral: boolean;
+  tabDashboard: boolean;
+  tabDisplay: boolean;
+  tabSecurity: boolean;
+  tabAdvanced: boolean;
 }
 
-export const SETTINGS_VISABILITIES: SettingsVisability = {
-  // SettingsScreenNew
-  // // showRecurringEditor: false,
-  // // showOneTimeEditor: false,
-  // // showScheduleRuleEditor: false,
+export const SETTINGS_VISIBILITY_CONFIG: SettingsVisibility = {
+  // Tabs
+  tabGeneral: true,
+  tabDashboard: true,
+  tabDisplay: true,
+  tabSecurity: true,
+  tabAdvanced: true,
 }
 
 // settings menu heirarchy

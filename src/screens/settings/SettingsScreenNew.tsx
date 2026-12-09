@@ -43,7 +43,7 @@ import type { RootStackParamList } from '../../navigation/AppNavigator';
 
 import { Colors, Spacing, Typography } from '../../theme';
 import { settingsStyles } from './styles/settingsStyles';
-import {DEFAULT_SETTINGS as DEFAULTS, SETTINGS_VISABILITIES } from '../../config/defaults'
+import {DEFAULT_SETTINGS as DEFAULTS, SETTINGS_VISIBILITY_CONFIG as VISIBILITY } from '../../config/defaults'
 import {
   GeneralTab,
   DisplayTab,
@@ -77,25 +77,26 @@ interface SettingsScreenProps {
 import Icon, { IconName, IconMap } from '../../components/Icon';
 
 // Tab configuration
-const TABS: { id: string; label: string; icon: IconName }[] = [
-  { id: 'general', label: 'General', icon: 'home' },
-  { id: 'dashboard', label: 'Dashboard', icon: 'view-dashboard' },
-  { id: 'display', label: 'Display', icon: 'monitor' },
-  { id: 'security', label: 'Security', icon: 'shield-lock' },
-  { id: 'advanced', label: 'Advanced', icon: 'cog' },
+const TABS: { id: string; label: string; icon: IconName; visibility: boolean }[] = [
+  { id: 'general', label: 'General', icon: 'home', visibility: VISIBILITY.tabGeneral },
+  { id: 'dashboard', label: 'Dashboard', icon: 'view-dashboard', visibility: VISIBILITY.tabDashboard },
+  { id: 'display', label: 'Display', icon: 'monitor', visibility: VISIBILITY.tabDisplay },
+  { id: 'security', label: 'Security', icon: 'shield-lock', visibility: VISIBILITY.tabSecurity },
+  { id: 'advanced', label: 'Advanced', icon: 'cog', visibility: VISIBILITY.tabAdvanced },
 ];
+const VISIBLE_TABS = TABS.filter((tab) => tab.visibility);
 
 const SettingsScreenNew: React.FC<SettingsScreenProps> = ({ navigation, route }) => {
   const { t } = useTranslation();
   // Active tab: the welcome screen can open Settings straight on a given tab
   const [activeTab, setActiveTab] = useState(() => {
     const requested = route?.params?.initialTab;
-    return TABS.some((tab) => tab.id === requested) ? (requested as string) : 'general';
+    return TABS.some((tab) => tab.id === requested) ? (requested as string) : DEFAULTS.defaultTab;
   });
   
   // All state from original SettingsScreen
-  const [url, setUrl] = useState<string>(DEFAULTS.url === null ? '' : DEFAULTS.url);
-  const [pin, setPin] = useState<string>(DEFAULTS.pin === null ? '' : DEFAULTS.pin);
+  const [url, setUrl] = useState<string>(DEFAULTS.url ?? '');
+  const [pin, setPin] = useState<string>(DEFAULTS.pin ?? '');
   const [isPinConfigured, setIsPinConfigured] = useState<boolean>(false);
   const [pinMode, setPinMode] = useState<'numeric' | 'alphanumeric'>(DEFAULTS.pinMode);
   const [initialPinMode, setInitialPinMode] = useState<'numeric' | 'alphanumeric'>(DEFAULTS.pinMode);
@@ -138,7 +139,7 @@ const SettingsScreenNew: React.FC<SettingsScreenProps> = ({ navigation, route })
 
   // External app states
   const [displayMode, setDisplayMode] = useState<'webview' | 'external_app' | 'media_player'>(DEFAULTS.displayMode);
-  const [externalAppPackage, setExternalAppPackage] = useState<string>(DEFAULTS.externalAppPackage === null ? '' : DEFAULTS.externalAppPackage);
+  const [externalAppPackage, setExternalAppPackage] = useState<string>(DEFAULTS.externalAppPackage ?? '');
   const [autoRelaunchApp, setAutoRelaunchApp] = useState<boolean>(DEFAULTS.autoRelaunchApp);
   const [overlayButtonVisible, setOverlayButtonVisible] = useState<boolean>(DEFAULTS.overlayButtonVisible);
   const [backButtonMode, setBackButtonMode] = useState<string>(DEFAULTS.backButtonMode);
@@ -698,7 +699,7 @@ const SettingsScreenNew: React.FC<SettingsScreenProps> = ({ navigation, route })
     const savedKeepScreenOn = await StorageService.getKeepScreenOn();
 
     setDisplayMode(savedDisplayMode);
-    setExternalAppPackage(savedExternalAppPackage ?? '');
+    setExternalAppPackage(savedExternalAppPackage ?? DEFAULTS.externalAppPackage ?? '');
     setAutoRelaunchApp(savedAutoRelaunchApp);
 
     // Managed apps
@@ -2601,7 +2602,7 @@ const SettingsScreenNew: React.FC<SettingsScreenProps> = ({ navigation, route })
         
         {/* Tab Bar */}
         <View style={settingsStyles.tabBar}>
-          {TABS.map((tab) => (
+          {VISIBLE_TABS.map((tab) => (
             <TouchableOpacity
               key={tab.id}
               style={[settingsStyles.tab, activeTab === tab.id && settingsStyles.tabActive]}
