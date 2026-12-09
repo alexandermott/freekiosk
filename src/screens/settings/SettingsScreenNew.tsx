@@ -43,6 +43,7 @@ import type { RootStackParamList } from '../../navigation/AppNavigator';
 
 import { Colors, Spacing, Typography } from '../../theme';
 import { settingsStyles } from './styles/settingsStyles';
+import {DEFAULT_SETTINGS as DEFAULTS, SETTINGS_VISABILITIES } from '../../config/defaults'
 import {
   GeneralTab,
   DisplayTab,
@@ -93,185 +94,188 @@ const SettingsScreenNew: React.FC<SettingsScreenProps> = ({ navigation, route })
   });
   
   // All state from original SettingsScreen
-  const [url, setUrl] = useState<string>('');
-  const [pin, setPin] = useState<string>('');
+  const [url, setUrl] = useState<string>(DEFAULTS.url === null ? '' : DEFAULTS.url);
+  const [pin, setPin] = useState<string>(DEFAULTS.pin === null ? '' : DEFAULTS.pin);
   const [isPinConfigured, setIsPinConfigured] = useState<boolean>(false);
-  const [pinMode, setPinMode] = useState<'numeric' | 'alphanumeric'>('numeric');
-  const [initialPinMode, setInitialPinMode] = useState<'numeric' | 'alphanumeric'>('numeric');
+  const [pinMode, setPinMode] = useState<'numeric' | 'alphanumeric'>(DEFAULTS.pinMode);
+  const [initialPinMode, setInitialPinMode] = useState<'numeric' | 'alphanumeric'>(DEFAULTS.pinMode);
   const [pinModeChanged, setPinModeChanged] = useState<boolean>(false);
-  const [pinMaxAttempts, setPinMaxAttempts] = useState<number>(5);
-  const [pinMaxAttemptsText, setPinMaxAttemptsText] = useState<string>('5');
-  const [autoReload, setAutoReload] = useState<boolean>(false);
-  const [hideErrorUrl, setHideErrorUrl] = useState<boolean>(false);
-  const [alwaysLoadFromNetwork, setAlwaysLoadFromNetwork] = useState<boolean>(false);
-  const [kioskEnabled, setKioskEnabled] = useState<boolean>(false);
-  const [autoLaunchEnabled, setAutoLaunchEnabled] = useState<boolean>(false);
-  const [screenLockCompatEnabled, setScreenLockCompatEnabled] = useState<boolean>(false);
-  const [defaultLauncherEnabled, setDefaultLauncherEnabled] = useState<boolean>(false);
-  const [screensaverEnabled, setScreensaverEnabled] = useState<boolean>(false);
-  const [inactivityDelay, setInactivityDelay] = useState<string>('10');
+  const [pinMaxAttempts, setPinMaxAttempts] = useState<number>(DEFAULTS.pinMaxAttempts);
+  const [pinMaxAttemptsText, setPinMaxAttemptsText] = useState<string>(String(DEFAULTS.pinMaxAttempts));
+  const [autoReload, setAutoReload] = useState<boolean>(DEFAULTS.autoReload);
+  const [hideErrorUrl, setHideErrorUrl] = useState<boolean>(DEFAULTS.hideErrorUrl);
+  const [alwaysLoadFromNetwork, setAlwaysLoadFromNetwork] = useState<boolean>(DEFAULTS.alwaysLoadFromNetwork);
+  const [kioskEnabled, setKioskEnabled] = useState<boolean>(DEFAULTS.kioskEnabled);
+  const [autoLaunchEnabled, setAutoLaunchEnabled] = useState<boolean>(DEFAULTS.autoLaunch);
+  const [screenLockCompatEnabled, setScreenLockCompatEnabled] = useState<boolean>(DEFAULTS.screenLockCompat);
+  const [defaultLauncherEnabled, setDefaultLauncherEnabled] = useState<boolean>(DEFAULTS.defaultLauncher);
+  const [screensaverEnabled, setScreensaverEnabled] = useState<boolean>(DEFAULTS.screensaverEnabled);
+  // NOTE: Divide DEFAULT_SETTINGS.screensaverInactivityDelay as that is a number in milliseconds whereas inactivityDelay state is string in minutes
+  const [inactivityDelay, setInactivityDelay] = useState<string>(String(DEFAULTS.screensaverInactivityDelay / 60000));
   // What was stored and how the field showed it: an untouched field is saved back as it was (utils/inactivityDelay)
   const storedInactivityDelayRef = useRef<StoredInactivityDelay | null>(null);
-  const [motionEnabled, setMotionEnabled] = useState<boolean>(false);
-  const [motionSensitivity, setMotionSensitivity] = useState<'low' | 'medium' | 'high'>('medium');
-  const [motionCameraPosition, setMotionCameraPosition] = useState<'front' | 'back'>('front');
-  const [proximityEnabled, setProximityEnabled] = useState<boolean>(false);
-  const [motionRequireFace, setMotionRequireFace] = useState<boolean>(false);
-  const [availableCameras, setAvailableCameras] = useState<Array<{position: 'front' | 'back', id: string}>>([]);
-  const [screensaverBrightness, setScreensaverBrightness] = useState<number>(0);
-  const [screensaverType, setScreensaverType] = useState<'dim' | 'url' | 'video'>('dim');
-  const [screensaverUrl, setScreensaverUrl] = useState<string>('');
-  const [screensaverVideoItems, setScreensaverVideoItems] = useState<MediaItem[]>([]);
-  const [screensaverVideoLoop, setScreensaverVideoLoop] = useState<boolean>(true);
-  const [screensaverKeepExternalApp, setScreensaverKeepExternalApp] = useState<boolean>(false);
-  const [screensaverFadeSeconds, setScreensaverFadeSeconds] = useState<number>(0);
+  // NOTE: some of these props have overlap between "screensaverMotionX" and just "motionX";
+  //       used "screensaver" defaults wherever possible
+  const [motionEnabled, setMotionEnabled] = useState<boolean>(DEFAULTS.screensaverMotionEnabled);
+  const [motionSensitivity, setMotionSensitivity] = useState<'low' | 'medium' | 'high'>(DEFAULTS.screensaverMotionSensitivity);
+  const [motionCameraPosition, setMotionCameraPosition] = useState<'front' | 'back'>(DEFAULTS.motionCameraPosition);
+  const [proximityEnabled, setProximityEnabled] = useState<boolean>(DEFAULTS.screensaverProximityEnabled);
+  const [motionRequireFace, setMotionRequireFace] = useState<boolean>(DEFAULTS.screensaverMotionRequireFace);
+  const [availableCameras, setAvailableCameras] = useState<Array<{position: 'front' | 'back', id: string}>>([]); 
+  const [screensaverBrightness, setScreensaverBrightness] = useState<number>(DEFAULTS.screensaverBrightness);
+  const [screensaverType, setScreensaverType] = useState<'dim' | 'url' | 'video'>(DEFAULTS.screensaverType);
+  const [screensaverUrl, setScreensaverUrl] = useState<string>(DEFAULTS.screensaverUrl);
+  const [screensaverVideoItems, setScreensaverVideoItems] = useState<MediaItem[]>(DEFAULTS.screensaverVideoItems);
+  const [screensaverVideoLoop, setScreensaverVideoLoop] = useState<boolean>(DEFAULTS.screensaverVideoLoop);
+  const [screensaverKeepExternalApp, setScreensaverKeepExternalApp] = useState<boolean>(DEFAULTS.screensaverKeepExternalApp);
+  const [screensaverFadeSeconds, setScreensaverFadeSeconds] = useState<number>(DEFAULTS.screensaverFadeSeconds);
   const [pickingScreensaverMedia, setPickingScreensaverMedia] = useState<boolean>(false);
-  const [defaultBrightness, setDefaultBrightness] = useState<number>(0.5);
+  const [defaultBrightness, setDefaultBrightness] = useState<number>(DEFAULTS.defaultBrightness);
   const [certificates, setCertificates] = useState<CertificateInfo[]>([]);
 
   // Dashboard states
-  const [dashboardModeEnabled, setDashboardModeEnabled] = useState<boolean>(false);
+  const [dashboardModeEnabled, setDashboardModeEnabled] = useState<boolean>(DEFAULTS.dashboardModeEnabled);
 
   // External app states
-  const [displayMode, setDisplayMode] = useState<'webview' | 'external_app' | 'media_player'>('webview');
-  const [externalAppPackage, setExternalAppPackage] = useState<string>('');
-  const [autoRelaunchApp, setAutoRelaunchApp] = useState<boolean>(true);
-  const [overlayButtonVisible, setOverlayButtonVisible] = useState<boolean>(false);
-  const [backButtonMode, setBackButtonMode] = useState<string>('test');
-  const [backButtonTimerDelay, setBackButtonTimerDelay] = useState<string>('10');
+  const [displayMode, setDisplayMode] = useState<'webview' | 'external_app' | 'media_player'>(DEFAULTS.displayMode);
+  const [externalAppPackage, setExternalAppPackage] = useState<string>(DEFAULTS.externalAppPackage === null ? '' : DEFAULTS.externalAppPackage);
+  const [autoRelaunchApp, setAutoRelaunchApp] = useState<boolean>(DEFAULTS.autoRelaunchApp);
+  const [overlayButtonVisible, setOverlayButtonVisible] = useState<boolean>(DEFAULTS.overlayButtonVisible);
+  const [backButtonMode, setBackButtonMode] = useState<string>(DEFAULTS.backButtonMode);
+  const [backButtonTimerDelay, setBackButtonTimerDelay] = useState<string>(String(DEFAULTS.backButtonTimerDelay));
   const [installedApps, setInstalledApps] = useState<AppInfo[]>([]);
   const [showAppPicker, setShowAppPicker] = useState<boolean>(false);
   const [loadingApps, setLoadingApps] = useState<boolean>(false);
   const [hasOverlayPermission, setHasOverlayPermission] = useState<boolean>(false);
   const [hasUsageStatsPermission, setHasUsageStatsPermission] = useState<boolean>(false);
   const [isDeviceOwner, setIsDeviceOwner] = useState<boolean>(false);
-  const [managedApps, setManagedApps] = useState<ManagedApp[]>([]);
-  const [externalAppMode, setExternalAppMode] = useState<'single' | 'multi'>('single');
+  const [managedApps, setManagedApps] = useState<ManagedApp[]>(DEFAULTS.managedApps); 
+  const [externalAppMode, setExternalAppMode] = useState<'single' | 'multi'>(DEFAULTS.externalAppMode);
   const [multiAppAppearance, setMultiAppAppearance] = useState<MultiAppAppearance>({ ...DEFAULT_MULTI_APP_APPEARANCE });
-  const [statusBarEnabled, setStatusBarEnabled] = useState<boolean>(false);
-  const [statusBarOnOverlay, setStatusBarOnOverlay] = useState<boolean>(true);
-  const [statusBarOnReturn, setStatusBarOnReturn] = useState<boolean>(true);
-  const [showBattery, setShowBattery] = useState<boolean>(true);
-  const [showWifi, setShowWifi] = useState<boolean>(true);
-  const [showBluetooth, setShowBluetooth] = useState<boolean>(true);
-  const [showVolume, setShowVolume] = useState<boolean>(true);
-  const [showTime, setShowTime] = useState<boolean>(true);
-  const [statusBarTheme, setStatusBarTheme] = useState<'dark' | 'light'>('dark');
-  const [language, setLanguage] = useState<SupportedLanguage>('en');
-  const [keyboardMode, setKeyboardMode] = useState<string>('default');
-  const [screenOrientation, setScreenOrientation] = useState<string>('auto');
-  const [allowPowerButton, setAllowPowerButton] = useState<boolean>(true);
-  const [blockFactoryReset, setBlockFactoryReset] = useState<boolean>(false);
-  const [allowRemoteScreenshot, setAllowRemoteScreenshot] = useState<boolean>(false);
-  const [allowHardwareScreenshot, setAllowHardwareScreenshot] = useState<boolean>(false);
-  const [allowUsbDebugDialog, setAllowUsbDebugDialog] = useState<boolean>(false);
-  const [allowNfcTags, setAllowNfcTags] = useState<boolean>(false);
-  const [allowNotifications, setAllowNotifications] = useState<boolean>(false);
-  const [allowSystemInfo, setAllowSystemInfo] = useState<boolean>(false);
-  const [returnMode, setReturnMode] = useState<string>('tap_anywhere');
-  const [returnTapCount, setReturnTapCount] = useState<string>('5');
-  const [returnTapTimeout, setReturnTapTimeout] = useState<string>('1500');
-  const [returnButtonPosition, setReturnButtonPosition] = useState<string>('bottom-right');
-  const [volumeUp5TapEnabled, setVolumeUp5TapEnabled] = useState<boolean>(true);
-  const [volumeControlMode, setVolumeControlMode] = useState<string>('normal');
-  const [volumeMinimumPercent, setVolumeMinimumPercent] = useState<string>('20');
+  const [statusBarEnabled, setStatusBarEnabled] = useState<boolean>(DEFAULTS.statusBarEnabled);
+  const [statusBarOnOverlay, setStatusBarOnOverlay] = useState<boolean>(DEFAULTS.statusBarOnOverlay);
+  const [statusBarOnReturn, setStatusBarOnReturn] = useState<boolean>(DEFAULTS.statusBarOnReturn);
+  const [showBattery, setShowBattery] = useState<boolean>(DEFAULTS.statusBarShowBattery);
+  const [showWifi, setShowWifi] = useState<boolean>(DEFAULTS.statusBarShowWifi);
+  const [showBluetooth, setShowBluetooth] = useState<boolean>(DEFAULTS.statusBarShowBluetooth);
+  const [showVolume, setShowVolume] = useState<boolean>(DEFAULTS.statusBarShowVolume);
+  const [showTime, setShowTime] = useState<boolean>(DEFAULTS.statusBarShowTime);
+  const [statusBarTheme, setStatusBarTheme] = useState<'dark' | 'light'>(DEFAULTS.statusBarTheme);
+  const [language, setLanguage] = useState<SupportedLanguage>(DEFAULTS.initialLanguage);
+  const [keyboardMode, setKeyboardMode] = useState<string>(DEFAULTS.keyboardMode);
+  const [screenOrientation, setScreenOrientation] = useState<string>(DEFAULTS.screenOrientation);
+  const [allowPowerButton, setAllowPowerButton] = useState<boolean>(DEFAULTS.allowPowerButton);
+  const [blockFactoryReset, setBlockFactoryReset] = useState<boolean>(DEFAULTS.blockFactoryReset);
+  const [allowRemoteScreenshot, setAllowRemoteScreenshot] = useState<boolean>(DEFAULTS.allowRemoteScreenshot);
+  const [allowHardwareScreenshot, setAllowHardwareScreenshot] = useState<boolean>(DEFAULTS.allowHardwareScreenshot);
+  const [allowUsbDebugDialog, setAllowUsbDebugDialog] = useState<boolean>(DEFAULTS.allowUsbDebugDialog);
+  const [allowNfcTags, setAllowNfcTags] = useState<boolean>(DEFAULTS.allowNfcTags);
+  const [allowNotifications, setAllowNotifications] = useState<boolean>(DEFAULTS.allowNotifications);
+  const [allowSystemInfo, setAllowSystemInfo] = useState<boolean>(DEFAULTS.allowSystemInfo);
+  const [returnMode, setReturnMode] = useState<string>(DEFAULTS.returnMode);
+  const [returnTapCount, setReturnTapCount] = useState<string>(String(DEFAULTS.returnTapCount));
+  const [returnTapTimeout, setReturnTapTimeout] = useState<string>(String(DEFAULTS.returnTapTimeout));
+  const [returnButtonPosition, setReturnButtonPosition] = useState<string>(DEFAULTS.returnButtonPosition);
+  const [volumeUp5TapEnabled, setVolumeUp5TapEnabled] = useState<boolean>(DEFAULTS.volumeUp5tapEnabled);
+  const [volumeControlMode, setVolumeControlMode] = useState<string>(DEFAULTS.volumeControlMode);
+  const [volumeMinimumPercent, setVolumeMinimumPercent] = useState<string>(String(DEFAULTS.volumeMinimumPercent));
   
   // URL Rotation states
-  const [urlRotationEnabled, setUrlRotationEnabled] = useState<boolean>(false);
-  const [urlRotationList, setUrlRotationList] = useState<string[]>([]);
-  const [urlRotationInterval, setUrlRotationInterval] = useState<string>('30');
-  const [urlRotationPauseOnTouch, setUrlRotationPauseOnTouch] = useState<boolean>(false);
-  const [urlRotationResumeDelay, setUrlRotationResumeDelay] = useState<string>('60');
+  const [urlRotationEnabled, setUrlRotationEnabled] = useState<boolean>(DEFAULTS.urlRotationEnabled);
+  const [urlRotationList, setUrlRotationList] = useState<string[]>(DEFAULTS.urlRotationList);
+  const [urlRotationInterval, setUrlRotationInterval] = useState<string>(String(DEFAULTS.urlRotationInterval));
+  const [urlRotationPauseOnTouch, setUrlRotationPauseOnTouch] = useState<boolean>(DEFAULTS.urlRotationPauseOnTouch);
+  const [urlRotationResumeDelay, setUrlRotationResumeDelay] = useState<string>(String(DEFAULTS.urlRotationResumeDelay));
   
   // URL Planner states
-  const [urlPlannerEnabled, setUrlPlannerEnabled] = useState<boolean>(false);
-  const [urlPlannerEvents, setUrlPlannerEvents] = useState<any[]>([]);
+  const [urlPlannerEnabled, setUrlPlannerEnabled] = useState<boolean>(DEFAULTS.urlPlannerEnabled);
+  const [urlPlannerEvents, setUrlPlannerEvents] = useState<any[]>(DEFAULTS.urlPlannerEvents);
   const [showRecurringEditor, setShowRecurringEditor] = useState<boolean>(false);
   const [showOneTimeEditor, setShowOneTimeEditor] = useState<boolean>(false);
   const [editingEvent, setEditingEvent] = useState<any | null>(null);
   
   // WebView Back Button states
-  const [webViewBackButtonEnabled, setWebViewBackButtonEnabled] = useState<boolean>(false);
-  const [webViewBackButtonXPercent, setWebViewBackButtonXPercent] = useState<string>('2');
-  const [webViewBackButtonYPercent, setWebViewBackButtonYPercent] = useState<string>('10');
-  const [restartButtonEnabled, setRestartButtonEnabled] = useState<boolean>(false);
-  const [restartButtonLongPressSeconds, setRestartButtonLongPressSeconds] = useState<number>(5);
+  const [webViewBackButtonEnabled, setWebViewBackButtonEnabled] = useState<boolean>(DEFAULTS.webviewBackButtonEnabled);
+  const [webViewBackButtonXPercent, setWebViewBackButtonXPercent] = useState<string>(String(DEFAULTS.webviewBackButtonXPercent));
+  const [webViewBackButtonYPercent, setWebViewBackButtonYPercent] = useState<string>(String(DEFAULTS.webviewBackButtonYPercent));
+  const [restartButtonEnabled, setRestartButtonEnabled] = useState<boolean>(DEFAULTS.restartButtonEnabled);
+  const [restartButtonLongPressSeconds, setRestartButtonLongPressSeconds] = useState<number>(DEFAULTS.restartButtonLongPressSeconds);
 
   // Auto-Brightness states
-  const [autoBrightnessEnabled, setAutoBrightnessEnabled] = useState<boolean>(false);
-  const [autoBrightnessMin, setAutoBrightnessMin] = useState<number>(0.1);
-  const [autoBrightnessMax, setAutoBrightnessMax] = useState<number>(1.0);
-  const [autoBrightnessOffset, setAutoBrightnessOffset] = useState<number>(0.0);
+  const [autoBrightnessEnabled, setAutoBrightnessEnabled] = useState<boolean>(DEFAULTS.autoBrightnessEnabled);
+  const [autoBrightnessMin, setAutoBrightnessMin] = useState<number>(DEFAULTS.autoBrightnessMin);
+  const [autoBrightnessMax, setAutoBrightnessMax] = useState<number>(DEFAULTS.autoBrightnessMax);
+  const [autoBrightnessOffset, setAutoBrightnessOffset] = useState<number>(DEFAULTS.autoBrightnessOffset);
   const [currentLightLevel, setCurrentLightLevel] = useState<number>(0);
   const [hasLightSensor, setHasLightSensor] = useState<boolean>(true);
   
   // Brightness Management (allow system to manage)
-  const [brightnessManagementEnabled, setBrightnessManagementEnabled] = useState<boolean>(true);
+  const [brightnessManagementEnabled, setBrightnessManagementEnabled] = useState<boolean>(DEFAULTS.brightnessManagementEnabled);
   
   // Screen Sleep Scheduler states
-  const [screenSchedulerEnabled, setScreenSchedulerEnabled] = useState<boolean>(false);
-  const [screenSchedulerRules, setScreenSchedulerRules] = useState<ScreenScheduleRule[]>([]);
-  const [screenSchedulerWakeOnTouch, setScreenSchedulerWakeOnTouch] = useState<boolean>(true);
-  const [keepScreenOn, setKeepScreenOn] = useState<boolean>(true);
-  const [autoWakeOnScreenOff, setAutoWakeOnScreenOff] = useState<boolean>(false);
+  const [screenSchedulerEnabled, setScreenSchedulerEnabled] = useState<boolean>(DEFAULTS.screenSchedulerEnabled);
+  const [screenSchedulerRules, setScreenSchedulerRules] = useState<ScreenScheduleRule[]>(DEFAULTS.screenSchedulerRules);
+  const [screenSchedulerWakeOnTouch, setScreenSchedulerWakeOnTouch] = useState<boolean>(DEFAULTS.screenSchedulerWakeOnTouch);
+  const [keepScreenOn, setKeepScreenOn] = useState<boolean>(DEFAULTS.keepScreenOn);
+  const [autoWakeOnScreenOff, setAutoWakeOnScreenOff] = useState<boolean>(DEFAULTS.autoWakeOnScreenOff);
   const [showScheduleRuleEditor, setShowScheduleRuleEditor] = useState<boolean>(false);
   const [editingScheduleRule, setEditingScheduleRule] = useState<ScreenScheduleRule | null>(null);
   
   // Inactivity Return to Home states
-  const [inactivityReturnEnabled, setInactivityReturnEnabled] = useState<boolean>(false);
-  const [inactivityReturnDelay, setInactivityReturnDelay] = useState<string>('60');
-  const [inactivityReturnResetOnNav, setInactivityReturnResetOnNav] = useState<boolean>(true);
-  const [inactivityReturnClearCache, setInactivityReturnClearCache] = useState<boolean>(false);
-  const [inactivityReturnScrollTop, setInactivityReturnScrollTop] = useState<boolean>(true);
+  const [inactivityReturnEnabled, setInactivityReturnEnabled] = useState<boolean>(DEFAULTS.inactivityReturnEnabled);
+  const [inactivityReturnDelay, setInactivityReturnDelay] = useState<string>(String(DEFAULTS.inactivityReturnDelay));
+  const [inactivityReturnResetOnNav, setInactivityReturnResetOnNav] = useState<boolean>(DEFAULTS.inactivityReturnResetOnNav);
+  const [inactivityReturnClearCache, setInactivityReturnClearCache] = useState<boolean>(DEFAULTS.inactivityReturnClearCache);
+  const [inactivityReturnScrollTop, setInactivityReturnScrollTop] = useState<boolean>(DEFAULTS.inactivityReturnScrollTop);
   
   // URL Filtering states
-  const [urlFilterEnabled, setUrlFilterEnabled] = useState<boolean>(false);
-  const [urlFilterMode, setUrlFilterMode] = useState<string>('blacklist');
-  const [urlFilterList, setUrlFilterList] = useState<string[]>([]);
-  const [urlFilterShowFeedback, setUrlFilterShowFeedback] = useState<boolean>(false);
+  const [urlFilterEnabled, setUrlFilterEnabled] = useState<boolean>(DEFAULTS.urlFilterEnabled);
+  const [urlFilterMode, setUrlFilterMode] = useState<string>(DEFAULTS.urlFilterMode);
+  const [urlFilterList, setUrlFilterList] = useState<string[]>(DEFAULTS.urlFilterList);
+  const [urlFilterShowFeedback, setUrlFilterShowFeedback] = useState<boolean>(DEFAULTS.urlFilterShowFeedback);
 
   // Lock Screen Controls states
-  const [lockscreenControlsEnabled, setLockscreenControlsEnabled] = useState<boolean>(false);
-  const [lockscreenWifiEnabled, setLockscreenWifiEnabled] = useState<boolean>(false);
-  const [lockscreenBluetoothEnabled, setLockscreenBluetoothEnabled] = useState<boolean>(false);
-  const [lockscreenEmergencyCallEnabled, setLockscreenEmergencyCallEnabled] = useState<boolean>(false);
-  const [lockscreenAudioEnabled, setLockscreenAudioEnabled] = useState<boolean>(false);
-  const [lockscreenFlashlightEnabled, setLockscreenFlashlightEnabled] = useState<boolean>(false);
-  const [lockscreenBrightnessEnabled, setLockscreenBrightnessEnabled] = useState<boolean>(false);
-  const [lockscreenRotationLockEnabled, setLockscreenRotationLockEnabled] = useState<boolean>(false);
-  const [lockscreenRotationLockAvailable, setLockscreenRotationLockAvailable] = useState<boolean>(false);
+  const [lockscreenControlsEnabled, setLockscreenControlsEnabled] = useState<boolean>(DEFAULTS.lockscreenControlsEnabled);
+  const [lockscreenWifiEnabled, setLockscreenWifiEnabled] = useState<boolean>(DEFAULTS.lockscreenWifiEnabled);
+  const [lockscreenBluetoothEnabled, setLockscreenBluetoothEnabled] = useState<boolean>(DEFAULTS.lockscreenBluetoothEnabled);
+  const [lockscreenEmergencyCallEnabled, setLockscreenEmergencyCallEnabled] = useState<boolean>(DEFAULTS.lockscreenEmergencyCallEnabled);
+  const [lockscreenAudioEnabled, setLockscreenAudioEnabled] = useState<boolean>(DEFAULTS.lockscreenAudioEnabled);
+  const [lockscreenFlashlightEnabled, setLockscreenFlashlightEnabled] = useState<boolean>(DEFAULTS.lockscreenFlashlightEnabled);
+  const [lockscreenBrightnessEnabled, setLockscreenBrightnessEnabled] = useState<boolean>(DEFAULTS.lockscreenBrightnessEnabled);
+  const [lockscreenRotationLockEnabled, setLockscreenRotationLockEnabled] = useState<boolean>(DEFAULTS.lockscreenRotationLockEnabled);
+  const [lockscreenRotationLockAvailable, setLockscreenRotationLockAvailable] = useState<boolean>(DEFAULTS.lockscreenRotationLockEnabled);
 
   // PDF Viewer state
-  const [pdfViewerEnabled, setPdfViewerEnabled] = useState<boolean>(false);
+  const [pdfViewerEnabled, setPdfViewerEnabled] = useState<boolean>(DEFAULTS.pdfViewerEnabled);
   
   // Printing state
-  const [windowPrintEnabled, setWindowPrintEnabled] = useState<boolean>(false);
-  const [printPaperSize, setPrintPaperSize] = useState<string>('A4');
-  const [silentPrintEnabled, setSilentPrintEnabled] = useState<boolean>(false);
-  const [silentPrintWindowPrint, setSilentPrintWindowPrint] = useState<boolean>(false);
-  const [escPosWidthDots, setEscPosWidthDots] = useState<number>(384);
-  const [escPosCut, setEscPosCut] = useState<boolean>(false);
-  const [escPosFeedLines, setEscPosFeedLines] = useState<number>(0);
-  const [printOrigins, setPrintOrigins] = useState<string[] | null>(null);
+  const [windowPrintEnabled, setWindowPrintEnabled] = useState<boolean>(DEFAULTS.windowPrintEnabled);
+  const [printPaperSize, setPrintPaperSize] = useState<string>(DEFAULTS.printPaperSize);
+  const [silentPrintEnabled, setSilentPrintEnabled] = useState<boolean>(DEFAULTS.silentPrintEnabled);
+  const [silentPrintWindowPrint, setSilentPrintWindowPrint] = useState<boolean>(DEFAULTS.silentPrintWindowPrint);
+  const [escPosWidthDots, setEscPosWidthDots] = useState<number>(DEFAULTS.escPosWidthDots);
+  const [escPosCut, setEscPosCut] = useState<boolean>(DEFAULTS.escPosCut);
+  const [escPosFeedLines, setEscPosFeedLines] = useState<number>(DEFAULTS.escPosFeedLines);
+  const [printOrigins, setPrintOrigins] = useState<string[] | null>(DEFAULTS.printOrigins);
   
   // WebView Zoom Level
-  const [zoomLevel, setZoomLevel] = useState<number>(100);
-  const [zoomMode, setZoomMode] = useState<string>('standard');
-  const [disableUserZoom, setDisableUserZoom] = useState<boolean>(false);
-  const [disableOverscroll, setDisableOverscroll] = useState<boolean>(false);
-  const [pullToRefresh, setPullToRefresh] = useState<boolean>(false);
-  const [sessionResetButtonEnabled, setSessionResetButtonEnabled] = useState<boolean>(false);
+  const [zoomLevel, setZoomLevel] = useState<number>(DEFAULTS.webviewZoomLevel);
+  const [zoomMode, setZoomMode] = useState<string>(DEFAULTS.webviewZoomMode);
+  const [disableUserZoom, setDisableUserZoom] = useState<boolean>(DEFAULTS.disableUserZoom);
+  const [disableOverscroll, setDisableOverscroll] = useState<boolean>(DEFAULTS.disableOverscroll);
+  const [pullToRefresh, setPullToRefresh] = useState<boolean>(DEFAULTS.pullToRefresh);
+  const [sessionResetButtonEnabled, setSessionResetButtonEnabled] = useState<boolean>(DEFAULTS.sessionResetButtonEnabled);
 
   // Custom User Agent
-  const [customUserAgent, setCustomUserAgent] = useState<string>('');
-  const [pauseWebMediaWhenHidden, setPauseWebMediaWhenHidden] = useState<boolean>(true);
-  const [pausePageWhenScreenOff, setPausePageWhenScreenOff] = useState<boolean>(false);
-  const [intercomModeEnabled, setIntercomModeEnabled] = useState<boolean>(false);
-  const [basicAuthUsername, setBasicAuthUsername] = useState<string>('');
-  const [basicAuthPassword, setBasicAuthPassword] = useState<string>('');
+  const [customUserAgent, setCustomUserAgent] = useState<string>(DEFAULTS.customUserAgent);
+  const [pauseWebMediaWhenHidden, setPauseWebMediaWhenHidden] = useState<boolean>(DEFAULTS.pauseWebMediaWhenHidden);
+  const [pausePageWhenScreenOff, setPausePageWhenScreenOff] = useState<boolean>(DEFAULTS.pausePageWhenScreenOff);
+  const [intercomModeEnabled, setIntercomModeEnabled] = useState<boolean>(DEFAULTS.intercomMode);
+  const [basicAuthUsername, setBasicAuthUsername] = useState<string>(DEFAULTS.httpBasicAuthUsername);
+  const [basicAuthPassword, setBasicAuthPassword] = useState<string>(DEFAULTS.httpBasicAuthPassword);
   
   // Media Player states
-  const [mediaPlayerItems, setMediaPlayerItems] = useState<MediaItem[]>([]);
+  const [mediaPlayerItems, setMediaPlayerItems] = useState<MediaItem[]>(DEFAULTS.mediaPlayerItems);
   // Every copied local file the playlist held during this visit. Those no longer in the
   // playlist are deleted on Save only, so leaving without saving keeps the saved playlist whole.
   const seenLocalMediaFiles = useRef<Set<string>>(new Set());
@@ -280,16 +284,16 @@ const SettingsScreenNew: React.FC<SettingsScreenProps> = ({ navigation, route })
       if (item.isLocal && item.url.startsWith('file://')) seenLocalMediaFiles.current.add(item.url);
     }
   }, [mediaPlayerItems]);
-  const [mediaPlayerAutoPlay, setMediaPlayerAutoPlay] = useState<boolean>(true);
-  const [mediaPlayerLoop, setMediaPlayerLoop] = useState<boolean>(true);
-  const [mediaPlayerShuffle, setMediaPlayerShuffle] = useState<boolean>(false);
-  const [mediaPlayerImageDuration, setMediaPlayerImageDuration] = useState<string>('10');
-  const [mediaPlayerShowControls, setMediaPlayerShowControls] = useState<boolean>(false);
-  const [mediaPlayerFitMode, setMediaPlayerFitMode] = useState<MediaFitMode>('contain');
-  const [mediaPlayerBgColor, setMediaPlayerBgColor] = useState<string>('#000000');
-  const [mediaPlayerTransition, setMediaPlayerTransition] = useState<boolean>(true);
-  const [mediaPlayerTransitionDuration, setMediaPlayerTransitionDuration] = useState<string>('500');
-  const [mediaPlayerMute, setMediaPlayerMute] = useState<boolean>(false);
+  const [mediaPlayerAutoPlay, setMediaPlayerAutoPlay] = useState<boolean>(DEFAULTS.mediaPlayerAutoplay);
+  const [mediaPlayerLoop, setMediaPlayerLoop] = useState<boolean>(DEFAULTS.mediaPlayerLoop);
+  const [mediaPlayerShuffle, setMediaPlayerShuffle] = useState<boolean>(DEFAULTS.mediaPlayerShuffle);
+  const [mediaPlayerImageDuration, setMediaPlayerImageDuration] = useState<string>(String(DEFAULTS.mediaPlayerImageDuration));
+  const [mediaPlayerShowControls, setMediaPlayerShowControls] = useState<boolean>(DEFAULTS.mediaPlayerShowControls);
+  const [mediaPlayerFitMode, setMediaPlayerFitMode] = useState<MediaFitMode>(DEFAULTS.mediaPlayerFitMode);
+  const [mediaPlayerBgColor, setMediaPlayerBgColor] = useState<string>(DEFAULTS.mediaPlayerBgColor);
+  const [mediaPlayerTransition, setMediaPlayerTransition] = useState<boolean>(DEFAULTS.mediaPlayerTransition);
+  const [mediaPlayerTransitionDuration, setMediaPlayerTransitionDuration] = useState<string>(String(DEFAULTS.mediaPlayerTransitionDuration));
+  const [mediaPlayerMute, setMediaPlayerMute] = useState<boolean>(DEFAULTS.mediaPlayerMute);
   const [mediaPlayerCache, setMediaPlayerCache] = useState<boolean>(defaultMediaCacheEnabled());
   const [mediaPlayerUnattended, setMediaPlayerUnattended] = useState<boolean>(defaultMediaUnattended());
   const [pickingMedia, setPickingMedia] = useState<boolean>(false);
@@ -307,7 +311,7 @@ const SettingsScreenNew: React.FC<SettingsScreenProps> = ({ navigation, route })
     reason?: string;
   } | null>(null);
   const [currentVersion, setCurrentVersion] = useState<string>('');
-  const [betaUpdatesEnabled, setBetaUpdatesEnabled] = useState<boolean>(false);
+  const [betaUpdatesEnabled, setBetaUpdatesEnabled] = useState<boolean>(DEFAULTS.betaUpdatesEnabled);
 
   // Camera2 fallback — uses Camera2 API directly via HttpServerModule to enumerate cameras.
   // This is needed for devices where CameraX/ProcessCameraProvider fails entirely
