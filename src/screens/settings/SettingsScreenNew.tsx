@@ -587,9 +587,9 @@ const SettingsScreenNew: React.FC<SettingsScreenProps> = ({ navigation, route })
     setHideErrorUrl(await StorageService.getHideErrorUrl());
     setAlwaysLoadFromNetwork(await StorageService.getAlwaysLoadFromNetwork());
     setKioskEnabled(savedKioskEnabled);
-    setAutoLaunchEnabled(savedAutoLaunch ?? false);
-    setScreenLockCompatEnabled(savedScreenLockCompat ?? false);
-    setDefaultLauncherEnabled(savedDefaultLauncher ?? false);
+    setAutoLaunchEnabled(savedAutoLaunch ?? DEFAULTS.autoLaunch);
+    setScreenLockCompatEnabled(savedScreenLockCompat ?? DEFAULTS.screenLockCompat);
+    setDefaultLauncherEnabled(savedDefaultLauncher ?? DEFAULTS.defaultLauncher);
     // Ensure BootReceiver component state matches the setting
     // This fixes installations where the component was previously disabled
     try {
@@ -599,14 +599,15 @@ const SettingsScreenNew: React.FC<SettingsScreenProps> = ({ navigation, route })
     } catch (e) {
       // Silent fail
     }
-    setScreensaverEnabled(savedScreensaverEnabled ?? false);
-    setDefaultBrightness(savedDefaultBrightness ?? 0.5);
-    setMotionEnabled(savedMotionEnabled ?? false);
-    setMotionSensitivity((savedMotionSensitivity as 'low' | 'medium' | 'high') ?? 'medium');
-    setMotionCameraPosition(savedMotionCameraPosition ?? 'front');
-    setProximityEnabled(savedProximityEnabled ?? false);
+    setScreensaverEnabled(savedScreensaverEnabled ?? DEFAULTS.screensaverEnabled);
+    setDefaultBrightness(savedDefaultBrightness ?? DEFAULTS.defaultBrightness);
+    setMotionEnabled(savedMotionEnabled ?? DEFAULTS.screensaverMotionEnabled);
+    // NOTE: used DEFAULTS.screensaverMotionSensitivity, not motionSensitivity
+    setMotionSensitivity((savedMotionSensitivity as 'low' | 'medium' | 'high') ?? DEFAULTS.screensaverMotionSensitivity);
+    setMotionCameraPosition(savedMotionCameraPosition ?? DEFAULTS.motionCameraPosition);
+    setProximityEnabled(savedProximityEnabled ?? DEFAULTS.screensaverProximityEnabled);
     setMotionRequireFace(savedMotionRequireFace);
-    setScreensaverBrightness(savedScreensaverBrightness ?? 0);
+    setScreensaverBrightness(savedScreensaverBrightness ?? DEFAULTS.screensaverBrightness);
     setScreensaverType(savedScreensaverType);
     setScreensaverUrl(savedScreensaverUrl);
     setScreensaverVideoItems(savedScreensaverVideoItems);
@@ -624,7 +625,7 @@ const SettingsScreenNew: React.FC<SettingsScreenProps> = ({ navigation, route })
       setInactivityDelay(text);
     } else {
       storedInactivityDelayRef.current = null;
-      setInactivityDelay('10');
+      setInactivityDelay(String(DEFAULTS.screensaverInactivityDelay / 60000));
     }
 
     // External app settings
