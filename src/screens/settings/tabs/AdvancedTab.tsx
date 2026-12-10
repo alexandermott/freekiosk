@@ -28,6 +28,7 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../../../navigation/AppNavigator';
 import { Colors, Spacing, Typography } from '../../../theme';
 import { useTranslation } from 'react-i18next';
+import { COMPONENTS_VISIBILITY_CONFIG as VISIBILITY } from '../../../config/visibility';
 
 const { KioskModule } = NativeModules;
 
@@ -263,7 +264,7 @@ const AdvancedTab: React.FC<AdvancedTabProps> = ({
   return (
     <View>
       {/* Cloud Management */}
-      {CLOUD_ENABLED && <SettingsSection title={t('advanced.cloud.title')} icon="sync">
+      {CLOUD_ENABLED && VISIBILITY.showCloudManagementCard && <SettingsSection title={t('advanced.cloud.title')} icon="sync">
         {isEnrolled ? (
           <>
             <SettingsInfoBox variant="success" icon="cloud-check" title={t('advanced.cloud.enrolledTitle')}>
@@ -288,11 +289,11 @@ const AdvancedTab: React.FC<AdvancedTabProps> = ({
           </>
         ) : (
           <>
-            <SettingsInfoBox variant="info" title={t('advanced.cloud.zeroTouchTitle')}>
+            {VISIBILITY.showCloudZeroTouchHelp && <SettingsInfoBox variant="info" title={t('advanced.cloud.zeroTouchTitle')}>
               <Text style={styles.infoText}>
                 {t('advanced.cloud.zeroTouchInfo')}
               </Text>
-            </SettingsInfoBox>
+            </SettingsInfoBox>}
             <SettingsInput
               label={t('advanced.cloud.cloudUrl')}
               icon="server"
@@ -309,7 +310,7 @@ const AdvancedTab: React.FC<AdvancedTabProps> = ({
               onChangeText={setEnrollToken}
             />
             {/* A TV has no camera to scan with: the URL and the token are typed */}
-            {!Platform.isTV && (
+            {!Platform.isTV && VISIBILITY.showCloudQrScanButton && (
               <SettingsButton
                 title={t('advanced.cloud.scanQr')}
                 icon="camera"
@@ -348,7 +349,7 @@ const AdvancedTab: React.FC<AdvancedTabProps> = ({
       />
 
       {/* App Updates - Hidden in Play Store builds (compliance: no in-app updates) */}
-      {enableSelfUpdate && (
+      {enableSelfUpdate && VISIBILITY.showUpdatesCard && (
       <SettingsSection title={t('advanced.updates.title')} icon="update">
         <View style={styles.versionRow}>
           <Text style={styles.versionLabel}>{t('advanced.updates.currentVersion')}</Text>
@@ -446,16 +447,16 @@ const AdvancedTab: React.FC<AdvancedTabProps> = ({
       )}
 
       {/* Certificates trusted in advance by fingerprint - WebView only */}
-      {displayMode === 'webview' && <TrustedCertificatesSection />}
+      {displayMode === 'webview' && VISIBILITY.showTrustedCertsCard && <TrustedCertificatesSection />}
       
       {/* REST API - Home Assistant Integration */}
-      <ApiSettingsSection />
+      {VISIBILITY.showRestApiCard && <ApiSettingsSection />}
 
       {/* MQTT - Home Assistant Integration */}
-      <MqttSettingsSection />
+      {VISIBILITY.showMqttCard && <MqttSettingsSection />}
 
       {/* Accessibility Service - Hidden in Play Store builds (BIND_ACCESSIBILITY_SERVICE policy) */}
-      {enableSelfUpdate && (
+      {enableSelfUpdate && VISIBILITY.showAccessibilityServiceCard && (
       <SettingsSection title={t('advanced.accessibility.title')} icon="keyboard-outline">
         <View style={styles.accessibilityStatusRow}>
           <Text style={styles.accessibilityStatusLabel}>{t('advanced.accessibility.status')}</Text>
@@ -519,10 +520,10 @@ const AdvancedTab: React.FC<AdvancedTabProps> = ({
       )}
 
       {/* Backup & Restore */}
-      <BackupRestoreSection onRestoreComplete={onRestoreComplete} />
+      {VISIBILITY.showBackupRestoreCard && <BackupRestoreSection onRestoreComplete={onRestoreComplete} />}
 
       {/* Android System Settings */}
-      <SettingsSection title={t('advanced.androidSettings.title')} icon="android">
+      {VISIBILITY.showAndroidSystemSettingsCard && <SettingsSection title={t('advanced.androidSettings.title')} icon="android">
         <Text style={styles.hint}>
           {t('advanced.androidSettings.hint')}
         </Text>
@@ -533,68 +534,68 @@ const AdvancedTab: React.FC<AdvancedTabProps> = ({
             </Text>
           </SettingsInfoBox>
         )}
-        <SettingsButton
+        {VISIBILITY.showAndroidAllSettingsButton && <SettingsButton
           title={t('advanced.androidSettings.openSettings')}
           icon="cog"
           variant="primary"
           onPress={() => KioskModule.openAndroidSettings(null)}
-        />
+        />}
         <View style={styles.settingsShortcuts}>
-          <TouchableOpacity
+          {VISIBILITY.showAndroidWifiSettingsButton && <TouchableOpacity
             style={styles.shortcutButton}
             onPress={() => KioskModule.openAndroidSettings('wifi')}
           >
             <Icon name="wifi" size={22} color={Colors.primary} style={styles.shortcutIcon} />
             <Text style={styles.shortcutText}>{t('advanced.androidSettings.wifi')}</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
+          </TouchableOpacity>}
+          {VISIBILITY.showAndroidSoundSettingsButton && <TouchableOpacity
             style={styles.shortcutButton}
             onPress={() => KioskModule.openAndroidSettings('sound')}
           >
             <Icon name="volume-high" size={22} color={Colors.primary} style={styles.shortcutIcon} />
             <Text style={styles.shortcutText}>{t('advanced.androidSettings.sound')}</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
+          </TouchableOpacity>}
+          {VISIBILITY.showAndroidDisplaySettingsButton && <TouchableOpacity
             style={styles.shortcutButton}
             onPress={() => KioskModule.openAndroidSettings('display')}
           >
             <Icon name="brightness-6" size={22} color={Colors.primary} style={styles.shortcutIcon} />
             <Text style={styles.shortcutText}>{t('advanced.androidSettings.display')}</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
+          </TouchableOpacity>}
+          {VISIBILITY.showAndroidBluetoothSettingsButton && <TouchableOpacity
             style={styles.shortcutButton}
             onPress={() => KioskModule.openAndroidSettings('bluetooth')}
           >
             <Icon name="bluetooth" size={22} color={Colors.primary} style={styles.shortcutIcon} />
             <Text style={styles.shortcutText}>{t('advanced.androidSettings.bluetooth')}</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
+          </TouchableOpacity>}
+          {VISIBILITY.showAndroidDateTimeSettingsButton && <TouchableOpacity
             style={styles.shortcutButton}
             onPress={() => KioskModule.openAndroidSettings('date')}
           >
             <Icon name="calendar-clock" size={22} color={Colors.primary} style={styles.shortcutIcon} />
             <Text style={styles.shortcutText}>{t('advanced.androidSettings.dateTime')}</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
+          </TouchableOpacity>}
+          {VISIBILITY.showAndroidAppsSettingsButton && <TouchableOpacity
             style={styles.shortcutButton}
             onPress={() => KioskModule.openAndroidSettings('apps')}
           >
             <Icon name="apps" size={22} color={Colors.primary} style={styles.shortcutIcon} />
             <Text style={styles.shortcutText}>{t('advanced.androidSettings.apps')}</Text>
-          </TouchableOpacity>
+          </TouchableOpacity>}
         </View>
-      </SettingsSection>
+      </SettingsSection>}
 
       {/* Actions */}
-      <SettingsSection title={t('advanced.actions.title')} icon="cog-outline">
-        <SettingsButton
+      {VISIBILITY.showActionsCard && <SettingsSection title={t('advanced.actions.title')} icon="cog-outline">
+        {VISIBILITY.showSettingsResetButton && <SettingsButton
           title={t('advanced.actions.resetSettings')}
           icon="restart"
           variant="warning"
           onPress={onResetSettings}
-        />
+        />}
 
-        {isDeviceOwner && (
+        {isDeviceOwner && VISIBILITY.showRemoveDeviceOwnerButton && (
           <SettingsButton
             title={t('advanced.actions.removeDeviceOwner')}
             icon="alert"
@@ -603,7 +604,7 @@ const AdvancedTab: React.FC<AdvancedTabProps> = ({
           />
         )}
 
-        {kioskEnabled && (
+        {kioskEnabled && VISIBILITY.showExitKioskModeButton && (
           <SettingsButton
             title={t('advanced.actions.exitKioskMode')}
             icon="exit-to-app"
@@ -611,7 +612,7 @@ const AdvancedTab: React.FC<AdvancedTabProps> = ({
             onPress={onExitKioskMode}
           />
         )}
-      </SettingsSection>
+      </SettingsSection>}
 
       {/* Play Store build: no update section, so the version, the store page and the support address live here.
           "Rate" opens the store page and never the in-app dialog: Google says not to trigger that one from a button. */}

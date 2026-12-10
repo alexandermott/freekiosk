@@ -1493,7 +1493,7 @@ const WebViewComponent = forwardRef<WebViewComponentRef, WebViewComponentProps>(
         >
           <Animated.View style={[styles.welcomeContent, { opacity: fadeAnim }]}>
               
-              {/* Logo / Icon */}
+            {/* Logo / Icon */}
             <View style={styles.logoContainer}>
               <View style={styles.logoCircle}>
                 <Image 

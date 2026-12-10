@@ -1,4 +1,3 @@
-
 // For hiding components/cards in settings menus
 // NOTE: not for use in states; these are constants that will permanently hide settings menu options
 export const TABS_VISIBILITY_CONFIG = {
@@ -9,7 +8,14 @@ export const TABS_VISIBILITY_CONFIG = {
   showAdvancedTab: true,
 }
 
+// TODO: ApiSettingsSection.tsx & MqttSettingsSection.tsx
 export const COMPONENTS_VISIBILITY_CONFIG = {
+  /* Navigation */
+  showWelcomeScreen: true,
+  showFeatures: true, // Showing features can cause low-DPI screens to require scrolling
+  showCloudPromo: true,
+  showTapHint: true,
+
   /* General Tab */
   /** Common Settings **/
   showLanguageSelect: true,
@@ -38,21 +44,21 @@ export const COMPONENTS_VISIBILITY_CONFIG = {
   /*** Inactivity Return */
   showInactivityReturnCard: true,
   showInactivityTimeoutField: true,
-  showResetTimerOnPageLoadToggle: true,
-  showClearCacheOnReturnToggle: true,
-  showScrollToTopOnStartPageToggle: true,
+  showInactivityResetTimerOnPageLoadToggle: true,
+  showInactivityClearCacheOnReturnToggle: true,
+  showInactivityScrollToTopOnStartPageToggle: true,
   showInactivityReturnHelp: true,
   /*** Reload on Error */
   showReloadOnErrorCard: true,
-  showHideErrorUrlToggle: true,
-  showAlwaysLoadFromNetworkToggle: true,
+  showReloadHideErrorUrlToggle: true,
+  showReloadAlwaysLoadFromNetworkToggle: true,
   /*** PDF Reader */
   showPdfReaderCard: true,
   /*** Printing */
   showPrintingCard: true,
-  showEnableWindowPrintToggle: true,
+  showWindowPrintEnableToggle: true,
   showWindowPrintDefaultPaperSize: true,
-  showEnableSilentPrintToggle: true,
+  showSilentPrintEnableToggle: true,
   // TODO: silent print fields are in EscPosPrinterSection.tsx, not GeneralTab.tsx
   showSilentWidthField: true,
   showSilentFeedToggle: true,
@@ -80,19 +86,82 @@ export const COMPONENTS_VISIBILITY_CONFIG = {
   /* Security Tab */
 
   /* Advanced Tab */
-
-  /* Navigation */
-  showWelcomeScreen: true,
-  showFeatures: true, // Showing features can cause low-DPI screens to require scrolling
-  showCloudPromo: true,
-  showTapHint: true,
+  /*** Cloud Management */
+  showCloudManagementCard: true,
+  showCloudQrScanButton: true,
+  showCloudZeroTouchHelp: true,
+  /*** Updates */
+  showUpdatesCard: true,
+  // Always show SSL certs
+  /*** Trusted Certs */
+  showTrustedCertsCard: true,
+  /*** REST API */
+  showRestApiCard:true,
+  showRestPortField: true,
+  showRestApiKeyField: true,
+  showRestAllowRemoteControlToggle: true,
+  showRestCameraRotationField: true,
+  showRestLiveCameraToggle: true,
+  showRestBackCameraToggle: true,
+  showRestFpsField: true,
+  showRestStreamQualityField: true,
+  showRestStreamMaxWidthField: true,
+  showRestAvailableEndpoints: true,
+  showRestHomeAssistantRestfulInfo: true,
+  /*** MQTT */
+  showMqttCard: true,
+  showMqttBrokerUrlField: true,
+  showMqttPortField: true,
+  showMqttCredentials: true,
+  showMqttClientIdField: true,
+  showMqttDeviceNameField: true,
+  showMqttBaseTopicField: true,
+  showMqttDiscoveryPrefixField: true,
+  showMqttStatusIntervalField: true,
+  showMqttAllowRemoteControlToggle: true,
+  showMqttAlwaysOnMotionDetectionToggle: true,
+  showMqttPublishScreenshotToggle: true,
+  showMqttPublishCameraSnapsToggle: true,
+  showMqttHomeAssistantAutoDiscoverInfo: true,
+  /** Accessibility Service */
+  showAccessibilityServiceCard: true,
+  /** Backup & Restore */
+  showBackupRestoreCard: true,
+  /** Android System Settings */
+  showAndroidSystemSettingsCard: true,
+  showAndroidAllSettingsButton: true,
+  showAndroidWifiSettingsButton: true,
+  showAndroidSoundSettingsButton: true,
+  showAndroidDisplaySettingsButton: true,
+  showAndroidBluetoothSettingsButton: true,
+  showAndroidDateTimeSettingsButton: true,
+  showAndroidAppsSettingsButton: true,
+  /** Actions */
+  showActionsCard: true,
+  showSettingsResetButton: true,
+  showRemoveDeviceOwnerButton: true,
+  showExitKioskModeButton: true,
 }
 
 // settings menu heirarchy
 // TODO: figure out device owner options
 /*
+## Advanced ##
+Card: REST (TODO: later)
+Card: MQTT (TODO: later)
+Card: accessibility service
+Card: backup & restore
+Card: android system settings
+  Button: access settings
+  Button: wifi
+  Button: sound
+  Button: display
+  Button: bluetooth
+  Button: date & time
+  Button: apps
+Card: reset all settings
+
 ## General tab ##
-  Card: display mode select
   ### Media ###
     Card: playlist
       Upload: pick from device
@@ -225,22 +294,5 @@ export const COMPONENTS_VISIBILITY_CONFIG = {
       Switch: brightness control
       Switch: rotation lock
 
-## Advanced ##
-Card: cloud management (no options to hide)
-Card: updates (no options to hide)
-Card: accepted SSL (no options to hide)
-Card: trusted certs (no options to hide)
-Card: REST (TODO: later)
-Card: MQTT (TODO: later)
-Card: accessibility service
-Card: backup & restore
-Card: android system settings
-  Button: access settings
-  Button: wifi
-  Button: sound
-  Button: display
-  Button: bluetooth
-  Button: date & time
-  Button: apps
-Card: reset all settings
+
 */

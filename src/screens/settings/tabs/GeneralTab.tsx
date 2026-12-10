@@ -1048,21 +1048,21 @@ const GeneralTab: React.FC<GeneralTabProps> = ({
               
               {/* Only show second spacer if the timeout field exists */}
               {VISIBILITY.showInactivityTimeoutField && <View style={styles.rotationSpacer} />}
-              {VISIBILITY.showResetTimerOnPageLoadToggle && <SettingsSwitch
+              {VISIBILITY.showInactivityResetTimerOnPageLoadToggle && <SettingsSwitch
                 label={t('general.inactivityReturn.resetOnLoad')}
                 value={inactivityReturnResetOnNav}
                 onValueChange={onInactivityReturnResetOnNavChange}
                 hint={t('general.inactivityReturn.resetOnLoadHint')}
               />}
 
-              {VISIBILITY.showClearCacheOnReturnToggle && <SettingsSwitch
+              {VISIBILITY.showInactivityClearCacheOnReturnToggle && <SettingsSwitch
                 label={t('general.inactivityReturn.clearCache')}
                 value={inactivityReturnClearCache}
                 onValueChange={onInactivityReturnClearCacheChange}
                 hint={t('general.inactivityReturn.clearCacheHint')}
               />}
 
-              {VISIBILITY.showScrollToTopOnStartPageToggle && <SettingsSwitch
+              {VISIBILITY.showInactivityScrollToTopOnStartPageToggle && <SettingsSwitch
                 label={t('general.inactivityReturn.scrollTop')}
                 value={inactivityReturnScrollTop}
                 onValueChange={onInactivityReturnScrollTopChange}
@@ -1088,13 +1088,13 @@ const GeneralTab: React.FC<GeneralTabProps> = ({
             value={autoReload}
             onValueChange={onAutoReloadChange}
           />
-          {VISIBILITY.showHideErrorUrlToggle && <SettingsSwitch
+          {VISIBILITY.showReloadHideErrorUrlToggle && <SettingsSwitch
             label={t('general.autoReload.hideUrl')}
             hint={t('general.autoReload.hideUrlHint')}
             value={hideErrorUrl}
             onValueChange={onHideErrorUrlChange}
           />}
-          {VISIBILITY.showAlwaysLoadFromNetworkToggle && <SettingsSwitch
+          {VISIBILITY.showReloadAlwaysLoadFromNetworkToggle && <SettingsSwitch
             label={t('general.autoReload.alwaysNetwork')}
             hint={t('general.autoReload.alwaysNetworkHint')}
             value={alwaysLoadFromNetwork}
@@ -1130,8 +1130,8 @@ const GeneralTab: React.FC<GeneralTabProps> = ({
           {!Platform.isTV && (
           <>
           {/* Don't show window printing title if it is the only option available */}
-          {VISIBILITY.showEnableSilentPrintToggle && VISIBILITY.showEnableWindowPrintToggle && <Text style={[styles.subSectionTitle, styles.subSectionTitleFirst]}>{t('general.printing.windowTitle')}</Text>}
-          {VISIBILITY.showEnableWindowPrintToggle && <SettingsSwitch
+          {VISIBILITY.showSilentPrintEnableToggle && VISIBILITY.showWindowPrintEnableToggle && <Text style={[styles.subSectionTitle, styles.subSectionTitleFirst]}>{t('general.printing.windowTitle')}</Text>}
+          {VISIBILITY.showWindowPrintEnableToggle && <SettingsSwitch
             label={t('general.printing.allow')}
             hint={t('general.printing.allowHint')}
             value={windowPrintEnabled}
@@ -1169,7 +1169,7 @@ const GeneralTab: React.FC<GeneralTabProps> = ({
 
           {/* Silent Printing (USB ESC/POS, no dialog) */}
           {/* Don't show subsection divider if enable silent is the only option */}
-          {VISIBILITY.showEnableSilentPrintToggle && VISIBILITY.showEnableWindowPrintToggle && <View style={styles.subSection}>
+          {VISIBILITY.showSilentPrintEnableToggle && VISIBILITY.showWindowPrintEnableToggle && <View style={styles.subSection}>
 
             <Text style={styles.subSectionTitle}>{t('general.printing.silentTitle')}</Text>
             <SettingsSwitch
@@ -1202,7 +1202,7 @@ const GeneralTab: React.FC<GeneralTabProps> = ({
             )}
           </View>}
           {/* Don't show a second Silent Print section if both are enabled */}
-          {VISIBILITY.showEnableSilentPrintToggle && !VISIBILITY.showEnableWindowPrintToggle && <>
+          {VISIBILITY.showSilentPrintEnableToggle && !VISIBILITY.showWindowPrintEnableToggle && <>
             <SettingsSwitch
               label={t('general.printing.silentEnable')}
               hint={t('general.printing.silentEnableHint')}

@@ -21,6 +21,7 @@ import Icon from './Icon';
 import { StorageService } from '../utils/storage';
 import { httpServer } from '../utils/HttpServerModule';
 import { useTranslation } from 'react-i18next';
+import { COMPONENTS_VISIBILITY_CONFIG as VISIBILITY } from '../config/visibility';
 
 interface ApiSettingsSectionProps {
   onSettingsChanged?: () => void;
