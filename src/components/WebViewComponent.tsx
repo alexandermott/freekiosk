@@ -36,6 +36,7 @@ import type { ProvisioningStatus } from '../utils/CloudSyncService';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../navigation/AppNavigator';
 import { useTranslation } from 'react-i18next';
+import { COMPONENTS_VISIBILITY_CONFIG as VISIBILITY } from '../config/visibility';
 
 type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
 
@@ -353,6 +354,13 @@ const WebViewComponent = forwardRef<WebViewComponentRef, WebViewComponentProps>(
       webViewRef.current?.injectJavaScript(MEDIA_RESUME_JS);
     }
   }));
+
+  // Skip welcome screen, go straight to PIN if configured
+  React.useEffect(() => {
+    if (!url && !VISIBILITY.showWelcomeScreen) {
+      navigation.navigate('Pin');
+    }
+  }, [url, navigation]);
 
   React.useEffect(() => {
     Animated.timing(fadeAnim, {
@@ -1471,6 +1479,11 @@ const WebViewComponent = forwardRef<WebViewComponentRef, WebViewComponentProps>(
     );
   };
 
+  // Skip welcome screen, go straight to PIN if configured
+  if (!url && !VISIBILITY.showWelcomeScreen) {
+    return null;
+  }
+
   if (!url) {
     return (
       <View style={styles.welcomeContainer}>
@@ -1498,7 +1511,7 @@ const WebViewComponent = forwardRef<WebViewComponentRef, WebViewComponentProps>(
             </Text>
 
             {/* Features List */}
-            <View style={styles.featuresList}>
+            {VISIBILITY.showFeatures && <View style={styles.featuresList}>
               <FeatureItem
                 icon="shield-check"
                 text={t('components.webView.featureSecureKiosk')}
@@ -1511,7 +1524,7 @@ const WebViewComponent = forwardRef<WebViewComponentRef, WebViewComponentProps>(
                 icon="github"
                 text={t('components.webView.featureOpenSource')}
               />
-            </View>
+            </View>}
 
             {/* Cloud enrolment state for a QR-provisioned device */}
             {provisioning.state !== 'none' && (
@@ -1539,7 +1552,7 @@ const WebViewComponent = forwardRef<WebViewComponentRef, WebViewComponentProps>(
             </TouchableOpacity>
 
             {/* FreeKiosk Cloud: not shown once enrolled or while a QR enrolment is running */}
-            {showCloudPromo && (
+            {showCloudPromo && VISIBILITY.showCloudPromo && (
               <View style={styles.cloudPromoBox} testID="welcome-cloud-promo">
                 <View style={styles.cloudPromoHeader}>
                   <Icon name="cloud-cog" size={22} color="#fff" style={styles.buttonLeadingIcon} />
@@ -1566,11 +1579,11 @@ const WebViewComponent = forwardRef<WebViewComponentRef, WebViewComponentProps>(
             )}
 
             {/* Hint */}
-            <View style={styles.hintContainer}>
+            {VISIBILITY.showTapHint && <View style={styles.hintContainer}>
               <Text style={styles.hintText}>
                 {t(Platform.isTV ? 'components.webView.tapHintTv' : 'components.webView.tapHint')}
               </Text>
-            </View>
+            </View>}
 
             {/* Footer */}
             <TouchableOpacity onPress={handleOpenGitHub} activeOpacity={0.7} style={styles.githubLink}>

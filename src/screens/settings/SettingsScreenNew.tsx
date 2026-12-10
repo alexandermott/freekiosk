@@ -44,7 +44,7 @@ import type { RootStackParamList } from '../../navigation/AppNavigator';
 import { Colors, Spacing, Typography } from '../../theme';
 import { settingsStyles } from './styles/settingsStyles';
 import {DEFAULT_SETTINGS as DEFAULTS } from '../../config/defaults'
-import { SETTINGS_VISIBILITY_CONFIG as VISIBILITY } from '../../config/visibility';
+import { COMPONENTS_VISIBILITY_CONFIG as VISIBILITY, TABS_VISIBILITY_CONFIG as TABS_VISIBILITY } from '../../config/visibility';
 import {
   GeneralTab,
   DisplayTab,
@@ -79,11 +79,11 @@ import Icon, { IconName, IconMap } from '../../components/Icon';
 
 // Tab configuration
 const TABS: { id: string; label: string; icon: IconName; visibility: boolean }[] = [
-  { id: 'general', label: 'General', icon: 'home', visibility: VISIBILITY.showGeneralTab },
-  { id: 'dashboard', label: 'Dashboard', icon: 'view-dashboard', visibility: VISIBILITY.showDashboardTab },
-  { id: 'display', label: 'Display', icon: 'monitor', visibility: VISIBILITY.showDisplayTab },
-  { id: 'security', label: 'Security', icon: 'shield-lock', visibility: VISIBILITY.showSecurityTab },
-  { id: 'advanced', label: 'Advanced', icon: 'cog', visibility: VISIBILITY.showAdvancedTab },
+  { id: 'general', label: 'General', icon: 'home', visibility: TABS_VISIBILITY.showGeneralTab },
+  { id: 'dashboard', label: 'Dashboard', icon: 'view-dashboard', visibility: TABS_VISIBILITY.showDashboardTab },
+  { id: 'display', label: 'Display', icon: 'monitor', visibility: TABS_VISIBILITY.showDisplayTab },
+  { id: 'security', label: 'Security', icon: 'shield-lock', visibility: TABS_VISIBILITY.showSecurityTab },
+  { id: 'advanced', label: 'Advanced', icon: 'cog', visibility: TABS_VISIBILITY.showAdvancedTab },
 ];
 const VISIBLE_TABS = TABS.filter((tab) => tab.visibility);
 

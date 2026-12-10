@@ -35,7 +35,7 @@ import FilePickerModule from '../../../utils/FilePickerModule';
 import type { PickedFile } from '../../../utils/FilePickerModule';
 import { useTranslation } from 'react-i18next';
 import { LANGUAGE_OPTIONS, type SupportedLanguage } from '../../../i18n';
-import { SETTINGS_VISIBILITY_CONFIG as VISIBILITY } from '../../../config/visibility'
+import { COMPONENTS_VISIBILITY_CONFIG as VISIBILITY } from '../../../config/visibility'
 
 interface GeneralTabProps {
   // Language

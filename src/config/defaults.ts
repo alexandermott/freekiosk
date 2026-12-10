@@ -7,12 +7,14 @@ import { MediaItem, MediaFitMode } from '../types/mediaPlayer';
 // import { defaultMediaCacheEnabled, defaultMediaUnattended } from '../utils/MediaCache';
 import { SupportedLanguage } from '../i18n'
 
+// TODO: Update application name in components
+// NOTE: Would need to manually update references in localization json
+export const APPNAME = 'FreeKiosk'
 
 // TODO: make sure applied when reset settings
-
 export interface Settings {
   initialPin: string; // Not in KEYS; used in PinScreen.tsx (hard coded '1234')
-  initialLanguage: SupportedLanguage; // Not in KEYS; used in SettingsScreenNew.tsx
+  initialLanguage: SupportedLanguage; // Not in KEYS; used in i18n index.js
   defaultTab: 'general' | 'dashboard' | 'display' | 'security' | 'advanced'; // Not in KEYS; used in SettingsScreenNew
 
   url: string | null; // KEYS.URL
@@ -258,6 +260,7 @@ export interface Settings {
 
 // Sorted in order of appearance in menu
 export const DEFAULT_SETTINGS: Settings = {
+  // NOTE: must update initialPIN in i18n language json files if not using '1234'
   initialPin: '1234', // Not used in StorageService; PinScreen.tsx was hard-coded '1234'
   initialLanguage: 'en', // Not used in StorageService; SettingsScreenNew.tsx was hard-coded 'en'
   defaultTab: 'general', // Not used in StorageService; SettingsScreenNew.tsx was hard-coded 'general'

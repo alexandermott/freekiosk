@@ -1,14 +1,15 @@
 
 // For hiding components/cards in settings menus
 // NOTE: not for use in states; these are constants that will permanently hide settings menu options
-export const SETTINGS_VISIBILITY_CONFIG = {
-  /* Tabs */
+export const TABS_VISIBILITY_CONFIG = {
   showGeneralTab: true,
-  showDashboardTab: true,
+  showDashboardTab: false, // true, //
   showDisplayTab: true,
   showSecurityTab: true,
   showAdvancedTab: true,
+}
 
+export const COMPONENTS_VISIBILITY_CONFIG = {
   /* General Tab */
   /** Common Settings **/
   showLanguageSelect: true,
@@ -20,7 +21,7 @@ export const SETTINGS_VISIBILITY_CONFIG = {
   /** WebView Only */
   /*** URL Input */
   showUrlInputCard: true, // disable e.g. if pre-loading local HTML
-  showDashboardModeToggle: true,
+  showDashboardModeToggle: TABS_VISIBILITY_CONFIG.showDashboardTab && true,
   showUrlInputField: true,
   showLocalHtmlUpload: true,
   /*** Basic Auth */
@@ -81,7 +82,10 @@ export const SETTINGS_VISIBILITY_CONFIG = {
   /* Advanced Tab */
 
   /* Navigation */
-  // showFirstStart: true, // Display "Professional Kiosk Application" splash screen
+  showWelcomeScreen: true,
+  showFeatures: true, // Showing features can cause low-DPI screens to require scrolling
+  showCloudPromo: true,
+  showTapHint: true,
 }
 
 // settings menu heirarchy
