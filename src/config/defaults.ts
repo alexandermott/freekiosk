@@ -7,7 +7,8 @@ import { MediaItem, MediaFitMode } from '../types/mediaPlayer';
 // import { defaultMediaCacheEnabled, defaultMediaUnattended } from '../utils/MediaCache';
 import { SupportedLanguage } from '../i18n'
 
-// TODO: Update application name in components
+// TODO: Update defaults in components
+
 // NOTE: Would need to manually update references in localization json
 export const APPNAME = 'FreeKiosk'
 
