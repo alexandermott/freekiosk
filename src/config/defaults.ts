@@ -263,6 +263,7 @@ export interface Settings {
 export const DEFAULT_SETTINGS: Settings = {
   // NOTE: must update initialPIN in i18n language json files if not using '1234'
   initialPin: '1234', // Not used in StorageService; PinScreen.tsx was hard-coded '1234'
+  // TODO: Modifying language default is not fully implemented
   initialLanguage: 'en', // Not used in StorageService; SettingsScreenNew.tsx was hard-coded 'en'
   defaultTab: 'general', // Not used in StorageService; SettingsScreenNew.tsx was hard-coded 'general'
 

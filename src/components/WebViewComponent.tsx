@@ -27,7 +27,7 @@ import { MEDIA_GUARD_JS, MEDIA_PAUSE_JS, MEDIA_RESUME_JS } from '../utils/mediaG
 // well registers the native view twice ("Tried to register two views with the same name RNCWebView").
 import NativeRNCWebView, { Commands as NativeWebViewCommands } from 'react-native-webview/src/RNCWebViewNativeComponent';
 import type { WebViewErrorEvent, ShouldStartLoadRequest, WebViewRenderProcessGoneEvent } from 'react-native-webview/lib/WebViewTypes';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useFocusEffect } from '@react-navigation/native';
 import PrintModule from '../utils/PrintModule';
 import SilentPrintModule from '../utils/SilentPrintModule';
 import { CLOUD_ENABLED } from '../config/features';
@@ -44,6 +44,7 @@ const CLOUD_URL = 'https://cloud.freekiosk.app';
 
 interface WebViewComponentProps {
   url: string;
+  settingsLoaded?: boolean; // false until the parent has read the saved URL from storage
   autoReload: boolean;
   hideErrorUrl?: boolean; // Leave the failed URL out of the error screen (#217)
   alwaysLoadFromNetwork?: boolean; // #263: never reuse cached subresources
@@ -124,6 +125,7 @@ export function loadErrorReason(nativeEvent: { description?: unknown } | null | 
 
 const WebViewComponent = forwardRef<WebViewComponentRef, WebViewComponentProps>(({ 
   url, 
+  settingsLoaded = true,
   autoReload,
   hideErrorUrl = false,
   alwaysLoadFromNetwork = false,
@@ -355,12 +357,16 @@ const WebViewComponent = forwardRef<WebViewComponentRef, WebViewComponentProps>(
     }
   }));
 
-  // Skip welcome screen, go straight to PIN if configured
-  React.useEffect(() => {
-    if (!url && !VISIBILITY.showWelcomeScreen) {
-      navigation.navigate('Pin');
-    }
-  }, [url, navigation]);
+  // Skip welcome screen, go straight to PIN if configured.
+  // Wait for settingsLoaded since KioskScreen always passes '' before loading
+  // URL from storage; not doing this check will always kick back to PIN page
+  useFocusEffect(
+    useCallback(() => {
+      if (settingsLoaded && !url && !VISIBILITY.showWelcomeScreen) {
+        navigation.navigate('Pin');
+      }
+    }, [settingsLoaded, url, navigation])
+  );
 
   React.useEffect(() => {
     Animated.timing(fadeAnim, {

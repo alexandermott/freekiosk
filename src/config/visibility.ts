@@ -70,6 +70,7 @@ export const COMPONENTS_VISIBILITY_CONFIG = {
   // TODO: position filters?
   /*** WebView Restart */
   showWebViewRestartToggle: true,
+  showWebViewRestartSlider: true,
   /*** WebView Session Reset*/
   showWebViewSessionResetToggle: true,
   /*** Background Apps */
@@ -146,64 +147,6 @@ export const COMPONENTS_VISIBILITY_CONFIG = {
 // settings menu heirarchy
 // TODO: figure out device owner options
 /*
-## Advanced ##
-Card: REST (TODO: later)
-Card: MQTT (TODO: later)
-Card: accessibility service
-Card: backup & restore
-Card: android system settings
-  Button: access settings
-  Button: wifi
-  Button: sound
-  Button: display
-  Button: bluetooth
-  Button: date & time
-  Button: apps
-Card: reset all settings
-
-## General tab ##
-  ### Media ###
-    Card: playlist
-      Upload: pick from device
-      Button: add URL
-    Card: playback
-      Switch: auto
-      Switch: loop
-      Switch: shuffle
-      Switch: mute videos
-      Switch: play from device (offline)
-      Switch: unattended playback
-      Field: default image duration
-    Card: display
-      OptionList: contain/cover/fill
-      Field: background color
-      Switch: crossfade transition
-        Field: duration
-  ### App ###
-    Card: display mode select
-    #### Single ####
-      Card: application (no options to hide)
-      Card: additional apps (no options to hide)
-    #### Multi ####
-      Card: applications (no options to hide)
-      Card: multi-app appearance
-        OptionList: background colors
-        Field: custom color
-        Switch: show heading
-          Field: heading text
-        Switch: show logo
-          Upload: logo select
-
-// TODO: hide tab if not enabled?
-## Dashboard tab ##
-  Card: icon size (no options to hide)
-  Card: tile pages
-    Switch: auto-hide nav bar
-      Slider: hide after seconds
-    Switch: swipe between tiles
-    Switch: keep tiles loaded
-  Card: start on (no options to hide)
-  Card: dashboard tiles (no options to hide)
 
 ## Display tab ##
   Card: brightness control (no options to hide)
@@ -294,5 +237,47 @@ Card: reset all settings
       Switch: brightness control
       Switch: rotation lock
 
+## General tab ##
+  ### Media ###
+    Card: playlist
+      Upload: pick from device
+      Button: add URL
+    Card: playback
+      Switch: auto
+      Switch: loop
+      Switch: shuffle
+      Switch: mute videos
+      Switch: play from device (offline)
+      Switch: unattended playback
+      Field: default image duration
+    Card: display
+      OptionList: contain/cover/fill
+      Field: background color
+      Switch: crossfade transition
+        Field: duration
+  ### App ###
+    Card: display mode select
+    #### Single ####
+      Card: application (no options to hide)
+      Card: additional apps (no options to hide)
+    #### Multi ####
+      Card: applications (no options to hide)
+      Card: multi-app appearance
+        OptionList: background colors
+        Field: custom color
+        Switch: show heading
+          Field: heading text
+        Switch: show logo
+          Upload: logo select
 
+// TODO: hide tab if not enabled?
+## Dashboard tab ##
+  Card: icon size (no options to hide)
+  Card: tile pages
+    Switch: auto-hide nav bar
+      Slider: hide after seconds
+    Switch: swipe between tiles
+    Switch: keep tiles loaded
+  Card: start on (no options to hide)
+  Card: dashboard tiles (no options to hide)
 */

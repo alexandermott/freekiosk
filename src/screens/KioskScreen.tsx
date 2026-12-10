@@ -72,6 +72,7 @@ const setBrightnessLevel = (level: number) => {
 const KioskScreen: React.FC<KioskScreenProps> = ({ navigation }) => {
   const isFocused = useIsFocused();
   const [url, setUrl] = useState<string>('');
+  const [settingsLoaded, setSettingsLoaded] = useState<boolean>(false);
   const [autoReload, setAutoReload] = useState<boolean>(false);
   const [hideErrorUrl, setHideErrorUrl] = useState<boolean>(false);
   const [alwaysLoadFromNetwork, setAlwaysLoadFromNetwork] = useState<boolean>(false);
@@ -2053,6 +2054,7 @@ const KioskScreen: React.FC<KioskScreenProps> = ({ navigation }) => {
       setPdfViewerEnabled(savedPdfViewerEnabled);
 
       if (savedUrl) setUrl(savedUrl);
+      setSettingsLoaded(true);
       setAutoReload(savedAutoReload);
       setHideErrorUrl(bool(K.HIDE_ERROR_URL, false));
       setAlwaysLoadFromNetwork(bool(K.ALWAYS_LOAD_FROM_NETWORK, false));
@@ -3627,6 +3629,7 @@ const KioskScreen: React.FC<KioskScreenProps> = ({ navigation }) => {
                     <WebViewComponent
                       ref={handlers.ref}
                       url={tile.url}
+                      settingsLoaded={settingsLoaded}
                       {...sharedWebViewProps}
                       inactive={!active}
                       initialMediaPaused={active && webMediaPausedRef.current}

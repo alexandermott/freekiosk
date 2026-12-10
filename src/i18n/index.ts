@@ -12,6 +12,7 @@ import ptBR from './locales/pt-BR.json';
 import pl from './locales/pl.json';
 import zhHans from './locales/zh-Hans.json';
 import ja from './locales/ja.json';
+import { DEFAULT_SETTINGS as DEFAULTS } from '../config/defaults'
 
 // Each language is named in itself: someone who cannot read the current one must still find theirs.
 export const LANGUAGE_OPTIONS = [

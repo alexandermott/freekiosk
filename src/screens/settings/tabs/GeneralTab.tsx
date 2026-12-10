@@ -1285,7 +1285,7 @@ const GeneralTab: React.FC<GeneralTabProps> = ({
             onValueChange={onRestartButtonEnabledChange}
           />
 
-          {restartButtonEnabled && (
+          {restartButtonEnabled && VISIBILITY.showWebViewRestartSlider && (
             <>
               <View style={styles.rotationSpacer} />
               <SettingsSlider
