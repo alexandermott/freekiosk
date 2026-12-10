@@ -35,6 +35,7 @@ import FilePickerModule from '../../../utils/FilePickerModule';
 import type { PickedFile } from '../../../utils/FilePickerModule';
 import { useTranslation } from 'react-i18next';
 import { LANGUAGE_OPTIONS, type SupportedLanguage } from '../../../i18n';
+import { SETTINGS_VISIBILITY_CONFIG as VISIBILITY } from '../../../config/visibility'
 
 interface GeneralTabProps {
   // Language
@@ -357,7 +358,7 @@ const GeneralTab: React.FC<GeneralTabProps> = ({
   return (
     <View>
       {/* Display Mode Selection */}
-      <SettingsSection title={t('general.displayMode.title')} icon="cellphone">
+      {VISIBILITY.showDisplayModeSelect && <SettingsSection title={t('general.displayMode.title')} icon="cellphone">
         <SettingsModeSelector
           options={([
             { value: 'webview', label: t('general.displayMode.website'), icon: 'web' },
@@ -381,7 +382,7 @@ const GeneralTab: React.FC<GeneralTabProps> = ({
             </Text>
           </SettingsInfoBox>
         )}
-      </SettingsSection>
+      </SettingsSection>}
 
       {/* External App mode on a TV: no key reaches FreeKiosk while another app is in front */}
       {Platform.isTV && displayMode === 'external_app' && (
@@ -391,7 +392,7 @@ const GeneralTab: React.FC<GeneralTabProps> = ({
       )}
 
       {/* How to Use */}
-      <SettingsSection variant="info">
+      {VISIBILITY.showHowToUseInfo && <SettingsSection variant="info">
         <Text style={styles.infoTitle}>{t('general.howToUse.title')}</Text>
         <Text style={styles.infoText}>
           {Platform.isTV && displayMode !== 'external_app'
@@ -400,8 +401,9 @@ const GeneralTab: React.FC<GeneralTabProps> = ({
               ? t('general.howToUse.media')
               : t('general.howToUse.webview')}
         </Text>
-      </SettingsSection>
+      </SettingsSection>}
       
+      {/* TODO: Visibility Options */}
       {/* ===== MEDIA PLAYER SETTINGS ===== */}
       {displayMode === 'media_player' && (
         <>
@@ -679,14 +681,14 @@ const GeneralTab: React.FC<GeneralTabProps> = ({
       )}
       
       {/* URL Input (WebView mode) */}
-      {displayMode === 'webview' && (
+      {displayMode === 'webview' && VISIBILITY.showUrlInputCard && (
         <SettingsSection title={t('general.urlSection.title')} icon="link-variant">
-          <SettingsSwitch
+          {VISIBILITY.showDashboardModeToggle && <SettingsSwitch
             label={t('general.urlSection.dashboardMode')}
             value={dashboardModeEnabled}
             onValueChange={onDashboardModeEnabledChange}
             hint={t('general.urlSection.dashboardModeHint')}
-          />
+          />}
 
           {dashboardModeEnabled ? (
             <SettingsInfoBox variant="info">
@@ -705,18 +707,6 @@ const GeneralTab: React.FC<GeneralTabProps> = ({
                 hint={t('general.urlSection.hint')}
               />
 
-              {filePickerAvailable === true && (
-                <>
-                  <SettingsButton
-                    title={t('general.urlSection.pickLocalFile')}
-                    icon="file-document-outline"
-                    variant="outline"
-                    onPress={handlePickLocalPage}
-                  />
-                  <Text style={styles.infoText}>{t('general.urlSection.pickLocalFileHint')}</Text>
-                </>
-              )}
-
               {url.trim().toLowerCase().startsWith('http://') && (
                 <SettingsInfoBox variant="warning">
                   <Text style={styles.infoText}>
@@ -730,7 +720,7 @@ const GeneralTab: React.FC<GeneralTabProps> = ({
       )}
 
       {/* HTTP Basic Auth (WebView mode only) */}
-      {displayMode === 'webview' && (
+      {displayMode === 'webview' && VISIBILITY.showBasicAuthCard && (
         <SettingsSection title={t('general.auth.title')} icon="lock-outline">
           <SettingsInput
             label={t('general.auth.username')}
@@ -740,7 +730,7 @@ const GeneralTab: React.FC<GeneralTabProps> = ({
             hint={t('general.auth.usernameHint')}
             autoCapitalize="none"
           />
-          {basicAuthUsername.trim().length > 0 && (
+          {(basicAuthUsername.trim().length > 0 || VISIBILITY.alwaysShowBasicAuthPassword) && (
             <SettingsInput
               label={t('general.auth.password')}
               value={basicAuthPassword}
@@ -751,16 +741,16 @@ const GeneralTab: React.FC<GeneralTabProps> = ({
               autoCapitalize="none"
             />
           )}
-          <SettingsInfoBox variant="info">
+          {VISIBILITY.showBasicAuthHelp && <SettingsInfoBox variant="info">
             <Text style={styles.infoText}>
               {t('general.auth.info')}
             </Text>
-          </SettingsInfoBox>
+          </SettingsInfoBox>}
         </SettingsSection>
       )}
 
       {/* URL Rotation (WebView mode only) */}
-      {displayMode === 'webview' && (
+      {displayMode === 'webview' && VISIBILITY.showUrlRotationCard && (
         <SettingsSection title={t('general.urlRotation.title')} icon="sync">
           {dashboardModeEnabled && (
             <SettingsInfoBox variant="info">
@@ -786,22 +776,22 @@ const GeneralTab: React.FC<GeneralTabProps> = ({
                     onUrlsChange={onUrlRotationListChange}
                   />
 
-                  <View style={styles.rotationSpacer} />
-                  <SettingsInput
+                  {VISIBILITY.showUrlRotationIntervalField && <View style={styles.rotationSpacer} />}
+                  {VISIBILITY.showUrlRotationIntervalField && <SettingsInput
                     label={t('general.urlRotation.interval')}
                     value={urlRotationInterval}
                     onChangeText={onUrlRotationIntervalChange}
                     placeholder="30"
                     keyboardType="numeric"
                     hint={t('general.urlRotation.intervalHint')}
-                  />
+                  />}
 
-                  <SettingsSwitch
+                  { VISIBILITY.showUrlRotationPauseOnTouchToggle && <SettingsSwitch
                     label={t('general.urlRotation.pauseOnTouch')}
                     hint={t('general.urlRotation.pauseOnTouchHint')}
                     value={urlRotationPauseOnTouch}
                     onValueChange={onUrlRotationPauseOnTouchChange}
-                  />
+                  />}
                   {urlRotationPauseOnTouch && (
                     <SettingsInput
                       label={t('general.urlRotation.resumeDelay')}
@@ -813,7 +803,7 @@ const GeneralTab: React.FC<GeneralTabProps> = ({
                     />
                   )}
 
-                  {urlRotationList.length < 2 && (
+                  {urlRotationList.length < 2 && VISIBILITY.showUrlRotationIntervalField && (
                     <SettingsInfoBox variant="warning">
                       <Text style={styles.infoText}>
                         {t('general.urlRotation.needTwoUrls')}
@@ -828,7 +818,7 @@ const GeneralTab: React.FC<GeneralTabProps> = ({
       )}
 
       {/* URL Planner (WebView mode only) */}
-      {displayMode === 'webview' && (
+      {displayMode === 'webview' && VISIBILITY.showUrlPlannerCard && (
         <SettingsSection title={t('general.urlPlanner.title')} icon="calendar-clock">
           <SettingsSwitch
             label={t('general.urlPlanner.enable')}
@@ -859,6 +849,7 @@ const GeneralTab: React.FC<GeneralTabProps> = ({
         </SettingsSection>
       )}
       
+      {/* TODO: Visibility Options */}
       {/* External App Sub-Mode Selection */}
       {displayMode === 'external_app' && (
         <>
@@ -990,12 +981,12 @@ const GeneralTab: React.FC<GeneralTabProps> = ({
       
       {/* Password Configuration */}
       <SettingsSection title={t('general.password.title')} icon="pin">
-        <SettingsSwitch
+        {VISIBILITY.showPasswordModeToggle && <SettingsSwitch
           label={t('general.password.advancedMode')}
           hint={t('general.password.advancedModeHint')}
           value={pinMode === 'alphanumeric'}
           onValueChange={(enabled) => onPinModeChange(enabled ? 'alphanumeric' : 'numeric')}
-        />
+        />}
 
         <SettingsInput
           label=""
@@ -1018,7 +1009,7 @@ const GeneralTab: React.FC<GeneralTabProps> = ({
                 : t('general.password.hintNumeric')}
         />
 
-        <View style={styles.pinAttemptsContainer}>
+        {VISIBILITY.showPasswordMaxAttemptsField && <View style={styles.pinAttemptsContainer}>
           <SettingsInput
             icon="lock"
             label={t('general.password.maxAttempts')}
@@ -1030,11 +1021,11 @@ const GeneralTab: React.FC<GeneralTabProps> = ({
             placeholder="5"
             hint={t('general.password.maxAttemptsHint')}
           />
-        </View>
+        </View>}
       </SettingsSection>
 
       {/* Inactivity Return to Home - WebView only */}
-      {displayMode === 'webview' && (
+      {displayMode === 'webview' && VISIBILITY.showInactivityReturnCard && (
         <SettingsSection title={t('general.inactivityReturn.title')} icon="timer-sand">
           <SettingsSwitch
             label={t('general.inactivityReturn.enable')}
@@ -1046,49 +1037,50 @@ const GeneralTab: React.FC<GeneralTabProps> = ({
           {inactivityReturnEnabled && (
             <>
               <View style={styles.rotationSpacer} />
-              <SettingsInput
+              {VISIBILITY.showInactivityTimeoutField && <SettingsInput
                 label={t('general.inactivityReturn.timeout')}
                 value={inactivityReturnDelay}
                 onChangeText={onInactivityReturnDelayChange}
                 placeholder="60"
                 keyboardType="numeric"
                 hint={t('general.inactivityReturn.timeoutHint')}
-              />
-
-              <View style={styles.rotationSpacer} />
-              <SettingsSwitch
+              />}
+              
+              {/* Only show second spacer if the timeout field exists */}
+              {VISIBILITY.showInactivityTimeoutField && <View style={styles.rotationSpacer} />}
+              {VISIBILITY.showResetTimerOnPageLoadToggle && <SettingsSwitch
                 label={t('general.inactivityReturn.resetOnLoad')}
                 value={inactivityReturnResetOnNav}
                 onValueChange={onInactivityReturnResetOnNavChange}
                 hint={t('general.inactivityReturn.resetOnLoadHint')}
-              />
+              />}
 
-              <SettingsSwitch
+              {VISIBILITY.showClearCacheOnReturnToggle && <SettingsSwitch
                 label={t('general.inactivityReturn.clearCache')}
                 value={inactivityReturnClearCache}
                 onValueChange={onInactivityReturnClearCacheChange}
                 hint={t('general.inactivityReturn.clearCacheHint')}
-              />
+              />}
 
-              <SettingsSwitch
+              {VISIBILITY.showScrollToTopOnStartPageToggle && <SettingsSwitch
                 label={t('general.inactivityReturn.scrollTop')}
                 value={inactivityReturnScrollTop}
                 onValueChange={onInactivityReturnScrollTopChange}
                 hint={t('general.inactivityReturn.scrollTopHint')}
-              />
+              />}
 
-              <SettingsInfoBox variant="info">
+              {VISIBILITY.showInactivityReturnHelp && <SettingsInfoBox variant="info">
                 <Text style={styles.infoText}>
                   {t('general.inactivityReturn.info')}
                 </Text>
-              </SettingsInfoBox>
+              </SettingsInfoBox>}
             </>
           )}
         </SettingsSection>
       )}
 
       {/* Auto Reload - WebView only */}
-      {displayMode === 'webview' && (
+      {displayMode === 'webview' && VISIBILITY.showReloadOnErrorCard && (
         <SettingsSection title={t('general.autoReload.title')} icon="refresh">
           <SettingsSwitch
             label={t('general.autoReload.reloadOnError')}
@@ -1096,23 +1088,23 @@ const GeneralTab: React.FC<GeneralTabProps> = ({
             value={autoReload}
             onValueChange={onAutoReloadChange}
           />
-          <SettingsSwitch
+          {VISIBILITY.showHideErrorUrlToggle && <SettingsSwitch
             label={t('general.autoReload.hideUrl')}
             hint={t('general.autoReload.hideUrlHint')}
             value={hideErrorUrl}
             onValueChange={onHideErrorUrlChange}
-          />
-          <SettingsSwitch
+          />}
+          {VISIBILITY.showAlwaysLoadFromNetworkToggle && <SettingsSwitch
             label={t('general.autoReload.alwaysNetwork')}
             hint={t('general.autoReload.alwaysNetworkHint')}
             value={alwaysLoadFromNetwork}
             onValueChange={onAlwaysLoadFromNetworkChange}
-          />
+          />}
         </SettingsSection>
       )}
 
       {/* PDF Viewer - WebView only */}
-      {displayMode === 'webview' && (
+      {displayMode === 'webview' && VISIBILITY.showPdfReaderCard && (
         <SettingsSection title={t('general.pdfViewer.title')} icon="file-pdf-box">
           <SettingsSwitch
             label={t('general.pdfViewer.enable')}
@@ -1132,18 +1124,19 @@ const GeneralTab: React.FC<GeneralTabProps> = ({
       )}
       
       {/* Printing - WebView only */}
-      {displayMode === 'webview' && (
+      {displayMode === 'webview' && VISIBILITY.showPrintingCard && (
         <SettingsSection title={t('general.printing.title')} icon="printer">
           {/* Window Printing (Android print dialog): a TV has no print service */}
           {!Platform.isTV && (
           <>
-          <Text style={[styles.subSectionTitle, styles.subSectionTitleFirst]}>{t('general.printing.windowTitle')}</Text>
-          <SettingsSwitch
+          {/* Don't show window printing title if it is the only option available */}
+          {VISIBILITY.showEnableSilentPrintToggle && VISIBILITY.showEnableWindowPrintToggle && <Text style={[styles.subSectionTitle, styles.subSectionTitleFirst]}>{t('general.printing.windowTitle')}</Text>}
+          {VISIBILITY.showEnableWindowPrintToggle && <SettingsSwitch
             label={t('general.printing.allow')}
             hint={t('general.printing.allowHint')}
             value={windowPrintEnabled}
             onValueChange={onWindowPrintEnabledChange}
-          />
+          />}
 
           {windowPrintEnabled && (
             <>
@@ -1175,7 +1168,9 @@ const GeneralTab: React.FC<GeneralTabProps> = ({
           )}
 
           {/* Silent Printing (USB ESC/POS, no dialog) */}
-          <View style={styles.subSection}>
+          {/* Don't show subsection divider if enable silent is the only option */}
+          {VISIBILITY.showEnableSilentPrintToggle && VISIBILITY.showEnableWindowPrintToggle && <View style={styles.subSection}>
+
             <Text style={styles.subSectionTitle}>{t('general.printing.silentTitle')}</Text>
             <SettingsSwitch
               label={t('general.printing.silentEnable')}
@@ -1205,12 +1200,34 @@ const GeneralTab: React.FC<GeneralTabProps> = ({
                 onOriginsChange={onPrintOriginsChange}
               />
             )}
-          </View>
+          </View>}
+          {/* Don't show a second Silent Print section if both are enabled */}
+          {VISIBILITY.showEnableSilentPrintToggle && !VISIBILITY.showEnableWindowPrintToggle && <>
+            <SettingsSwitch
+              label={t('general.printing.silentEnable')}
+              hint={t('general.printing.silentEnableHint')}
+              value={silentPrintEnabled}
+              onValueChange={onSilentPrintEnabledChange}
+            />
+
+            {silentPrintEnabled && (
+              <EscPosPrinterSection
+                widthDots={escPosWidthDots}
+                onWidthDotsChange={onEscPosWidthDotsChange}
+                cut={escPosCut}
+                onCutChange={onEscPosCutChange}
+                feedLines={escPosFeedLines}
+                onFeedLinesChange={onEscPosFeedLinesChange}
+                origins={printOrigins}
+                onOriginsChange={onPrintOriginsChange}
+              />
+            )}
+          </>}
         </SettingsSection>
       )}
 
       {/* WebView Back Button - WebView only */}
-      {displayMode === 'webview' && (
+      {displayMode === 'webview' && VISIBILITY.showWebViewBackButtonToggle && (
         <SettingsSection title={t('general.webNav.title')} icon="arrow-left-circle">
           <SettingsSwitch
             label={t('general.webNav.enable')}
@@ -1259,7 +1276,7 @@ const GeneralTab: React.FC<GeneralTabProps> = ({
       )}
 
       {/* Restart Button - WebView only. Top-right grey button, long-press restarts the WebView. */}
-      {displayMode === 'webview' && (
+      {displayMode === 'webview' && VISIBILITY.showWebViewRestartToggle && (
         <SettingsSection title={t('general.restartButton.title')} icon="refresh">
           <SettingsSwitch
             label={t('general.restartButton.enable')}
@@ -1289,7 +1306,7 @@ const GeneralTab: React.FC<GeneralTabProps> = ({
       )}
 
       {/* Session reset button - WebView only, for shared tablets (#156) */}
-      {displayMode === 'webview' && (
+      {displayMode === 'webview' && VISIBILITY.showWebViewSessionResetToggle && (
         <SettingsSection title={t('general.sessionReset.title')} icon="account">
           <SettingsSwitch
             label={t('general.sessionReset.enable')}
@@ -1301,7 +1318,7 @@ const GeneralTab: React.FC<GeneralTabProps> = ({
       )}
 
       {/* Background Apps - WebView mode only */}
-      {displayMode === 'webview' && (
+      {displayMode === 'webview' && VISIBILITY.showBackgroundAppsCard && (
         <SettingsSection title={t('general.backgroundApps.title')} icon="apps">
           <SettingsInfoBox variant="info">
             <Text style={styles.infoText}>
@@ -1318,14 +1335,14 @@ const GeneralTab: React.FC<GeneralTabProps> = ({
       )}
 
       {/* Language, last (#305): set once, and seven options pushed Display Mode below the fold */}
-      <SettingsSection title={t('general.language.title')} icon="translate">
+      {VISIBILITY.showLanguageSelect && <SettingsSection title={t('general.language.title')} icon="translate">
         <SettingsRadioGroup
           label={t('general.language.label')}
           options={[...LANGUAGE_OPTIONS]}
           value={language}
           onValueChange={(v) => onLanguageChange(v as SupportedLanguage)}
         />
-      </SettingsSection>
+      </SettingsSection>}
 
       {/* Back to Kiosk Button */}
       <SettingsButton

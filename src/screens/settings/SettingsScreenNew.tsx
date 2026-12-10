@@ -43,7 +43,8 @@ import type { RootStackParamList } from '../../navigation/AppNavigator';
 
 import { Colors, Spacing, Typography } from '../../theme';
 import { settingsStyles } from './styles/settingsStyles';
-import {DEFAULT_SETTINGS as DEFAULTS, SETTINGS_VISIBILITY_CONFIG as VISIBILITY } from '../../config/defaults'
+import {DEFAULT_SETTINGS as DEFAULTS } from '../../config/defaults'
+import { SETTINGS_VISIBILITY_CONFIG as VISIBILITY } from '../../config/visibility';
 import {
   GeneralTab,
   DisplayTab,
@@ -78,11 +79,11 @@ import Icon, { IconName, IconMap } from '../../components/Icon';
 
 // Tab configuration
 const TABS: { id: string; label: string; icon: IconName; visibility: boolean }[] = [
-  { id: 'general', label: 'General', icon: 'home', visibility: VISIBILITY.tabGeneral },
-  { id: 'dashboard', label: 'Dashboard', icon: 'view-dashboard', visibility: VISIBILITY.tabDashboard },
-  { id: 'display', label: 'Display', icon: 'monitor', visibility: VISIBILITY.tabDisplay },
-  { id: 'security', label: 'Security', icon: 'shield-lock', visibility: VISIBILITY.tabSecurity },
-  { id: 'advanced', label: 'Advanced', icon: 'cog', visibility: VISIBILITY.tabAdvanced },
+  { id: 'general', label: 'General', icon: 'home', visibility: VISIBILITY.showGeneralTab },
+  { id: 'dashboard', label: 'Dashboard', icon: 'view-dashboard', visibility: VISIBILITY.showDashboardTab },
+  { id: 'display', label: 'Display', icon: 'monitor', visibility: VISIBILITY.showDisplayTab },
+  { id: 'security', label: 'Security', icon: 'shield-lock', visibility: VISIBILITY.showSecurityTab },
+  { id: 'advanced', label: 'Advanced', icon: 'cog', visibility: VISIBILITY.showAdvancedTab },
 ];
 const VISIBLE_TABS = TABS.filter((tab) => tab.visibility);
 
@@ -93,7 +94,7 @@ const SettingsScreenNew: React.FC<SettingsScreenProps> = ({ navigation, route })
     const requested = route?.params?.initialTab;
     return TABS.some((tab) => tab.id === requested) ? (requested as string) : DEFAULTS.defaultTab;
   });
-  
+
   // All state from original SettingsScreen
   const [url, setUrl] = useState<string>(DEFAULTS.url ?? '');
   const [pin, setPin] = useState<string>(DEFAULTS.pin ?? '');
