@@ -1,23 +1,27 @@
 // For hiding components/cards in settings menus
 // NOTE: not for use in states; these are constants that will permanently hide settings menu options
+
 export const TABS_VISIBILITY_CONFIG = {
   showGeneralTab: true,
-  showDashboardTab: false, // true, //
+  showDashboardTab: true, // true, //
   showDisplayTab: true,
   showSecurityTab: true,
   showAdvancedTab: true,
 }
 
-// TODO: ApiSettingsSection.tsx & MqttSettingsSection.tsx
-export const COMPONENTS_VISIBILITY_CONFIG = {
+export const WELCOME_SCREEN_VISIBILITY_CONFIG = {
   /* Navigation */
   showWelcomeScreen: true,
   showFeatures: true, // Showing features can cause low-DPI screens to require scrolling
   showCloudPromo: true,
   showTapHint: true,
+}
 
-  /* General Tab */
-  /** Common Settings **/
+// TODO: figure out device owner exclusive options for all tabs
+
+// TODO: Media, external app exclusive options
+export const GENERAL_TAB_VISIBILITY_CONFIG = {
+  /** Common Settings */
   showLanguageSelect: true,
   showDisplayModeSelect: true,
   showHowToUseInfo: true,
@@ -75,19 +79,48 @@ export const COMPONENTS_VISIBILITY_CONFIG = {
   showWebViewSessionResetToggle: true,
   /*** Background Apps */
   showBackgroundAppsCard: true,
+  /** TODO: Media Player Only */
+  
+  /** TODO: External App Only */
 
-  // TODO: Meida Player
-  // TODO: External App
+}
 
-  /* Dashboard Tab */
-  // TODO: Hide tab if not enabled?
+// TODO: Dashboard tab config
+// TODO: Hide tab if not enabled?
+export const DASHBOARD_TAB_VISIBILITY_CONFIG = {}
 
-  /* Display Tab */
+export const DISPLAY_TAB_VISIBILITY_CONFIG = {
+  /** Brightness Control */
+  showBrightnessControlCard: true,
+  /** Manual Brightness */
+  showManualBrightnessSlider: true,
+  /** Auto Brightness */
+  showAutoBrightnessCard: true,
+  showAutoBrightnessToggle: true,
+  showAutoBrightnessMinimum: true,
+  showAutoBrightnessMaximum: true,
+  showAutoBrightnessOffset: true,
+  /** Screen Always On */
+  showScreenAlwaysOnCard: true,
+  showKeepScreenOnToggle: true,
+  showAutoWakeScreenToggle: true,
+  /** Screensaver */
+  showScreensaverCard: true,
+  showScreensaverStyleSelect: true,
+  showScreensaverBrightness: true,
+  showScreensaverInactivityDelay: true,
+  showScreensaverMotionDetectToggle: true,
+  showScreensaverMotionDetectSensitivity: true,
+  showScreensaverMotionDetectCamera: true,
+  showProximityDetectToggle: true,
+  //TODO: Proximity detect options (need capable device)
+}
 
-  /* Security Tab */
+export const SECURITY_TAB_VISIBILITY_CONFIG = {}
 
-  /* Advanced Tab */
-  /*** Cloud Management */
+// TODO: ApiSettingsSection.tsx & MqttSettingsSection.tsx
+export const ADVANCED_TAB_VISIBILITY_CONFIG = {
+/*** Cloud Management */
   showCloudManagementCard: true,
   showCloudQrScanButton: true,
   showCloudZeroTouchHelp: true,
@@ -144,17 +177,8 @@ export const COMPONENTS_VISIBILITY_CONFIG = {
   showExitKioskModeButton: true,
 }
 
-// settings menu heirarchy
-// TODO: figure out device owner options
 /*
-
 ## Display tab ##
-  Card: brightness control (no options to hide)
-  Card: manual brightness (no options to hide)
-  Card: auto-brightness (no options to hide; keep all sub-options when enabled)
-  Card: screen on
-    Switch: keep screen on
-    Switch: auto wake on off
   Card: screensaver
     Switch: enable (always visible)
       OptionList: Screensaver style

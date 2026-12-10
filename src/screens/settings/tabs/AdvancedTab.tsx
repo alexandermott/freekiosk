@@ -28,7 +28,7 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../../../navigation/AppNavigator';
 import { Colors, Spacing, Typography } from '../../../theme';
 import { useTranslation } from 'react-i18next';
-import { COMPONENTS_VISIBILITY_CONFIG as VISIBILITY } from '../../../config/visibility';
+import { ADVANCED_TAB_VISIBILITY_CONFIG as VISIBILITY } from '../../../config/visibility';
 
 const { KioskModule } = NativeModules;
 

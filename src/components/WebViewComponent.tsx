@@ -36,7 +36,7 @@ import type { ProvisioningStatus } from '../utils/CloudSyncService';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../navigation/AppNavigator';
 import { useTranslation } from 'react-i18next';
-import { COMPONENTS_VISIBILITY_CONFIG as VISIBILITY } from '../config/visibility';
+import { WELCOME_SCREEN_VISIBILITY_CONFIG as VISIBILITY } from '../config/visibility';
 
 type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
 

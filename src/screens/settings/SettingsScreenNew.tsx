@@ -44,7 +44,7 @@ import type { RootStackParamList } from '../../navigation/AppNavigator';
 import { Colors, Spacing, Typography } from '../../theme';
 import { settingsStyles } from './styles/settingsStyles';
 import {DEFAULT_SETTINGS as DEFAULTS } from '../../config/defaults'
-import { COMPONENTS_VISIBILITY_CONFIG as VISIBILITY, TABS_VISIBILITY_CONFIG as TABS_VISIBILITY } from '../../config/visibility';
+import { WELCOME_SCREEN_VISIBILITY_CONFIG as VISIBILITY, TABS_VISIBILITY_CONFIG as TABS_VISIBILITY } from '../../config/visibility';
 import {
   GeneralTab,
   DisplayTab,

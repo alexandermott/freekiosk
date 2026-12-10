@@ -22,6 +22,7 @@ import type { MediaItem } from '../../../types/mediaPlayer';
 import { getMediaDisplayName } from '../../../types/mediaPlayer';
 import { MAX_SCREENSAVER_FADE_SECONDS } from '../../../utils/storage';
 import { useTranslation } from 'react-i18next';
+import { DISPLAY_TAB_VISIBILITY_CONFIG as VISIBILITY } from '../../../config/visibility';
 
 interface DisplayTabProps {
   displayMode: 'webview' | 'external_app' | 'media_player';

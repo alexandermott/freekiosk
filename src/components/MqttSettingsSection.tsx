@@ -24,7 +24,7 @@ import { getSecureMqttPassword, saveSecureMqttPassword } from '../utils/secureSt
 import { ApiService } from '../utils/ApiService';
 import KioskModule from '../utils/KioskModule';
 import { useTranslation } from 'react-i18next';
-import { COMPONENTS_VISIBILITY_CONFIG as VISIBILITY } from '../config/visibility';
+import { WELCOME_SCREEN_VISIBILITY_CONFIG as VISIBILITY } from '../config/visibility';
 
 interface MqttSettingsSectionProps {
   onSettingsChanged?: () => void;
