@@ -22,7 +22,12 @@ import type { MediaItem } from '../../../types/mediaPlayer';
 import { getMediaDisplayName } from '../../../types/mediaPlayer';
 import { MAX_SCREENSAVER_FADE_SECONDS } from '../../../utils/storage';
 import { useTranslation } from 'react-i18next';
-import { DISPLAY_TAB_VISIBILITY_CONFIG as VISIBILITY } from '../../../config/visibility';
+import { 
+  DISPLAY_TAB_VISIBILITY_CONFIG as VISIBILITY, 
+  DISPLAY_TAB_STATUS_BAR_HAS_CUSTOMIZATION_MENU, 
+  DISPLAY_TAB_STATUS_BAR_CARD_HAS_SUBITEMS,
+  DISPLAY_TAB_STATUS_BAR_HAS_EXTERNAL_APP_OPTIONS
+} from '../../../config/visibility';
 
 interface DisplayTabProps {
   displayMode: 'webview' | 'external_app' | 'media_player';
@@ -295,7 +300,7 @@ const DisplayTab: React.FC<DisplayTabProps> = ({
     <View>
       {/* App Brightness Control toggle - WebView mode only (external app mode doesn't manage brightness) */}
       {/* A TV has no backlight to control: brightness settings would do nothing */}
-      {!Platform.isTV && displayMode !== 'external_app' && (
+      {!Platform.isTV && displayMode !== 'external_app' && VISIBILITY.showBrightnessControlCard && (
         <SettingsSection title={t('display.brightness.title')} icon="brightness-6">
           <SettingsSwitch
             label={t('display.brightness.appControl')}
@@ -316,7 +321,7 @@ const DisplayTab: React.FC<DisplayTabProps> = ({
       )}
 
       {/* Default Brightness - Only in WebView mode and when app manages brightness */}
-      {!Platform.isTV && displayMode !== 'external_app' && brightnessManagementEnabled && (
+      {!Platform.isTV && displayMode !== 'external_app' && brightnessManagementEnabled && VISIBILITY.showManualBrightnessCard && (
         <SettingsSection title={t('display.manualBrightness.title')} icon="brightness-6">
           <SettingsSlider
             label=""
@@ -341,7 +346,7 @@ const DisplayTab: React.FC<DisplayTabProps> = ({
       )}
 
       {/* Auto-Brightness - WebView only, and only when app manages brightness */}
-      {!Platform.isTV && displayMode !== 'external_app' && brightnessManagementEnabled && (
+      {!Platform.isTV && displayMode !== 'external_app' && brightnessManagementEnabled && VISIBILITY.showAutoBrightnessCard && (
         <SettingsSection title={t('display.autoBrightness.title')} icon="brightness-auto">
           <SettingsSwitch
             label={t('display.autoBrightness.enable')}
@@ -359,7 +364,7 @@ const DisplayTab: React.FC<DisplayTabProps> = ({
             </SettingsInfoBox>
           )}
 
-          {hasLightSensor && autoBrightnessEnabled && (
+          {hasLightSensor && autoBrightnessEnabled && VISIBILITY.showAutoBrightnessCard && (
             <>
               <SettingsSlider
                 label={t('display.autoBrightness.min')}
@@ -417,16 +422,16 @@ const DisplayTab: React.FC<DisplayTabProps> = ({
       )}
       
       {/* Screen Always On - WebView mode only (external app mode: system manages screen) */}
-      {displayMode !== 'external_app' && (
+      {displayMode !== 'external_app' && VISIBILITY.showScreenAlwaysOnCard && (
       <SettingsSection title={t('display.screenAlwaysOn.title')} icon="monitor">
-        <SettingsSwitch
+        {VISIBILITY.showKeepScreenOnToggle && <SettingsSwitch
           label={t('display.screenAlwaysOn.keepOn')}
           hint={keepScreenOn
             ? t('display.screenAlwaysOn.keepOnHintOn')
             : t('display.screenAlwaysOn.keepOnHintOff')}
           value={keepScreenOn}
           onValueChange={onKeepScreenOnChange}
-        />
+        />}
         {!keepScreenOn && (
           <SettingsInfoBox variant="warning">
             <Text style={styles.infoText}>
@@ -434,14 +439,14 @@ const DisplayTab: React.FC<DisplayTabProps> = ({
             </Text>
           </SettingsInfoBox>
         )}
-        <SettingsSwitch
+        {VISIBILITY.showAutoWakeScreenToggle && <SettingsSwitch
           label={t('display.screenAlwaysOn.autoWake')}
           hint={autoWakeOnScreenOff
             ? t('display.screenAlwaysOn.autoWakeHintOn')
             : t('display.screenAlwaysOn.autoWakeHintOff')}
           value={autoWakeOnScreenOff}
           onValueChange={onAutoWakeOnScreenOffChange}
-        />
+        />}
         {autoWakeOnScreenOff && (
           <SettingsInfoBox variant="info">
             <Text style={styles.infoText}>
@@ -453,7 +458,7 @@ const DisplayTab: React.FC<DisplayTabProps> = ({
       )}
       
       {/* Screensaver - available in all display modes (keepScreenOn required for webview/media_player) */}
-      {(displayMode === 'external_app' || keepScreenOn) && (
+      {(displayMode === 'external_app' || keepScreenOn) && VISIBILITY.showScreensaverCard && (
         <SettingsSection title={t('display.screensaver.title')} icon="weather-night">
           <SettingsSwitch
             label={t('display.screensaver.enable')}
@@ -462,7 +467,7 @@ const DisplayTab: React.FC<DisplayTabProps> = ({
             onValueChange={onScreensaverEnabledChange}
           />
 
-          {displayMode === 'external_app' && screensaverEnabled && (
+          {displayMode === 'external_app' && screensaverEnabled && VISIBILITY.showScreensaverExternalAppHint && (
             <SettingsInfoBox variant="info">
               <Text style={styles.infoText}>
                 {t('display.screensaver.externalAppInfo')}
@@ -473,17 +478,21 @@ const DisplayTab: React.FC<DisplayTabProps> = ({
           {screensaverEnabled && (
             <>
               {/* Screensaver Style (dim / url / video) */}
-              <View style={styles.subSection}>
-                <Text style={styles.subSectionTitle}>{t('display.screensaver.styleTitle')}</Text>
-                <SettingsRadioGroup
-                  options={[
-                    { label: t('display.screensaver.styleDim'), value: 'dim', hint: t('display.screensaver.styleDimHint') },
-                    { label: t('display.screensaver.styleUrl'), value: 'url', hint: t('display.screensaver.styleUrlHint') },
-                    { label: t('display.screensaver.styleVideo'), value: 'video', hint: t('display.screensaver.styleVideoHint') },
-                  ]}
-                  value={screensaverType}
-                  onValueChange={(v) => onScreensaverTypeChange(v as 'dim' | 'url' | 'video')}
-                />
+              {/* URL/Video styles have additional options that we do not want to hide, so only hide
+              entire section if hiding style select and mode is not dim */}
+              {(VISIBILITY.showScreensaverStyleSelect || screensaverType !== 'dim') && <View style={styles.subSection}>
+                  {VISIBILITY.showScreensaverStyleSelect && <>
+                  <Text style={styles.subSectionTitle}>{t('display.screensaver.styleTitle')}</Text>
+                  <SettingsRadioGroup
+                    options={[
+                      { label: t('display.screensaver.styleDim'), value: 'dim', hint: t('display.screensaver.styleDimHint') },
+                      { label: t('display.screensaver.styleUrl'), value: 'url', hint: t('display.screensaver.styleUrlHint') },
+                      { label: t('display.screensaver.styleVideo'), value: 'video', hint: t('display.screensaver.styleVideoHint') },
+                    ]}
+                    value={screensaverType}
+                    onValueChange={(v) => onScreensaverTypeChange(v as 'dim' | 'url' | 'video')}
+                  />
+                </>}
 
                 {/* #266: opt-in, External App + Dim only. Off keeps today's behaviour. */}
                 {displayMode === 'external_app' && screensaverType === 'dim' && (
@@ -583,10 +592,10 @@ const DisplayTab: React.FC<DisplayTabProps> = ({
                     </Text>
                   </SettingsInfoBox>
                 )}
-              </View>
+              </View>}
 
               {/* Screensaver Brightness - only when app manages brightness */}
-              {brightnessManagementEnabled && (
+              {brightnessManagementEnabled && VISIBILITY.showScreensaverBrightness  && (
                 <View style={styles.subSection}>
                   <Text style={styles.subSectionTitle}>{t('display.screensaver.brightnessTitle')}</Text>
                   <SettingsSlider
@@ -607,7 +616,7 @@ const DisplayTab: React.FC<DisplayTabProps> = ({
               )}
 
               {/* Fade-out: Dim style rendered by FreeKiosk (not the native overlay over an external app) */}
-              {screensaverType === 'dim' && !dimsOverExternalApp && (
+              {screensaverType === 'dim' && !dimsOverExternalApp && VISIBILITY.showScreensaverFadeOut && (
                 <View style={styles.subSection}>
                   <Text style={styles.subSectionTitle}>{t('display.screensaver.fadeTitle')}</Text>
                   <SettingsSlider
@@ -624,7 +633,7 @@ const DisplayTab: React.FC<DisplayTabProps> = ({
               )}
 
               {/* Inactivity Delay */}
-              <View style={styles.subSection}>
+              {VISIBILITY.showScreensaverInactivityDelay && <View style={styles.subSection}>
                 <Text style={styles.subSectionTitle}>{t('display.screensaver.inactivityDelayTitle')}</Text>
                 <SettingsInput
                   label=""
@@ -639,10 +648,10 @@ const DisplayTab: React.FC<DisplayTabProps> = ({
                   placeholder="10"
                   hint={t('display.screensaver.inactivityDelayHint')}
                 />
-              </View>
+              </View>}
 
               {/* Motion Detection: needs a camera, which a TV does not have */}
-              {!Platform.isTV && (
+              {!Platform.isTV && VISIBILITY.showScreensaverMotionDetectToggle && (
               <View style={styles.subSection}>
                 <Text style={styles.subSectionTitle}>{t('display.screensaver.motionTitle')}</Text>
                 <SettingsSwitch
@@ -654,7 +663,7 @@ const DisplayTab: React.FC<DisplayTabProps> = ({
 
                 {motionEnabled && (
                   <>
-                    <SettingsRadioGroup
+                    {VISIBILITY.showScreensaverMotionDetectSensitivity && <SettingsRadioGroup
                       label={t('display.screensaver.sensitivity')}
                       hint={t('display.screensaver.sensitivityHint')}
                       options={[
@@ -664,52 +673,53 @@ const DisplayTab: React.FC<DisplayTabProps> = ({
                       ]}
                       value={motionSensitivity}
                       onValueChange={handleMotionSensitivityChange}
-                    />
+                    />}
 
-                    <SettingsSwitch
+                    {VISIBILITY.showScreensaverMotionFaceToggle && <SettingsSwitch
                       label={t('display.screensaver.motionRequireFace')}
                       hint={t('display.screensaver.motionRequireFaceHint')}
                       value={motionRequireFace}
                       onValueChange={onMotionRequireFaceChange}
-                    />
+                    />}
+                    {VISIBILITY.showScreensaverMotionDetectCamera && <>
+                      {availableCameras.length === 0 && (
+                        <SettingsInfoBox variant="error">
+                          <Text style={styles.infoText}>
+                            {t('display.screensaver.noCameraError')}
+                          </Text>
+                        </SettingsInfoBox>
+                      )}
 
-                    {availableCameras.length === 0 && (
-                      <SettingsInfoBox variant="error">
-                        <Text style={styles.infoText}>
-                          {t('display.screensaver.noCameraError')}
-                        </Text>
-                      </SettingsInfoBox>
-                    )}
+                      {availableCameras.length === 1 && (
+                        <SettingsInfoBox variant="info">
+                          <Text style={styles.infoText}>
+                            {t('display.screensaver.usingCameraInfo', {
+                              camera: availableCameras[0].position === 'front' ? t('display.screensaver.front') : t('display.screensaver.back'),
+                            })}
+                          </Text>
+                        </SettingsInfoBox>
+                      )}
 
-                    {availableCameras.length === 1 && (
-                      <SettingsInfoBox variant="info">
-                        <Text style={styles.infoText}>
-                          {t('display.screensaver.usingCameraInfo', {
-                            camera: availableCameras[0].position === 'front' ? t('display.screensaver.front') : t('display.screensaver.back'),
-                          })}
-                        </Text>
-                      </SettingsInfoBox>
-                    )}
+                      {availableCameras.length > 1 && (
+                        <>
+                          <SettingsRadioGroup
+                            label={t('display.screensaver.cameraPosition')}
+                            hint={t('display.screensaver.cameraPositionHint')}
+                            options={cameraOptions}
+                            value={motionCameraPosition}
+                            onValueChange={handleCameraPositionChange}
+                          />
 
-                    {availableCameras.length > 1 && (
-                      <>
-                        <SettingsRadioGroup
-                          label={t('display.screensaver.cameraPosition')}
-                          hint={t('display.screensaver.cameraPositionHint')}
-                          options={cameraOptions}
-                          value={motionCameraPosition}
-                          onValueChange={handleCameraPositionChange}
-                        />
-
-                        {!selectedCameraAvailable && (
-                          <SettingsInfoBox variant="warning">
-                            <Text style={styles.infoText}>
-                              {t('display.screensaver.cameraUnavailable')}
-                            </Text>
-                          </SettingsInfoBox>
-                        )}
-                      </>
-                    )}
+                          {!selectedCameraAvailable && (
+                            <SettingsInfoBox variant="warning">
+                              <Text style={styles.infoText}>
+                                {t('display.screensaver.cameraUnavailable')}
+                              </Text>
+                            </SettingsInfoBox>
+                          )}
+                        </>
+                      )}
+                    </>}
 
                   </>
                 )}
@@ -718,7 +728,7 @@ const DisplayTab: React.FC<DisplayTabProps> = ({
               )}
 
               {/* Proximity Detection (hardware sensor) */}
-              <View style={styles.subSection}>
+              {VISIBILITY.showProximityDetectToggle && <View style={styles.subSection}>
                 <Text style={styles.subSectionTitle}>{t('display.screensaver.proximityTitle')}</Text>
                 <SettingsSwitch
                   label={t('display.screensaver.proximityEnable')}
@@ -743,10 +753,10 @@ const DisplayTab: React.FC<DisplayTabProps> = ({
                     </Text>
                   </SettingsInfoBox>
                 )}
-              </View>
+              </View>}
 
               {/* How it works */}
-              <View style={styles.subSection}>
+              {VISIBILITY.showScreensaverHowItWorksInfo && <View style={styles.subSection}>
                 <Text style={styles.infoTitle}>{t('display.screensaver.howItWorksTitle')}</Text>
                 <Text style={styles.infoText}>
                   {t('display.screensaver.howItWorksAfter', { delay: inactivityDelay || '10' })}{`
@@ -762,14 +772,14 @@ const DisplayTab: React.FC<DisplayTabProps> = ({
                   {proximityEnabled && proximityAvailable !== false && !dimsOverExternalApp && t('display.screensaver.howItWorksProximity') + '\n'}
                   {t('display.screensaver.howItWorksBrightness')}
                 </Text>
-              </View>
+              </View>}
             </>
           )}
         </SettingsSection>
       )}
       
       {/* Screen Sleep Scheduler */}
-      <SettingsSection title={t('display.screenSchedule.title')} icon="power-sleep">
+      {VISIBILITY.showScreensaverSleepScheduleCard && <SettingsSection title={t('display.screenSchedule.title')} icon="power-sleep">
         <SettingsSwitch
           label={t('display.screenSchedule.enable')}
           hint={t('display.screenSchedule.enableHint')}
@@ -849,7 +859,7 @@ const DisplayTab: React.FC<DisplayTabProps> = ({
             </View>
 
             {/* How it works */}
-            <View style={styles.subSection}>
+            {VISIBILITY.showScreensaverHowItWorksInfo && <View style={styles.subSection}>
               <Text style={styles.infoTitle}>{t('display.screenSchedule.howItWorksTitle')}</Text>
               <Text style={styles.infoText}>
                 {t('display.screenSchedule.howItWorksLine1')}{`\n`}
@@ -865,13 +875,13 @@ const DisplayTab: React.FC<DisplayTabProps> = ({
                 {t('display.screenSchedule.nonDeviceOwnerInfo')}{'\n'}
                 {t('display.screenSchedule.wakeAlarmInfo')}
               </Text>
-            </View>
+            </View>}
           </>
         )}
-      </SettingsSection>
+      </SettingsSection>}
       
       {/* Status Bar */}
-      <SettingsSection title={t('display.statusBar.title')} icon="chart-bar">
+      {VISIBILITY.showStatusBarCard && <SettingsSection title={t('display.statusBar.title')} icon="chart-bar">
         <SettingsSwitch
           label={t('display.statusBar.show')}
           hint={t('display.statusBar.showHint')}
@@ -879,15 +889,15 @@ const DisplayTab: React.FC<DisplayTabProps> = ({
           onValueChange={onStatusBarEnabledChange}
         />
 
-        {statusBarEnabled && (
+        {statusBarEnabled && DISPLAY_TAB_STATUS_BAR_CARD_HAS_SUBITEMS && (
           <View style={styles.subSection}>
-            <SettingsInfoBox variant="info">
+            {VISIBILITY.showStatusBarLayoutInfo && <SettingsInfoBox variant="info">
               <Text style={styles.infoText}>
                 {t('display.statusBar.layoutInfo')}
               </Text>
-            </SettingsInfoBox>
+            </SettingsInfoBox>}
 
-            <SettingsRadioGroup
+            {VISIBILITY.showStatusBarThemeSelect && <SettingsRadioGroup
               label={t('display.statusBar.themeLabel')}
               hint={t('display.statusBar.themeHint')}
               options={[
@@ -906,70 +916,72 @@ const DisplayTab: React.FC<DisplayTabProps> = ({
               ]}
               value={statusBarTheme}
               onValueChange={onStatusBarThemeChange}
-            />
+            />}
 
             {/* Customize Status Bar Items */}
-            <Text style={styles.subSectionTitle}>{t('display.statusBar.customizeItems')}</Text>
+            {DISPLAY_TAB_STATUS_BAR_HAS_CUSTOMIZATION_MENU && <>
+              <Text style={styles.subSectionTitle}>{t('display.statusBar.customizeItems')}</Text>
 
-            <View style={styles.itemsGrid}>
-              <SettingsSwitch
-                label={t('display.statusBar.battery')}
-                icon="power"
-                value={showBattery}
-                onValueChange={onShowBatteryChange}
-              />
+              <View style={styles.itemsGrid}>
+                {VISIBILITY.showStatusBarBatteryToggle && <SettingsSwitch
+                  label={t('display.statusBar.battery')}
+                  icon="power"
+                  value={showBattery}
+                  onValueChange={onShowBatteryChange}
+                />}
 
-              <SettingsSwitch
-                label={t('display.statusBar.wifi')}
-                icon="server-network"
-                value={showWifi}
-                onValueChange={onShowWifiChange}
-              />
+                {VISIBILITY.showStatusBarWiFiToggle && <SettingsSwitch
+                  label={t('display.statusBar.wifi')}
+                  icon="server-network"
+                  value={showWifi}
+                  onValueChange={onShowWifiChange}
+                />}
 
-              <SettingsSwitch
-                label={t('display.statusBar.bluetooth')}
-                icon="remote"
-                value={showBluetooth}
-                onValueChange={onShowBluetoothChange}
-              />
+                {VISIBILITY.showStatusBarBluetoothToggle && <SettingsSwitch
+                  label={t('display.statusBar.bluetooth')}
+                  icon="remote"
+                  value={showBluetooth}
+                  onValueChange={onShowBluetoothChange}
+                />}
 
-              <SettingsSwitch
-                label={t('display.statusBar.volume')}
-                icon="volume-high"
-                value={showVolume}
-                onValueChange={onShowVolumeChange}
-              />
+                {VISIBILITY.showStatusBarVolumeToggle && <SettingsSwitch
+                  label={t('display.statusBar.volume')}
+                  icon="volume-high"
+                  value={showVolume}
+                  onValueChange={onShowVolumeChange}
+                />}
 
-              <SettingsSwitch
-                label={t('display.statusBar.time')}
-                icon="clock-outline"
-                value={showTime}
-                onValueChange={onShowTimeChange}
-              />
-            </View>
+                {VISIBILITY.showStatusBarTimeToggle && <SettingsSwitch
+                  label={t('display.statusBar.time')}
+                  icon="clock-outline"
+                  value={showTime}
+                  onValueChange={onShowTimeChange}
+                />}
+              </View>
+            </>}
 
             {/* External App specific options */}
-            {displayMode === 'external_app' && (
+            {displayMode === 'external_app' && DISPLAY_TAB_STATUS_BAR_HAS_EXTERNAL_APP_OPTIONS && (
               <View style={styles.externalAppOptions}>
                 <Text style={styles.subSectionTitle}>{t('display.statusBar.externalAppOptions')}</Text>
 
-                <SettingsSwitch
+                {VISIBILITY.showStatusBarExternalAppOverlayToggle && <SettingsSwitch
                   label={t('display.statusBar.onExternalApp')}
                   hint={t('display.statusBar.onExternalAppHint')}
                   value={statusBarOnOverlay}
                   onValueChange={onStatusBarOnOverlayChange}
-                />
+                />}
 
-                <SettingsSwitch
+                {VISIBILITY.showStatusBarExternalAppReturnToggle && <SettingsSwitch
                   label={t('display.statusBar.onReturnScreen')}
                   hint={t('display.statusBar.onReturnScreenHint')}
                   value={statusBarOnReturn}
                   onValueChange={onStatusBarOnReturnChange}
-                />
+                />}
               </View>
             )}
 
-            {(displayMode === 'webview' || displayMode === 'media_player') && (
+            {(displayMode === 'webview' || displayMode === 'media_player') && VISIBILITY.showStatusBarHint && (
               <SettingsInfoBox variant="info">
                 <Text style={styles.infoText}>
                   {t('display.statusBar.modeInfo', {
@@ -980,76 +992,80 @@ const DisplayTab: React.FC<DisplayTabProps> = ({
             )}
           </View>
         )}
-      </SettingsSection>
+      </SettingsSection>}
       
       {/* Web Page Zoom - Only in WebView mode */}
-      {displayMode === 'webview' && (
+      {displayMode === 'webview' && VISIBILITY.showWebPageZoomCard && (
         <SettingsSection title={t('display.zoom.title')} icon="magnify">
-          <SettingsRadioGroup
-            hint={t('display.zoom.hint')}
-            options={[
-              {
-                value: 'standard',
-                label: t('display.zoom.standard'),
-                hint: t('display.zoom.standardHint'),
-              },
-              {
-                value: 'fit',
-                label: t('display.zoom.homeAssistant'),
-                hint: t('display.zoom.homeAssistantHint'),
-              },
-            ]}
-            value={zoomMode}
-            onValueChange={onZoomModeChange}
-          />
-          {zoomMode === 'fit' && (
-            <SettingsInfoBox variant="info">
-              <Text style={styles.infoText}>
-                {t('display.zoom.haModeInfo')}
-              </Text>
-            </SettingsInfoBox>
-          )}
-          <SettingsSlider
-            label=""
-            hint={t('display.zoom.levelHint', { value: zoomLevel })}
-            value={zoomLevel}
-            onValueChange={(val) => onZoomLevelChange(Math.round(val))}
-            minimumValue={50}
-            maximumValue={200}
-            step={5}
-            formatValue={(val) => `${Math.round(val)}%`}
-            presets={[
-              { label: '75%', value: 75 },
-              { label: '100%', value: 100 },
-              { label: '125%', value: 125 },
-              { label: '150%', value: 150 },
-            ]}
-          />
-          {zoomLevel !== 100 && (
-            <SettingsInfoBox variant="info">
-              <Text style={styles.infoText}>
-                {t('display.zoom.currentInfo', { value: zoomLevel })}
-              </Text>
-            </SettingsInfoBox>
-          )}
-          <SettingsSwitch
+          {VISIBILITY.showWebPageZoomModeSelect && <>
+            <SettingsRadioGroup
+              hint={t('display.zoom.hint')}
+              options={[
+                {
+                  value: 'standard',
+                  label: t('display.zoom.standard'),
+                  hint: t('display.zoom.standardHint'),
+                },
+                {
+                  value: 'fit',
+                  label: t('display.zoom.homeAssistant'),
+                  hint: t('display.zoom.homeAssistantHint'),
+                },
+              ]}
+              value={zoomMode}
+              onValueChange={onZoomModeChange}
+            />
+            {zoomMode === 'fit' && (
+              <SettingsInfoBox variant="info">
+                <Text style={styles.infoText}>
+                  {t('display.zoom.haModeInfo')}
+                </Text>
+              </SettingsInfoBox>
+            )}
+          </>}
+          {VISIBILITY.showWebPageZoomSlider && <>
+            <SettingsSlider
+              label=""
+              hint={t('display.zoom.levelHint', { value: zoomLevel })}
+              value={zoomLevel}
+              onValueChange={(val) => onZoomLevelChange(Math.round(val))}
+              minimumValue={50}
+              maximumValue={200}
+              step={5}
+              formatValue={(val) => `${Math.round(val)}%`}
+              presets={[
+                { label: '75%', value: 75 },
+                { label: '100%', value: 100 },
+                { label: '125%', value: 125 },
+                { label: '150%', value: 150 },
+              ]}
+            />
+            {zoomLevel !== 100 && (
+              <SettingsInfoBox variant="info">
+                <Text style={styles.infoText}>
+                  {t('display.zoom.currentInfo', { value: zoomLevel })}
+                </Text>
+              </SettingsInfoBox>
+            )}
+          </>}
+          {VISIBILITY.showWebPageUserZoomToggle && <SettingsSwitch
             label={t('display.zoom.disableUserZoom')}
             hint={t('display.zoom.disableUserZoomHint')}
             value={disableUserZoom}
             onValueChange={onDisableUserZoomChange}
-          />
+          />}
         </SettingsSection>
       )}
 
       {/* Page edges - Only in WebView mode (#233) */}
-      {displayMode === 'webview' && (
+      {displayMode === 'webview' && VISIBILITY.showPageEdgesCard && (
         <SettingsSection title={t('display.overscroll.title')} icon="gesture-tap">
-          <SettingsSwitch
+          {VISIBILITY.showDisableOverscrollToggle && <SettingsSwitch
             label={t('display.overscroll.disable')}
             hint={t('display.overscroll.disableHint')}
             value={disableOverscroll}
             onValueChange={onDisableOverscrollChange}
-          />
+          />}
           <SettingsSwitch
             label={t('display.overscroll.pullToRefresh')}
             hint={t('display.overscroll.pullToRefreshHint')}
@@ -1060,7 +1076,7 @@ const DisplayTab: React.FC<DisplayTabProps> = ({
       )}
 
       {/* Custom User Agent - Only in WebView mode */}
-      {displayMode === 'webview' && (
+      {displayMode === 'webview' && VISIBILITY.showWebUserAgentField && (
         <SettingsSection title={t('display.userAgent.title')} icon="web">
           <SettingsInput
             label={t('display.userAgent.label')}
@@ -1082,31 +1098,31 @@ const DisplayTab: React.FC<DisplayTabProps> = ({
       )}
 
       {/* Web Media playback - Only in WebView mode (#177) */}
-      {displayMode === 'webview' && (
+      {displayMode === 'webview' && VISIBILITY.showWebMediaCard && (
         <SettingsSection title={t('display.webMedia.title')} icon="volume-off">
-          <SettingsSwitch
+          {VISIBILITY.showWebMediaPauseHiddenToggle &&<SettingsSwitch
             label={t('display.webMedia.pauseHidden')}
             hint={t('display.webMedia.pauseHiddenHint')}
             value={pauseWebMediaWhenHidden}
             onValueChange={onPauseWebMediaWhenHiddenChange}
-          />
-          <SettingsSwitch
+          />}
+          {VISIBILITY.showWebMediaPausePageToggle &&<SettingsSwitch
             label={t('display.webMedia.pausePage')}
             hint={t('display.webMedia.pausePageHint')}
             value={pausePageWhenScreenOff}
             onValueChange={onPausePageWhenScreenOffChange}
-          />
-          <SettingsSwitch
+          />}
+          {VISIBILITY.showWebMediaIntercomToggle &&<SettingsSwitch
             label={t('display.webMedia.intercom')}
             hint={t('display.webMedia.intercomHint')}
             value={intercomModeEnabled}
             onValueChange={onIntercomModeChange}
-          />
+          />}
         </SettingsSection>
       )}
 
       {/* Screen Orientation (#189): FreeKiosk's own screen; an external app sets its own */}
-      {!Platform.isTV && displayMode !== 'external_app' && (
+      {!Platform.isTV && displayMode !== 'external_app' && VISIBILITY.showScreenOrientationSelect && (
         <SettingsSection title={t('display.orientation.title')} icon="screen-rotation">
           <SettingsRadioGroup
             hint={t('display.orientation.hint')}
@@ -1124,7 +1140,7 @@ const DisplayTab: React.FC<DisplayTabProps> = ({
       )}
 
       {/* Keyboard Mode - Only in WebView mode */}
-      {displayMode === 'webview' && (
+      {displayMode === 'webview' && VISIBILITY.showKeyboardModeCard && (
         <SettingsSection title={t('display.keyboard.title')} icon="keyboard-outline">
           <SettingsRadioGroup
             hint={t('display.keyboard.hint')}

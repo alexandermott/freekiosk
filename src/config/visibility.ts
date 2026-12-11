@@ -89,34 +89,93 @@ export const GENERAL_TAB_VISIBILITY_CONFIG = {
 // TODO: Hide tab if not enabled?
 export const DASHBOARD_TAB_VISIBILITY_CONFIG = {}
 
+// TODO: Proximity detect (need capable device)
 export const DISPLAY_TAB_VISIBILITY_CONFIG = {
   /** Brightness Control */
   showBrightnessControlCard: true,
   /** Manual Brightness */
-  showManualBrightnessSlider: true,
+  showManualBrightnessCard: true,
   /** Auto Brightness */
   showAutoBrightnessCard: true,
-  showAutoBrightnessToggle: true,
-  showAutoBrightnessMinimum: true,
-  showAutoBrightnessMaximum: true,
-  showAutoBrightnessOffset: true,
+  // showAutoBrightnessToggle: true,
+  // showAutoBrightnessMinimum: true,
+  // showAutoBrightnessMaximum: true,
+  // showAutoBrightnessOffset: true,
   /** Screen Always On */
   showScreenAlwaysOnCard: true,
   showKeepScreenOnToggle: true,
   showAutoWakeScreenToggle: true,
   /** Screensaver */
+  showScreensaverExternalAppHint: true,
   showScreensaverCard: true,
   showScreensaverStyleSelect: true,
   showScreensaverBrightness: true,
+  showScreensaverFadeOut: true,
   showScreensaverInactivityDelay: true,
+  showScreensaverMotionFaceToggle: true,
   showScreensaverMotionDetectToggle: true,
   showScreensaverMotionDetectSensitivity: true,
   showScreensaverMotionDetectCamera: true,
   showProximityDetectToggle: true,
   //TODO: Proximity detect options (need capable device)
-}
+  showScreensaverSleepScheduleCard: true,
+  showScreensaverHowItWorksInfo: true,
+  /** System Status Bar */
+  showStatusBarCard: true,
+  showStatusBarLayoutInfo: true,
+  showStatusBarThemeSelect: true,
+  showStatusBarCustomizationMenu: true,
+  showStatusBarBatteryToggle: true,
+  showStatusBarWiFiToggle: true,
+  showStatusBarBluetoothToggle: true,
+  showStatusBarVolumeToggle: true,
+  showStatusBarTimeToggle: true,
+  showStatusBarExternalAppOptions: true,
+  showStatusBarExternalAppOverlayToggle: true,
+  showStatusBarExternalAppReturnToggle: true,
+  showStatusBarHint: true,
+  /** Web Page Zoom */
+  showWebPageZoomCard: true,
+  showWebPageZoomModeSelect: true,
+  showWebPageZoomSlider: true,
+  showWebPageUserZoomToggle: true,
+  /** Page Edges */
+  showPageEdgesCard: true,
+  showDisableOverscrollToggle: true,
+  showPullToRefreshToggle: true,
+  /** User Agent */
+  showWebUserAgentField: true,
+  /** Screen Orientation */
+  showScreenOrientationSelect: true,
+  /** Web Media */
+  showWebMediaCard: true,
+  showWebMediaPauseHiddenToggle: true,
+  showWebMediaPausePageToggle: true,
+  showWebMediaIntercomToggle: true,
+  /** Keyboard Mode */
+  showKeyboardModeCard: true,
+};
+export const DISPLAY_TAB_STATUS_BAR_HAS_EXTERNAL_APP_OPTIONS: boolean = (
+  DISPLAY_TAB_VISIBILITY_CONFIG.showStatusBarExternalAppOptions && 
+  (DISPLAY_TAB_VISIBILITY_CONFIG.showStatusBarExternalAppOverlayToggle ||
+  DISPLAY_TAB_VISIBILITY_CONFIG.showStatusBarExternalAppReturnToggle)
+)
+export const DISPLAY_TAB_STATUS_BAR_HAS_CUSTOMIZATION_MENU: boolean = (
+  DISPLAY_TAB_VISIBILITY_CONFIG.showStatusBarCustomizationMenu &&
+  (DISPLAY_TAB_VISIBILITY_CONFIG.showStatusBarBatteryToggle ||
+  DISPLAY_TAB_VISIBILITY_CONFIG.showStatusBarWiFiToggle ||
+  DISPLAY_TAB_VISIBILITY_CONFIG.showStatusBarBluetoothToggle ||
+  DISPLAY_TAB_VISIBILITY_CONFIG.showStatusBarVolumeToggle ||
+  DISPLAY_TAB_VISIBILITY_CONFIG.showStatusBarTimeToggle)
+);
+export const DISPLAY_TAB_STATUS_BAR_CARD_HAS_SUBITEMS: boolean = (
+  DISPLAY_TAB_VISIBILITY_CONFIG.showStatusBarLayoutInfo || 
+  DISPLAY_TAB_VISIBILITY_CONFIG.showStatusBarThemeSelect ||
+  DISPLAY_TAB_STATUS_BAR_HAS_CUSTOMIZATION_MENU ||
+  DISPLAY_TAB_STATUS_BAR_HAS_EXTERNAL_APP_OPTIONS
+);
 
-export const SECURITY_TAB_VISIBILITY_CONFIG = {}
+export const SECURITY_TAB_VISIBILITY_CONFIG = {};
 
 // TODO: ApiSettingsSection.tsx & MqttSettingsSection.tsx
 export const ADVANCED_TAB_VISIBILITY_CONFIG = {
@@ -175,52 +234,9 @@ export const ADVANCED_TAB_VISIBILITY_CONFIG = {
   showSettingsResetButton: true,
   showRemoveDeviceOwnerButton: true,
   showExitKioskModeButton: true,
-}
+};
 
 /*
-## Display tab ##
-  Card: screensaver
-    Switch: enable (always visible)
-      OptionList: Screensaver style
-        Option: dim
-          Slider: fade out (under brightenss if dim enabled)
-        Option: webpage (no options to hide if enabled)
-        Option: video/image
-          Upload: media select
-          Switch: loop
-      Slider: brightness
-      Field: inactivity delay
-      Switch: detection enable
-        List: sensitivity
-        Switch: face only
-        List: camera pos
-      Switch: proximity detection
-        (options unknown; no sensor on emulator)
-  Card: sleep schedule (no options to hide)
-  Card: status bar
-    Switch: enable (always show)
-      OptionList: light/dark theme
-      Text: customize items
-        Switch: battery
-        Switch: wifi
-        Switch: bluetooth
-        Switch: volume
-        Switch: time
-  Card: web page zoom
-    OptionList: std vs home assistant
-    Buttons/slider: percentage
-    Switch: disable user zoom
-  Card: page edges
-    Switch: disable overscroll
-    Switch: pull to refresh
-  Card: user-agent
-  Card: web media
-    Switch: pause av when hidden
-    Switch: pause while screen off
-    Switch: intercom mode
-  Card: orientation (no options to hide)
-  Card: keyboard mode (no options to hide)
-
 ## Security ##
   Card: lock mode (no options to hide)
   Card: auto launch
