@@ -61,10 +61,10 @@ const SettingsInput: React.FC<SettingsInputProps> = ({
   const [focused, setFocused] = useState(false);
   return (
     <View style={[styles.container, style]}>
-      <View style={styles.labelRow}>
+      {label && <View style={styles.labelRow}>
         {icon && <Icon name={icon} size={18} color={disabled ? Colors.textDisabled : Colors.textSecondary} style={styles.icon} />}
         <Text style={[styles.label, disabled && styles.labelDisabled]}>{label}</Text>
-      </View>
+      </View>}
       
       <TextInput
         style={[
