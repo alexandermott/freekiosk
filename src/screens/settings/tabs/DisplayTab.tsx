@@ -477,12 +477,12 @@ const DisplayTab: React.FC<DisplayTabProps> = ({
       {/* Screensaver - available in all display modes (keepScreenOn required for webview/media_player) */}
       {(displayMode === 'external_app' || keepScreenOn) && VISIBILITY.showScreensaverCard && (
         <SettingsSection title={t('display.screensaver.title')} icon="weather-night">
-          <SettingsSwitch
+          {VISIBILITY.showScreensaverEnableToggle && <SettingsSwitch
             label={t('display.screensaver.enable')}
             hint={t('display.screensaver.enableHint')}
             value={screensaverEnabled}
             onValueChange={onScreensaverEnabledChange}
-          />
+          />}
 
           {displayMode === 'external_app' && screensaverEnabled && VISIBILITY.showScreensaverExternalAppHint && (
             <SettingsInfoBox variant="info">

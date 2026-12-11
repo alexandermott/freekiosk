@@ -12,7 +12,7 @@
 
 export const TABS_VISIBILITY_CONFIG = {
   showGeneralTab: true,
-  showDashboardTab: true, // true, //
+  showDashboardTab: true,
   showDisplayTab: true,
   showSecurityTab: true,
   showAdvancedTab: true,
@@ -165,6 +165,7 @@ export const DISPLAY_TAB_VISIBILITY_CONFIG = {
   /** Screensaver */
   showScreensaverExternalAppHint: true,
   showScreensaverCard: true,
+  showScreensaverEnableToggle: true,
   showScreensaverStyleSelect: true,
   showScreensaverBrightness: true,
   showScreensaverFadeOut: true,
