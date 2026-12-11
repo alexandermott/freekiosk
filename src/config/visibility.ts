@@ -11,7 +11,7 @@ export const TABS_VISIBILITY_CONFIG = {
 
 export const WELCOME_SCREEN_VISIBILITY_CONFIG = {
   /* Navigation */
-  showWelcomeScreen: true,
+  showWelcomeScreen: false,
   showFeatures: true, // Showing features can cause low-DPI screens to require scrolling
   showCloudPromo: true,
   showTapHint: true,
@@ -237,6 +237,39 @@ export const ADVANCED_TAB_VISIBILITY_CONFIG = {
 };
 
 /*
+## General tab ##
+  ### Media ###
+    Card: playlist
+      Upload: pick from device
+      Button: add URL
+    Card: playback
+      Switch: auto
+      Switch: loop
+      Switch: shuffle
+      Switch: mute videos
+      Switch: play from device (offline)
+      Switch: unattended playback
+      Field: default image duration
+    Card: display
+      OptionList: contain/cover/fill
+      Field: background color
+      Switch: crossfade transition
+        Field: duration
+  ### App ###
+    Card: display mode select
+    #### Single ####
+      Card: application (no options to hide)
+      Card: additional apps (no options to hide)
+    #### Multi ####
+      Card: applications (no options to hide)
+      Card: multi-app appearance
+        OptionList: background colors
+        Field: custom color
+        Switch: show heading
+          Field: heading text
+        Switch: show logo
+          Upload: logo select
+
 ## Security ##
   Card: lock mode (no options to hide)
   Card: auto launch
@@ -276,39 +309,6 @@ export const ADVANCED_TAB_VISIBILITY_CONFIG = {
       Switch: flashlight
       Switch: brightness control
       Switch: rotation lock
-
-## General tab ##
-  ### Media ###
-    Card: playlist
-      Upload: pick from device
-      Button: add URL
-    Card: playback
-      Switch: auto
-      Switch: loop
-      Switch: shuffle
-      Switch: mute videos
-      Switch: play from device (offline)
-      Switch: unattended playback
-      Field: default image duration
-    Card: display
-      OptionList: contain/cover/fill
-      Field: background color
-      Switch: crossfade transition
-        Field: duration
-  ### App ###
-    Card: display mode select
-    #### Single ####
-      Card: application (no options to hide)
-      Card: additional apps (no options to hide)
-    #### Multi ####
-      Card: applications (no options to hide)
-      Card: multi-app appearance
-        OptionList: background colors
-        Field: custom color
-        Switch: show heading
-          Field: heading text
-        Switch: show logo
-          Upload: logo select
 
 // TODO: hide tab if not enabled?
 ## Dashboard tab ##

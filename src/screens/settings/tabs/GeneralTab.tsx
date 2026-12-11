@@ -681,174 +681,498 @@ const GeneralTab: React.FC<GeneralTabProps> = ({
       )}
       
       {/* URL Input (WebView mode) */}
-      {displayMode === 'webview' && VISIBILITY.showUrlInputCard && (
-        <SettingsSection title={t('general.urlSection.title')} icon="link-variant">
-          {VISIBILITY.showDashboardModeToggle && <SettingsSwitch
-            label={t('general.urlSection.dashboardMode')}
-            value={dashboardModeEnabled}
-            onValueChange={onDashboardModeEnabledChange}
-            hint={t('general.urlSection.dashboardModeHint')}
-          />}
+      {displayMode === 'webview' && <>
+        {VISIBILITY.showUrlInputCard && (
+          <SettingsSection title={t('general.urlSection.title')} icon="link-variant">
+            {VISIBILITY.showDashboardModeToggle && <SettingsSwitch
+              label={t('general.urlSection.dashboardMode')}
+              value={dashboardModeEnabled}
+              onValueChange={onDashboardModeEnabledChange}
+              hint={t('general.urlSection.dashboardModeHint')}
+            />}
 
-          {dashboardModeEnabled ? (
-            <SettingsInfoBox variant="info">
-              <Text style={styles.infoText}>
-                {t('general.urlSection.dashboardActive')}
-              </Text>
-            </SettingsInfoBox>
-          ) : (
-            <>
-              <SettingsInput
-                label=""
-                value={url}
-                onChangeText={onUrlChange}
-                placeholder={t('general.urlSection.placeholder')}
-                keyboardType="url"
-                hint={t('general.urlSection.hint')}
-              />
-
-              {url.trim().toLowerCase().startsWith('http://') && (
-                <SettingsInfoBox variant="warning">
-                  <Text style={styles.infoText}>
-                    {t('general.urlSection.httpWarning')}
-                  </Text>
-                </SettingsInfoBox>
-              )}
-            </>
-          )}
-        </SettingsSection>
-      )}
-
-      {/* HTTP Basic Auth (WebView mode only) */}
-      {displayMode === 'webview' && VISIBILITY.showBasicAuthCard && (
-        <SettingsSection title={t('general.auth.title')} icon="lock-outline">
-          <SettingsInput
-            label={t('general.auth.username')}
-            value={basicAuthUsername}
-            onChangeText={onBasicAuthUsernameChange}
-            placeholder={t('general.auth.usernamePlaceholder')}
-            hint={t('general.auth.usernameHint')}
-            autoCapitalize="none"
-          />
-          {(basicAuthUsername.trim().length > 0 || VISIBILITY.alwaysShowBasicAuthPassword) && (
-            <SettingsInput
-              label={t('general.auth.password')}
-              value={basicAuthPassword}
-              onChangeText={onBasicAuthPasswordChange}
-              placeholder={t('general.auth.passwordPlaceholder')}
-              secureTextEntry={true}
-              hint={t('general.auth.passwordHint')}
-              autoCapitalize="none"
-            />
-          )}
-          {VISIBILITY.showBasicAuthHelp && <SettingsInfoBox variant="info">
-            <Text style={styles.infoText}>
-              {t('general.auth.info')}
-            </Text>
-          </SettingsInfoBox>}
-        </SettingsSection>
-      )}
-
-      {/* URL Rotation (WebView mode only) */}
-      {displayMode === 'webview' && VISIBILITY.showUrlRotationCard && (
-        <SettingsSection title={t('general.urlRotation.title')} icon="sync">
-          {dashboardModeEnabled && (
-            <SettingsInfoBox variant="info">
-              <Text style={styles.infoText}>
-                {t('general.urlRotation.disabledInDashboard')}
-              </Text>
-            </SettingsInfoBox>
-          )}
-          {!dashboardModeEnabled && (
-            <>
-              <SettingsSwitch
-                label={t('general.urlRotation.enable')}
-                value={urlRotationEnabled}
-                onValueChange={onUrlRotationEnabledChange}
-                hint={t('general.urlRotation.enableHint')}
-              />
-
-              {urlRotationEnabled && (
-                <>
-                  <View style={styles.rotationSpacer} />
-                  <UrlListEditor
-                    urls={urlRotationList}
-                    onUrlsChange={onUrlRotationListChange}
-                  />
-
-                  {VISIBILITY.showUrlRotationIntervalField && <View style={styles.rotationSpacer} />}
-                  {VISIBILITY.showUrlRotationIntervalField && <SettingsInput
-                    label={t('general.urlRotation.interval')}
-                    value={urlRotationInterval}
-                    onChangeText={onUrlRotationIntervalChange}
-                    placeholder="30"
-                    keyboardType="numeric"
-                    hint={t('general.urlRotation.intervalHint')}
-                  />}
-
-                  { VISIBILITY.showUrlRotationPauseOnTouchToggle && <SettingsSwitch
-                    label={t('general.urlRotation.pauseOnTouch')}
-                    hint={t('general.urlRotation.pauseOnTouchHint')}
-                    value={urlRotationPauseOnTouch}
-                    onValueChange={onUrlRotationPauseOnTouchChange}
-                  />}
-                  {urlRotationPauseOnTouch && (
-                    <SettingsInput
-                      label={t('general.urlRotation.resumeDelay')}
-                      value={urlRotationResumeDelay}
-                      onChangeText={onUrlRotationResumeDelayChange}
-                      placeholder="60"
-                      keyboardType="numeric"
-                      hint={t('general.urlRotation.resumeDelayHint')}
-                    />
-                  )}
-
-                  {urlRotationList.length < 2 && VISIBILITY.showUrlRotationIntervalField && (
-                    <SettingsInfoBox variant="warning">
-                      <Text style={styles.infoText}>
-                        {t('general.urlRotation.needTwoUrls')}
-                      </Text>
-                    </SettingsInfoBox>
-                  )}
-                </>
-              )}
-            </>
-          )}
-        </SettingsSection>
-      )}
-
-      {/* URL Planner (WebView mode only) */}
-      {displayMode === 'webview' && VISIBILITY.showUrlPlannerCard && (
-        <SettingsSection title={t('general.urlPlanner.title')} icon="calendar-clock">
-          <SettingsSwitch
-            label={t('general.urlPlanner.enable')}
-            value={urlPlannerEnabled}
-            onValueChange={onUrlPlannerEnabledChange}
-            hint={t('general.urlPlanner.enableHint')}
-          />
-
-          {urlPlannerEnabled && (
-            <>
+            {dashboardModeEnabled ? (
               <SettingsInfoBox variant="info">
                 <Text style={styles.infoText}>
-                  {t('general.urlPlanner.priorityInfo')}
+                  {t('general.urlSection.dashboardActive')}
                 </Text>
               </SettingsInfoBox>
-              
-              <View style={styles.rotationSpacer} />
-              
-              <ScheduleEventList
-                events={urlPlannerEvents}
-                onEventsChange={onUrlPlannerEventsChange}
-                onAddRecurring={onAddRecurringEvent}
-                onAddOneTime={onAddOneTimeEvent}
-                onEditEvent={onEditEvent}
+            ) : (
+              <>
+                <SettingsInput
+                  label=""
+                  value={url}
+                  onChangeText={onUrlChange}
+                  placeholder={t('general.urlSection.placeholder')}
+                  keyboardType="url"
+                  hint={t('general.urlSection.hint')}
+                />
+
+                {filePickerAvailable === true && VISIBILITY.showLocalHtmlUpload && (
+                  <>
+                    <SettingsButton
+                      title={t('general.urlSection.pickLocalFile')}
+                      icon="file-document-outline"
+                      variant="outline"
+                      onPress={handlePickLocalPage}
+                    />
+                    <Text style={styles.infoText}>{t('general.urlSection.pickLocalFileHint')}</Text>
+                  </>
+                )}
+
+                {url.trim().toLowerCase().startsWith('http://') && (
+                  <SettingsInfoBox variant="warning">
+                    <Text style={styles.infoText}>
+                      {t('general.urlSection.httpWarning')}
+                    </Text>
+                  </SettingsInfoBox>
+                )}
+              </>
+            )}
+          </SettingsSection>
+        )}
+
+        {/* HTTP Basic Auth (WebView mode only) */}
+        {VISIBILITY.showBasicAuthCard && (
+          <SettingsSection title={t('general.auth.title')} icon="lock-outline">
+            <SettingsInput
+              label={t('general.auth.username')}
+              value={basicAuthUsername}
+              onChangeText={onBasicAuthUsernameChange}
+              placeholder={t('general.auth.usernamePlaceholder')}
+              hint={t('general.auth.usernameHint')}
+              autoCapitalize="none"
+            />
+            {(basicAuthUsername.trim().length > 0 || VISIBILITY.alwaysShowBasicAuthPassword) && (
+              <SettingsInput
+                label={t('general.auth.password')}
+                value={basicAuthPassword}
+                onChangeText={onBasicAuthPasswordChange}
+                placeholder={t('general.auth.passwordPlaceholder')}
+                secureTextEntry={true}
+                hint={t('general.auth.passwordHint')}
+                autoCapitalize="none"
               />
+            )}
+            {VISIBILITY.showBasicAuthHelp && <SettingsInfoBox variant="info">
+              <Text style={styles.infoText}>
+                {t('general.auth.info')}
+              </Text>
+            </SettingsInfoBox>}
+          </SettingsSection>
+        )}
+
+        {/* URL Rotation (WebView mode only) */}
+        {VISIBILITY.showUrlRotationCard && (
+          <SettingsSection title={t('general.urlRotation.title')} icon="sync">
+            {dashboardModeEnabled && (
+              <SettingsInfoBox variant="info">
+                <Text style={styles.infoText}>
+                  {t('general.urlRotation.disabledInDashboard')}
+                </Text>
+              </SettingsInfoBox>
+            )}
+            {!dashboardModeEnabled && (
+              <>
+                <SettingsSwitch
+                  label={t('general.urlRotation.enable')}
+                  value={urlRotationEnabled}
+                  onValueChange={onUrlRotationEnabledChange}
+                  hint={t('general.urlRotation.enableHint')}
+                />
+
+                {urlRotationEnabled && (
+                  <>
+                    <View style={styles.rotationSpacer} />
+                    <UrlListEditor
+                      urls={urlRotationList}
+                      onUrlsChange={onUrlRotationListChange}
+                    />
+
+                    {VISIBILITY.showUrlRotationIntervalField && <View style={styles.rotationSpacer} />}
+                    {VISIBILITY.showUrlRotationIntervalField && <SettingsInput
+                      label={t('general.urlRotation.interval')}
+                      value={urlRotationInterval}
+                      onChangeText={onUrlRotationIntervalChange}
+                      placeholder="30"
+                      keyboardType="numeric"
+                      hint={t('general.urlRotation.intervalHint')}
+                    />}
+
+                    { VISIBILITY.showUrlRotationPauseOnTouchToggle && <SettingsSwitch
+                      label={t('general.urlRotation.pauseOnTouch')}
+                      hint={t('general.urlRotation.pauseOnTouchHint')}
+                      value={urlRotationPauseOnTouch}
+                      onValueChange={onUrlRotationPauseOnTouchChange}
+                    />}
+                    {urlRotationPauseOnTouch && (
+                      <SettingsInput
+                        label={t('general.urlRotation.resumeDelay')}
+                        value={urlRotationResumeDelay}
+                        onChangeText={onUrlRotationResumeDelayChange}
+                        placeholder="60"
+                        keyboardType="numeric"
+                        hint={t('general.urlRotation.resumeDelayHint')}
+                      />
+                    )}
+
+                    {urlRotationList.length < 2 && VISIBILITY.showUrlRotationIntervalField && (
+                      <SettingsInfoBox variant="warning">
+                        <Text style={styles.infoText}>
+                          {t('general.urlRotation.needTwoUrls')}
+                        </Text>
+                      </SettingsInfoBox>
+                    )}
+                  </>
+                )}
+              </>
+            )}
+          </SettingsSection>
+        )}
+
+        {/* URL Planner (WebView mode only) */}
+        {VISIBILITY.showUrlPlannerCard && (
+          <SettingsSection title={t('general.urlPlanner.title')} icon="calendar-clock">
+            <SettingsSwitch
+              label={t('general.urlPlanner.enable')}
+              value={urlPlannerEnabled}
+              onValueChange={onUrlPlannerEnabledChange}
+              hint={t('general.urlPlanner.enableHint')}
+            />
+
+            {urlPlannerEnabled && (
+              <>
+                <SettingsInfoBox variant="info">
+                  <Text style={styles.infoText}>
+                    {t('general.urlPlanner.priorityInfo')}
+                  </Text>
+                </SettingsInfoBox>
+                
+                <View style={styles.rotationSpacer} />
+                
+                <ScheduleEventList
+                  events={urlPlannerEvents}
+                  onEventsChange={onUrlPlannerEventsChange}
+                  onAddRecurring={onAddRecurringEvent}
+                  onAddOneTime={onAddOneTimeEvent}
+                  onEditEvent={onEditEvent}
+                />
+              </>
+            )}
+          </SettingsSection>
+        )}
+
+        {/* Inactivity Return to Home - WebView only */}
+        {VISIBILITY.showInactivityReturnCard && (
+          <SettingsSection title={t('general.inactivityReturn.title')} icon="timer-sand">
+            <SettingsSwitch
+              label={t('general.inactivityReturn.enable')}
+              value={inactivityReturnEnabled}
+              onValueChange={onInactivityReturnEnabledChange}
+              hint={t('general.inactivityReturn.enableHint')}
+            />
+
+            {inactivityReturnEnabled && (
+              <>
+                <View style={styles.rotationSpacer} />
+                {VISIBILITY.showInactivityTimeoutField && <SettingsInput
+                  label={t('general.inactivityReturn.timeout')}
+                  value={inactivityReturnDelay}
+                  onChangeText={onInactivityReturnDelayChange}
+                  placeholder="60"
+                  keyboardType="numeric"
+                  hint={t('general.inactivityReturn.timeoutHint')}
+                />}
+                
+                {/* Only show second spacer if the timeout field exists */}
+                {VISIBILITY.showInactivityTimeoutField && <View style={styles.rotationSpacer} />}
+                {VISIBILITY.showInactivityResetTimerOnPageLoadToggle && <SettingsSwitch
+                  label={t('general.inactivityReturn.resetOnLoad')}
+                  value={inactivityReturnResetOnNav}
+                  onValueChange={onInactivityReturnResetOnNavChange}
+                  hint={t('general.inactivityReturn.resetOnLoadHint')}
+                />}
+
+                {VISIBILITY.showInactivityClearCacheOnReturnToggle && <SettingsSwitch
+                  label={t('general.inactivityReturn.clearCache')}
+                  value={inactivityReturnClearCache}
+                  onValueChange={onInactivityReturnClearCacheChange}
+                  hint={t('general.inactivityReturn.clearCacheHint')}
+                />}
+
+                {VISIBILITY.showInactivityScrollToTopOnStartPageToggle && <SettingsSwitch
+                  label={t('general.inactivityReturn.scrollTop')}
+                  value={inactivityReturnScrollTop}
+                  onValueChange={onInactivityReturnScrollTopChange}
+                  hint={t('general.inactivityReturn.scrollTopHint')}
+                />}
+
+                {VISIBILITY.showInactivityReturnHelp && <SettingsInfoBox variant="info">
+                  <Text style={styles.infoText}>
+                    {t('general.inactivityReturn.info')}
+                  </Text>
+                </SettingsInfoBox>}
+              </>
+            )}
+          </SettingsSection>
+        )}
+
+        {/* Auto Reload - WebView only */}
+        {VISIBILITY.showReloadOnErrorCard && (
+          <SettingsSection title={t('general.autoReload.title')} icon="refresh">
+            <SettingsSwitch
+              label={t('general.autoReload.reloadOnError')}
+              hint={t('general.autoReload.reloadOnErrorHint')}
+              value={autoReload}
+              onValueChange={onAutoReloadChange}
+            />
+            {VISIBILITY.showReloadHideErrorUrlToggle && <SettingsSwitch
+              label={t('general.autoReload.hideUrl')}
+              hint={t('general.autoReload.hideUrlHint')}
+              value={hideErrorUrl}
+              onValueChange={onHideErrorUrlChange}
+            />}
+            {VISIBILITY.showReloadAlwaysLoadFromNetworkToggle && <SettingsSwitch
+              label={t('general.autoReload.alwaysNetwork')}
+              hint={t('general.autoReload.alwaysNetworkHint')}
+              value={alwaysLoadFromNetwork}
+              onValueChange={onAlwaysLoadFromNetworkChange}
+            />}
+          </SettingsSection>
+        )}
+
+        {/* PDF Viewer - WebView only */}
+        {VISIBILITY.showPdfReaderCard && (
+          <SettingsSection title={t('general.pdfViewer.title')} icon="file-pdf-box">
+            <SettingsSwitch
+              label={t('general.pdfViewer.enable')}
+              hint={t('general.pdfViewer.enableHint')}
+              value={pdfViewerEnabled}
+              onValueChange={onPdfViewerEnabledChange}
+            />
+
+            {pdfViewerEnabled && (
+              <SettingsInfoBox variant="info">
+                <Text style={styles.infoText}>
+                  {t('general.pdfViewer.info')}
+                </Text>
+              </SettingsInfoBox>
+            )}
+          </SettingsSection>
+        )}
+        
+        {/* Printing - WebView only */}
+        {VISIBILITY.showPrintingCard && (
+          <SettingsSection title={t('general.printing.title')} icon="printer">
+            {/* Window Printing (Android print dialog): a TV has no print service */}
+            {!Platform.isTV && (
+            <>
+            {/* Don't show window printing title if it is the only option available */}
+            {VISIBILITY.showSilentPrintEnableToggle && VISIBILITY.showWindowPrintEnableToggle && <Text style={[styles.subSectionTitle, styles.subSectionTitleFirst]}>{t('general.printing.windowTitle')}</Text>}
+            {VISIBILITY.showWindowPrintEnableToggle && <SettingsSwitch
+              label={t('general.printing.allow')}
+              hint={t('general.printing.allowHint')}
+              value={windowPrintEnabled}
+              onValueChange={onWindowPrintEnabledChange}
+            />}
+
+            {windowPrintEnabled && (
+              <>
+                <View style={styles.rotationSpacer} />
+                <SettingsRadioGroup
+                  label={t('general.printing.paperSize')}
+                  options={[
+                    { value: 'A4',     label: 'A4 (210 × 297 mm)' },
+                    { value: 'A5',     label: 'A5 (148 × 210 mm)' },
+                    { value: 'A3',     label: 'A3 (297 × 420 mm)' },
+                    { value: 'LETTER', label: 'Letter (8.5 × 11 in)' },
+                    { value: 'LEGAL',  label: 'Legal (8.5 × 14 in)' },
+                  ]}
+                  value={printPaperSize}
+                  onValueChange={onPrintPaperSizeChange}
+                />
+              </>
+            )}
+
+            {windowPrintEnabled && (
+              <SettingsInfoBox variant="info">
+                <Text style={styles.infoText}>
+                  {t('general.printing.info')}
+                </Text>
+              </SettingsInfoBox>
+            )}
+
             </>
-          )}
-        </SettingsSection>
-      )}
-      
+            )}
+
+            {/* Silent Printing (USB ESC/POS, no dialog) */}
+            {/* Don't show subsection divider if enable silent is the only option */}
+            {VISIBILITY.showSilentPrintEnableToggle && VISIBILITY.showWindowPrintEnableToggle && <View style={styles.subSection}>
+
+              <Text style={styles.subSectionTitle}>{t('general.printing.silentTitle')}</Text>
+              <SettingsSwitch
+                label={t('general.printing.silentEnable')}
+                hint={t('general.printing.silentEnableHint')}
+                value={silentPrintEnabled}
+                onValueChange={onSilentPrintEnabledChange}
+              />
+
+              {silentPrintEnabled && (
+                <SettingsSwitch
+                  label={t('general.printing.silentWindowPrint')}
+                  hint={t('general.printing.silentWindowPrintHint')}
+                  value={silentPrintWindowPrint}
+                  onValueChange={onSilentPrintWindowPrintChange}
+                />
+              )}
+
+              {silentPrintEnabled && (
+                <EscPosPrinterSection
+                  widthDots={escPosWidthDots}
+                  onWidthDotsChange={onEscPosWidthDotsChange}
+                  cut={escPosCut}
+                  onCutChange={onEscPosCutChange}
+                  feedLines={escPosFeedLines}
+                  onFeedLinesChange={onEscPosFeedLinesChange}
+                  origins={printOrigins}
+                  onOriginsChange={onPrintOriginsChange}
+                />
+              )}
+            </View>}
+            {/* Don't show a second Silent Print section if both are enabled */}
+            {VISIBILITY.showSilentPrintEnableToggle && !VISIBILITY.showWindowPrintEnableToggle && <>
+              <SettingsSwitch
+                label={t('general.printing.silentEnable')}
+                hint={t('general.printing.silentEnableHint')}
+                value={silentPrintEnabled}
+                onValueChange={onSilentPrintEnabledChange}
+              />
+
+              {silentPrintEnabled && (
+                <EscPosPrinterSection
+                  widthDots={escPosWidthDots}
+                  onWidthDotsChange={onEscPosWidthDotsChange}
+                  cut={escPosCut}
+                  onCutChange={onEscPosCutChange}
+                  feedLines={escPosFeedLines}
+                  onFeedLinesChange={onEscPosFeedLinesChange}
+                  origins={printOrigins}
+                  onOriginsChange={onPrintOriginsChange}
+                />
+              )}
+            </>}
+          </SettingsSection>
+        )}
+
+        {/* WebView Back Button - WebView only */}
+        {VISIBILITY.showWebViewBackButtonToggle && (
+          <SettingsSection title={t('general.webNav.title')} icon="arrow-left-circle">
+            <SettingsSwitch
+              label={t('general.webNav.enable')}
+              hint={t('general.webNav.enableHint')}
+              value={webViewBackButtonEnabled}
+              onValueChange={onWebViewBackButtonEnabledChange}
+            />
+
+            {webViewBackButtonEnabled && (
+              <>
+                <View style={styles.rotationSpacer} />
+                <SettingsInfoBox variant="info">
+                  <Text style={styles.infoText}>
+                    {t('general.webNav.info')}
+                  </Text>
+                </SettingsInfoBox>
+
+                <View style={styles.rotationSpacer} />
+                <SettingsInput
+                  label={t('general.webNav.positionX')}
+                  value={webViewBackButtonXPercent}
+                  onChangeText={onWebViewBackButtonXPercentChange}
+                  placeholder="2"
+                  keyboardType="numeric"
+                  hint={t('general.webNav.positionXHint')}
+                />
+
+                <SettingsInput
+                  label={t('general.webNav.positionY')}
+                  value={webViewBackButtonYPercent}
+                  onChangeText={onWebViewBackButtonYPercentChange}
+                  placeholder="10"
+                  keyboardType="numeric"
+                  hint={t('general.webNav.positionYHint')}
+                />
+
+                <SettingsButton
+                  title={t('general.webNav.resetPosition')}
+                  icon="restore"
+                  variant="outline"
+                  onPress={onResetWebViewBackButtonPosition}
+                />
+              </>
+            )}
+          </SettingsSection>
+        )}
+
+        {/* Restart Button - WebView only. Top-right grey button, long-press restarts the WebView. */}
+        {VISIBILITY.showWebViewRestartToggle && (
+          <SettingsSection title={t('general.restartButton.title')} icon="refresh">
+            <SettingsSwitch
+              label={t('general.restartButton.enable')}
+              hint={t('general.restartButton.enableHint')}
+              value={restartButtonEnabled}
+              onValueChange={onRestartButtonEnabledChange}
+            />
+
+            {restartButtonEnabled && VISIBILITY.showWebViewRestartSlider && (
+              <>
+                <View style={styles.rotationSpacer} />
+                <SettingsSlider
+                  label={t('general.restartButton.longPress')}
+                  hint={t('general.restartButton.longPressHint')}
+                  icon="refresh"
+                  value={restartButtonLongPressSeconds}
+                  onValueChange={onRestartButtonLongPressSecondsChange}
+                  minimumValue={1}
+                  maximumValue={10}
+                  step={1}
+                  unit="s"
+                  formatValue={(v) => `${Math.round(v)}s`}
+                />
+              </>
+            )}
+          </SettingsSection>
+        )}
+
+        {/* Session reset button - WebView only, for shared tablets (#156) */}
+        {VISIBILITY.showWebViewSessionResetToggle && (
+          <SettingsSection title={t('general.sessionReset.title')} icon="account">
+            <SettingsSwitch
+              label={t('general.sessionReset.enable')}
+              hint={t('general.sessionReset.enableHint')}
+              value={sessionResetButtonEnabled}
+              onValueChange={onSessionResetButtonEnabledChange}
+            />
+          </SettingsSection>
+        )}
+
+        {/* Background Apps - WebView mode only */}
+        {VISIBILITY.showBackgroundAppsCard && (
+          <SettingsSection title={t('general.backgroundApps.title')} icon="apps">
+            <SettingsInfoBox variant="info">
+              <Text style={styles.infoText}>
+                {t('general.backgroundApps.info')}
+              </Text>
+            </SettingsInfoBox>
+            <ManagedAppsSection
+              managedApps={managedApps}
+              onManagedAppsChange={onManagedAppsChange}
+              isDeviceOwner={isDeviceOwner}
+              showHomeScreenToggle={false}
+            />
+          </SettingsSection>
+        )}
+      </>}
+
       {/* TODO: Visibility Options */}
       {/* External App Sub-Mode Selection */}
       {displayMode === 'external_app' && (
@@ -978,7 +1302,7 @@ const GeneralTab: React.FC<GeneralTabProps> = ({
           </SettingsSection>
         </>
       )}
-      
+
       {/* Password Configuration */}
       <SettingsSection title={t('general.password.title')} icon="pin">
         {VISIBILITY.showPasswordModeToggle && <SettingsSwitch
@@ -1023,316 +1347,6 @@ const GeneralTab: React.FC<GeneralTabProps> = ({
           />
         </View>}
       </SettingsSection>
-
-      {/* Inactivity Return to Home - WebView only */}
-      {displayMode === 'webview' && VISIBILITY.showInactivityReturnCard && (
-        <SettingsSection title={t('general.inactivityReturn.title')} icon="timer-sand">
-          <SettingsSwitch
-            label={t('general.inactivityReturn.enable')}
-            value={inactivityReturnEnabled}
-            onValueChange={onInactivityReturnEnabledChange}
-            hint={t('general.inactivityReturn.enableHint')}
-          />
-
-          {inactivityReturnEnabled && (
-            <>
-              <View style={styles.rotationSpacer} />
-              {VISIBILITY.showInactivityTimeoutField && <SettingsInput
-                label={t('general.inactivityReturn.timeout')}
-                value={inactivityReturnDelay}
-                onChangeText={onInactivityReturnDelayChange}
-                placeholder="60"
-                keyboardType="numeric"
-                hint={t('general.inactivityReturn.timeoutHint')}
-              />}
-              
-              {/* Only show second spacer if the timeout field exists */}
-              {VISIBILITY.showInactivityTimeoutField && <View style={styles.rotationSpacer} />}
-              {VISIBILITY.showInactivityResetTimerOnPageLoadToggle && <SettingsSwitch
-                label={t('general.inactivityReturn.resetOnLoad')}
-                value={inactivityReturnResetOnNav}
-                onValueChange={onInactivityReturnResetOnNavChange}
-                hint={t('general.inactivityReturn.resetOnLoadHint')}
-              />}
-
-              {VISIBILITY.showInactivityClearCacheOnReturnToggle && <SettingsSwitch
-                label={t('general.inactivityReturn.clearCache')}
-                value={inactivityReturnClearCache}
-                onValueChange={onInactivityReturnClearCacheChange}
-                hint={t('general.inactivityReturn.clearCacheHint')}
-              />}
-
-              {VISIBILITY.showInactivityScrollToTopOnStartPageToggle && <SettingsSwitch
-                label={t('general.inactivityReturn.scrollTop')}
-                value={inactivityReturnScrollTop}
-                onValueChange={onInactivityReturnScrollTopChange}
-                hint={t('general.inactivityReturn.scrollTopHint')}
-              />}
-
-              {VISIBILITY.showInactivityReturnHelp && <SettingsInfoBox variant="info">
-                <Text style={styles.infoText}>
-                  {t('general.inactivityReturn.info')}
-                </Text>
-              </SettingsInfoBox>}
-            </>
-          )}
-        </SettingsSection>
-      )}
-
-      {/* Auto Reload - WebView only */}
-      {displayMode === 'webview' && VISIBILITY.showReloadOnErrorCard && (
-        <SettingsSection title={t('general.autoReload.title')} icon="refresh">
-          <SettingsSwitch
-            label={t('general.autoReload.reloadOnError')}
-            hint={t('general.autoReload.reloadOnErrorHint')}
-            value={autoReload}
-            onValueChange={onAutoReloadChange}
-          />
-          {VISIBILITY.showReloadHideErrorUrlToggle && <SettingsSwitch
-            label={t('general.autoReload.hideUrl')}
-            hint={t('general.autoReload.hideUrlHint')}
-            value={hideErrorUrl}
-            onValueChange={onHideErrorUrlChange}
-          />}
-          {VISIBILITY.showReloadAlwaysLoadFromNetworkToggle && <SettingsSwitch
-            label={t('general.autoReload.alwaysNetwork')}
-            hint={t('general.autoReload.alwaysNetworkHint')}
-            value={alwaysLoadFromNetwork}
-            onValueChange={onAlwaysLoadFromNetworkChange}
-          />}
-        </SettingsSection>
-      )}
-
-      {/* PDF Viewer - WebView only */}
-      {displayMode === 'webview' && VISIBILITY.showPdfReaderCard && (
-        <SettingsSection title={t('general.pdfViewer.title')} icon="file-pdf-box">
-          <SettingsSwitch
-            label={t('general.pdfViewer.enable')}
-            hint={t('general.pdfViewer.enableHint')}
-            value={pdfViewerEnabled}
-            onValueChange={onPdfViewerEnabledChange}
-          />
-
-          {pdfViewerEnabled && (
-            <SettingsInfoBox variant="info">
-              <Text style={styles.infoText}>
-                {t('general.pdfViewer.info')}
-              </Text>
-            </SettingsInfoBox>
-          )}
-        </SettingsSection>
-      )}
-      
-      {/* Printing - WebView only */}
-      {displayMode === 'webview' && VISIBILITY.showPrintingCard && (
-        <SettingsSection title={t('general.printing.title')} icon="printer">
-          {/* Window Printing (Android print dialog): a TV has no print service */}
-          {!Platform.isTV && (
-          <>
-          {/* Don't show window printing title if it is the only option available */}
-          {VISIBILITY.showSilentPrintEnableToggle && VISIBILITY.showWindowPrintEnableToggle && <Text style={[styles.subSectionTitle, styles.subSectionTitleFirst]}>{t('general.printing.windowTitle')}</Text>}
-          {VISIBILITY.showWindowPrintEnableToggle && <SettingsSwitch
-            label={t('general.printing.allow')}
-            hint={t('general.printing.allowHint')}
-            value={windowPrintEnabled}
-            onValueChange={onWindowPrintEnabledChange}
-          />}
-
-          {windowPrintEnabled && (
-            <>
-              <View style={styles.rotationSpacer} />
-              <SettingsRadioGroup
-                label={t('general.printing.paperSize')}
-                options={[
-                  { value: 'A4',     label: 'A4 (210 × 297 mm)' },
-                  { value: 'A5',     label: 'A5 (148 × 210 mm)' },
-                  { value: 'A3',     label: 'A3 (297 × 420 mm)' },
-                  { value: 'LETTER', label: 'Letter (8.5 × 11 in)' },
-                  { value: 'LEGAL',  label: 'Legal (8.5 × 14 in)' },
-                ]}
-                value={printPaperSize}
-                onValueChange={onPrintPaperSizeChange}
-              />
-            </>
-          )}
-
-          {windowPrintEnabled && (
-            <SettingsInfoBox variant="info">
-              <Text style={styles.infoText}>
-                {t('general.printing.info')}
-              </Text>
-            </SettingsInfoBox>
-          )}
-
-          </>
-          )}
-
-          {/* Silent Printing (USB ESC/POS, no dialog) */}
-          {/* Don't show subsection divider if enable silent is the only option */}
-          {VISIBILITY.showSilentPrintEnableToggle && VISIBILITY.showWindowPrintEnableToggle && <View style={styles.subSection}>
-
-            <Text style={styles.subSectionTitle}>{t('general.printing.silentTitle')}</Text>
-            <SettingsSwitch
-              label={t('general.printing.silentEnable')}
-              hint={t('general.printing.silentEnableHint')}
-              value={silentPrintEnabled}
-              onValueChange={onSilentPrintEnabledChange}
-            />
-
-            {silentPrintEnabled && (
-              <SettingsSwitch
-                label={t('general.printing.silentWindowPrint')}
-                hint={t('general.printing.silentWindowPrintHint')}
-                value={silentPrintWindowPrint}
-                onValueChange={onSilentPrintWindowPrintChange}
-              />
-            )}
-
-            {silentPrintEnabled && (
-              <EscPosPrinterSection
-                widthDots={escPosWidthDots}
-                onWidthDotsChange={onEscPosWidthDotsChange}
-                cut={escPosCut}
-                onCutChange={onEscPosCutChange}
-                feedLines={escPosFeedLines}
-                onFeedLinesChange={onEscPosFeedLinesChange}
-                origins={printOrigins}
-                onOriginsChange={onPrintOriginsChange}
-              />
-            )}
-          </View>}
-          {/* Don't show a second Silent Print section if both are enabled */}
-          {VISIBILITY.showSilentPrintEnableToggle && !VISIBILITY.showWindowPrintEnableToggle && <>
-            <SettingsSwitch
-              label={t('general.printing.silentEnable')}
-              hint={t('general.printing.silentEnableHint')}
-              value={silentPrintEnabled}
-              onValueChange={onSilentPrintEnabledChange}
-            />
-
-            {silentPrintEnabled && (
-              <EscPosPrinterSection
-                widthDots={escPosWidthDots}
-                onWidthDotsChange={onEscPosWidthDotsChange}
-                cut={escPosCut}
-                onCutChange={onEscPosCutChange}
-                feedLines={escPosFeedLines}
-                onFeedLinesChange={onEscPosFeedLinesChange}
-                origins={printOrigins}
-                onOriginsChange={onPrintOriginsChange}
-              />
-            )}
-          </>}
-        </SettingsSection>
-      )}
-
-      {/* WebView Back Button - WebView only */}
-      {displayMode === 'webview' && VISIBILITY.showWebViewBackButtonToggle && (
-        <SettingsSection title={t('general.webNav.title')} icon="arrow-left-circle">
-          <SettingsSwitch
-            label={t('general.webNav.enable')}
-            hint={t('general.webNav.enableHint')}
-            value={webViewBackButtonEnabled}
-            onValueChange={onWebViewBackButtonEnabledChange}
-          />
-
-          {webViewBackButtonEnabled && (
-            <>
-              <View style={styles.rotationSpacer} />
-              <SettingsInfoBox variant="info">
-                <Text style={styles.infoText}>
-                  {t('general.webNav.info')}
-                </Text>
-              </SettingsInfoBox>
-
-              <View style={styles.rotationSpacer} />
-              <SettingsInput
-                label={t('general.webNav.positionX')}
-                value={webViewBackButtonXPercent}
-                onChangeText={onWebViewBackButtonXPercentChange}
-                placeholder="2"
-                keyboardType="numeric"
-                hint={t('general.webNav.positionXHint')}
-              />
-
-              <SettingsInput
-                label={t('general.webNav.positionY')}
-                value={webViewBackButtonYPercent}
-                onChangeText={onWebViewBackButtonYPercentChange}
-                placeholder="10"
-                keyboardType="numeric"
-                hint={t('general.webNav.positionYHint')}
-              />
-
-              <SettingsButton
-                title={t('general.webNav.resetPosition')}
-                icon="restore"
-                variant="outline"
-                onPress={onResetWebViewBackButtonPosition}
-              />
-            </>
-          )}
-        </SettingsSection>
-      )}
-
-      {/* Restart Button - WebView only. Top-right grey button, long-press restarts the WebView. */}
-      {displayMode === 'webview' && VISIBILITY.showWebViewRestartToggle && (
-        <SettingsSection title={t('general.restartButton.title')} icon="refresh">
-          <SettingsSwitch
-            label={t('general.restartButton.enable')}
-            hint={t('general.restartButton.enableHint')}
-            value={restartButtonEnabled}
-            onValueChange={onRestartButtonEnabledChange}
-          />
-
-          {restartButtonEnabled && VISIBILITY.showWebViewRestartSlider && (
-            <>
-              <View style={styles.rotationSpacer} />
-              <SettingsSlider
-                label={t('general.restartButton.longPress')}
-                hint={t('general.restartButton.longPressHint')}
-                icon="refresh"
-                value={restartButtonLongPressSeconds}
-                onValueChange={onRestartButtonLongPressSecondsChange}
-                minimumValue={1}
-                maximumValue={10}
-                step={1}
-                unit="s"
-                formatValue={(v) => `${Math.round(v)}s`}
-              />
-            </>
-          )}
-        </SettingsSection>
-      )}
-
-      {/* Session reset button - WebView only, for shared tablets (#156) */}
-      {displayMode === 'webview' && VISIBILITY.showWebViewSessionResetToggle && (
-        <SettingsSection title={t('general.sessionReset.title')} icon="account">
-          <SettingsSwitch
-            label={t('general.sessionReset.enable')}
-            hint={t('general.sessionReset.enableHint')}
-            value={sessionResetButtonEnabled}
-            onValueChange={onSessionResetButtonEnabledChange}
-          />
-        </SettingsSection>
-      )}
-
-      {/* Background Apps - WebView mode only */}
-      {displayMode === 'webview' && VISIBILITY.showBackgroundAppsCard && (
-        <SettingsSection title={t('general.backgroundApps.title')} icon="apps">
-          <SettingsInfoBox variant="info">
-            <Text style={styles.infoText}>
-              {t('general.backgroundApps.info')}
-            </Text>
-          </SettingsInfoBox>
-          <ManagedAppsSection
-            managedApps={managedApps}
-            onManagedAppsChange={onManagedAppsChange}
-            isDeviceOwner={isDeviceOwner}
-            showHomeScreenToggle={false}
-          />
-        </SettingsSection>
-      )}
 
       {/* Language, last (#305): set once, and seven options pushed Display Mode below the fold */}
       {VISIBILITY.showLanguageSelect && <SettingsSection title={t('general.language.title')} icon="translate">
