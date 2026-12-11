@@ -18,6 +18,7 @@ import {
 import { Colors, Spacing, Typography } from '../../../theme';
 import { useTranslation } from 'react-i18next';
 import TvBootPermissionNotice from '../../../components/settings/TvBootPermissionNotice';
+import { SECURITY_TAB_VISIBILITY_CONFIG as VISIBILITY } from '../../../config/visibility';
 
 interface SecurityTabProps {
   displayMode: 'webview' | 'external_app' | 'media_player';
@@ -209,7 +210,7 @@ const SecurityTab: React.FC<SecurityTabProps> = ({
   return (
     <View>
       {/* Lock Mode */}
-      <SettingsSection title={t('security.lockMode.title')} icon="lock">
+      {VISIBILITY.showLockModeCard && <SettingsSection title={t('security.lockMode.title')} icon="lock">
         <SettingsSwitch
           label={t('security.lockMode.enable')}
           hint={t('security.lockMode.enableHint')}
@@ -358,36 +359,38 @@ const SecurityTab: React.FC<SecurityTabProps> = ({
             />
           </>
         )}
-      </SettingsSection>
+      </SettingsSection>}
       
       {/* Auto Launch */}
-      <SettingsSection title={t('security.autoLaunch.title')} icon="rocket-launch">
-        <SettingsSwitch
+      {VISIBILITY.showAutoLaunchCard && <SettingsSection title={t('security.autoLaunch.title')} icon="rocket-launch">
+        {VISIBILITY.showAutoLaunchBootToggle && <SettingsSwitch
           label={t('security.autoLaunch.launchOnBoot')}
           hint={t('security.autoLaunch.launchOnBootHint')}
           value={autoLaunchEnabled}
           onValueChange={onAutoLaunchChange}
-        />
+        />}
 
-        {Platform.isTV ? (
-          // A TV has no screen to grant it from, and Device Owner does not need it
-          !isDeviceOwner && <TvBootPermissionNotice />
-        ) : (
-          <>
-            <SettingsInfoBox variant="info">
-              <Text style={styles.infoText}>
-                {t('security.autoLaunch.appearOnTopInfo')}
-              </Text>
-            </SettingsInfoBox>
+        {VISIBILITY.showAutoLaunchBootToggle && <>
+          {Platform.isTV ? (
+            // A TV has no screen to grant it from, and Device Owner does not need it
+            !isDeviceOwner && <TvBootPermissionNotice />
+          ) : (
+            <>
+              {VISIBILITY.showAppearOnTopInfo && <SettingsInfoBox variant="info">
+                <Text style={styles.infoText}>
+                  {t('security.autoLaunch.appearOnTopInfo')}
+                </Text>
+              </SettingsInfoBox>}
 
-            <SettingsButton
-              title={t('security.autoLaunch.openSystemSettings')}
-              icon="cog-outline"
-              variant="primary"
-              onPress={onOpenSystemSettings}
-            />
-          </>
-        )}
+              <SettingsButton
+                title={t('security.autoLaunch.openSystemSettings')}
+                icon="cog-outline"
+                variant="primary"
+                onPress={onOpenSystemSettings}
+              />
+            </>
+          )}
+        </>}
 
         {/* System screen-lock compatibility — Device Owner only (#199) */}
         {isDeviceOwner && (
@@ -411,31 +414,33 @@ const SecurityTab: React.FC<SecurityTabProps> = ({
         )}
 
         {/* Default launcher / persistent Home (#199) — works with or without Device Owner */}
-        <View style={styles.divider} />
-        <SettingsSwitch
-          label={t('security.autoLaunch.defaultLauncher')}
-          icon="home"
-          hint={isDeviceOwner
-            ? t('security.autoLaunch.defaultLauncherHintOwner')
-            : t('security.autoLaunch.defaultLauncherHintNonOwner')}
-          value={defaultLauncherEnabled}
-          onValueChange={onDefaultLauncherChange}
-        />
-        {defaultLauncherEnabled && (
-          <SettingsInfoBox variant="warning">
-            <Text style={styles.infoText}>
-              {isDeviceOwner
-                ? t('security.autoLaunch.defaultLauncherWarningOwner')
-                : t('security.autoLaunch.defaultLauncherWarningNonOwner')}
-            </Text>
-          </SettingsInfoBox>
-        )}
-      </SettingsSection>
+        {VISIBILITY.showDefaultLauncherToggle && <>
+          <View style={styles.divider} />
+          <SettingsSwitch
+            label={t('security.autoLaunch.defaultLauncher')}
+            icon="home"
+            hint={isDeviceOwner
+              ? t('security.autoLaunch.defaultLauncherHintOwner')
+              : t('security.autoLaunch.defaultLauncherHintNonOwner')}
+            value={defaultLauncherEnabled}
+            onValueChange={onDefaultLauncherChange}
+          />
+          {defaultLauncherEnabled && (
+            <SettingsInfoBox variant="warning">
+              <Text style={styles.infoText}>
+                {isDeviceOwner
+                  ? t('security.autoLaunch.defaultLauncherWarningOwner')
+                  : t('security.autoLaunch.defaultLauncherWarningNonOwner')}
+              </Text>
+            </SettingsInfoBox>
+          )}
+        </>}
+      </SettingsSection>}
       
       {/* Return to Settings: taps and the volume keys. A TV has neither (Back x5, see the info box at the bottom) */}
-      {!Platform.isTV && (
+      {VISIBILITY.showReturnToSettingsCard && !Platform.isTV && (
       <SettingsSection title={t('security.returnToSettings.title')} icon="gesture-tap">
-        <SettingsRadioGroup
+        {VISIBILITY.showReturnTapModeSelect && <SettingsRadioGroup
           hint={t('security.returnToSettings.hint')}
           options={[
             {
@@ -459,12 +464,12 @@ const SecurityTab: React.FC<SecurityTabProps> = ({
           ]}
           value={returnModeShown}
           onValueChange={onReturnModeChange}
-        />
+        />}
         <View style={styles.divider} />
 
         {returnModeShown !== 'corner_sequence' && (
           <>
-            <SettingsInput
+            {VISIBILITY.showReturnNumTapsField && <SettingsInput
               label={t('security.returnToSettings.numTaps')}
               hint={returnModeShown === 'button' ? t('security.returnToSettings.numTapsHintButton') : t('security.returnToSettings.numTapsHintAnywhere')}
               value={returnTapCount}
@@ -476,9 +481,9 @@ const SecurityTab: React.FC<SecurityTabProps> = ({
               placeholder="5"
               maxLength={2}
               error={returnTapCount !== '' && (parseInt(returnTapCount, 10) < 2 || parseInt(returnTapCount, 10) > 20) ? t('security.returnToSettings.numTapsError') : undefined}
-            />
+            />}
 
-            <SettingsInput
+            {VISIBILITY.showReturnTapTimeoutField && <SettingsInput
               label={t('security.returnToSettings.timeout')}
               hint={t('security.returnToSettings.timeoutHint')}
               value={returnTapTimeout}
@@ -490,81 +495,88 @@ const SecurityTab: React.FC<SecurityTabProps> = ({
               placeholder="1500"
               maxLength={4}
               error={returnTapTimeout !== '' && (parseInt(returnTapTimeout, 10) < 500 || parseInt(returnTapTimeout, 10) > 5000) ? t('security.returnToSettings.timeoutError') : undefined}
-            />
+            />}
           </>
         )}
 
         {returnModeShown === 'button' && (
           <>
-            <View style={styles.divider} />
-            <SettingsRadioGroup
-              hint={t('security.returnToSettings.buttonPositionHint')}
-              options={[
-                { value: 'top-left', label: t('security.returnToSettings.topLeft'), icon: 'arrow-top-left' },
-                { value: 'top-right', label: t('security.returnToSettings.topRight'), icon: 'arrow-top-right' },
-                { value: 'bottom-left', label: t('security.returnToSettings.bottomLeft'), icon: 'arrow-bottom-left' },
-                { value: 'bottom-right', label: t('security.returnToSettings.bottomRight'), icon: 'arrow-bottom-right' },
-              ]}
-              value={returnButtonPosition}
-              onValueChange={onReturnButtonPositionChange}
-            />
-            <View style={styles.divider} />
-            <SettingsSwitch
-              label={t('security.returnToSettings.showButton')}
-              icon="eye"
-              hint={displayMode === 'external_app'
-                ? t('security.returnToSettings.showButtonHintExternal')
-                : t('security.returnToSettings.showButtonHintOther')}
-              value={overlayButtonVisible}
-              onValueChange={onOverlayButtonVisibleChange}
-            />
+            {VISIBILITY.showTapButtonPositionSelect && <>
+              <View style={styles.divider} />
+              <SettingsRadioGroup
+                hint={t('security.returnToSettings.buttonPositionHint')}
+                options={[
+                  { value: 'top-left', label: t('security.returnToSettings.topLeft'), icon: 'arrow-top-left' },
+                  { value: 'top-right', label: t('security.returnToSettings.topRight'), icon: 'arrow-top-right' },
+                  { value: 'bottom-left', label: t('security.returnToSettings.bottomLeft'), icon: 'arrow-bottom-left' },
+                  { value: 'bottom-right', label: t('security.returnToSettings.bottomRight'), icon: 'arrow-bottom-right' },
+                ]}
+                value={returnButtonPosition}
+                onValueChange={onReturnButtonPositionChange}
+              />
+            </>}
+            {VISIBILITY.showTapButtonVisibilityToggle && <>
+              <View style={styles.divider} />
+              <SettingsSwitch
+                label={t('security.returnToSettings.showButton')}
+                icon="eye"
+                hint={displayMode === 'external_app'
+                  ? t('security.returnToSettings.showButtonHintExternal')
+                  : t('security.returnToSettings.showButtonHintOther')}
+                value={overlayButtonVisible}
+                onValueChange={onOverlayButtonVisibleChange}
+              />
+            </>}
           </>
         )}
 
         <>
-          <View style={styles.divider} />
-          <SettingsSwitch
-            label={t('security.returnToSettings.volumeAlt')}
-            icon="volume-high"
-            hint={displayMode === 'external_app'
-              ? t('security.returnToSettings.volumeAltHintExternal')
-              : t('security.returnToSettings.volumeAltHintOther')}
-            value={volumeUp5TapEnabled}
-            onValueChange={onVolumeUp5TapEnabledChange}
-          />
-
-          <View style={styles.divider} />
-
-          <SettingsRadioGroup
-            label={t('security.volumeControl.volumeControl')}
-            hint={t('security.volumeControl.volumeControlHint')}
-            icon="volume-high"
-            options={[
-              { value: 'normal', label: t('security.volumeControl.volumeNormal') },
-              { value: 'locked', label: t('security.volumeControl.volumeLocked') },
-              { value: 'minimum', label: t('security.volumeControl.volumeMinimum') },
-            ]}
-            value={volumeControlMode}
-            onValueChange={onVolumeControlModeChange}
-          />
-
-          {volumeControlMode === 'minimum' && (
-            <SettingsInput
-              label={t('security.volumeControl.minimumVolume')}
-              hint={t('security.volumeControl.minimumVolumeHint')}
-              value={volumeMinimumPercent}
-              onChangeText={(text) => {
-                const filtered = text.replace(/[^0-9]/g, '');
-                onVolumeMinimumPercentChange(filtered);
-              }}
-              keyboardType="numeric"
-              placeholder="20"
-              maxLength={3}
+          {VISIBILITY.showReturnAltVolumeControlToggle && <>
+            <View style={styles.divider} />
+            <SettingsSwitch
+              label={t('security.returnToSettings.volumeAlt')}
+              icon="volume-high"
+              hint={displayMode === 'external_app'
+                ? t('security.returnToSettings.volumeAltHintExternal')
+                : t('security.returnToSettings.volumeAltHintOther')}
+              value={volumeUp5TapEnabled}
+              onValueChange={onVolumeUp5TapEnabledChange}
             />
-          )}
+          </>}
+          
+          {VISIBILITY.showVolumeControlSelect && <>
+            <View style={styles.divider} />
+            <SettingsRadioGroup
+              label={t('security.volumeControl.volumeControl')}
+              hint={t('security.volumeControl.volumeControlHint')}
+              icon="volume-high"
+              options={[
+                { value: 'normal', label: t('security.volumeControl.volumeNormal') },
+                { value: 'locked', label: t('security.volumeControl.volumeLocked') },
+                { value: 'minimum', label: t('security.volumeControl.volumeMinimum') },
+              ]}
+              value={volumeControlMode}
+              onValueChange={onVolumeControlModeChange}
+            />
+
+            {VISIBILITY.showVolumeMinimumField && volumeControlMode === 'minimum' && (
+              <SettingsInput
+                label={t('security.volumeControl.minimumVolume')}
+                hint={t('security.volumeControl.minimumVolumeHint')}
+                value={volumeMinimumPercent}
+                onChangeText={(text) => {
+                  const filtered = text.replace(/[^0-9]/g, '');
+                  onVolumeMinimumPercentChange(filtered);
+                }}
+                keyboardType="numeric"
+                placeholder="20"
+                maxLength={3}
+              />
+            )}
+          </>}
         </>
 
-        <SettingsInfoBox variant="info">
+        {VISIBILITY.showReturnToSettingsInfo && <SettingsInfoBox variant="info">
           <Text style={styles.infoText}>
             {returnModeShown === 'button'
               ? t('security.returnToSettings.infoButtonMode', { position: returnButtonPosition, count: returnTapCount || '5' })
@@ -573,12 +585,12 @@ const SecurityTab: React.FC<SecurityTabProps> = ({
               : t('security.returnToSettings.infoAnywhereMode', { count: returnTapCount || '5', timeout: returnTapTimeout ? `${(parseInt(returnTapTimeout, 10) / 1000).toFixed(1)}s` : '1.5s' })}
             {kioskEnabled && t('security.returnToSettings.pinRequired')}
           </Text>
-        </SettingsInfoBox>
+        </SettingsInfoBox>}
       </SettingsSection>
       )}
       
       {/* Touch Blocking Overlays - Works without Device Owner but less secure. Nothing to block on a TV: no touch */}
-      {!Platform.isTV && (
+      {VISIBILITY.showTouchBlockingCard && !Platform.isTV && (
       <SettingsSection title={t('security.touchBlocking.title')} icon="gesture-tap-button">
         <SettingsInfoBox variant="info">
           <Text style={styles.infoText}>
@@ -612,74 +624,82 @@ const SecurityTab: React.FC<SecurityTabProps> = ({
       )}
 
       {/* URL Filtering - Blacklist/Whitelist (WebView mode only) */}
-      {displayMode === 'webview' && (
+      {VISIBILITY.showUrlFilteringCard && displayMode === 'webview' && (
         <SettingsSection title={t('security.urlFiltering.title')} icon="shield-lock">
-          <SettingsSwitch
+          {VISIBILITY.showUrlFilterModeSelect && <SettingsSwitch
             label={t('security.urlFiltering.enable')}
             hint={t('security.urlFiltering.enableHint')}
             value={urlFilterEnabled}
             onValueChange={onUrlFilterEnabledChange}
-          />
+          />}
 
           {urlFilterEnabled && (
             <>
-              <View style={styles.divider} />
+              {VISIBILITY.showUrlFilterModeSelect && <>
+                <View style={styles.divider} />
 
-              <SettingsModeSelector
-                label={t('security.urlFiltering.filterMode')}
-                options={[
-                  {
-                    value: 'blacklist',
-                    label: t('security.urlFiltering.blacklist'),
-                    icon: 'close-circle',
-                  },
-                  {
-                    value: 'whitelist',
-                    label: t('security.urlFiltering.whitelist'),
-                    icon: 'check-circle-outline',
-                  },
-                ]}
-                value={urlFilterMode}
-                onValueChange={onUrlFilterModeChange}
-                hint={urlFilterMode === 'blacklist'
-                  ? t('security.urlFiltering.blacklistHint')
-                  : t('security.urlFiltering.whitelistHint')}
-              />
+                <SettingsModeSelector
+                  label={t('security.urlFiltering.filterMode')}
+                  options={[
+                    {
+                      value: 'blacklist',
+                      label: t('security.urlFiltering.blacklist'),
+                      icon: 'close-circle',
+                    },
+                    {
+                      value: 'whitelist',
+                      label: t('security.urlFiltering.whitelist'),
+                      icon: 'check-circle-outline',
+                    },
+                  ]}
+                  value={urlFilterMode}
+                  onValueChange={onUrlFilterModeChange}
+                  hint={urlFilterMode === 'blacklist'
+                    ? t('security.urlFiltering.blacklistHint')
+                    : t('security.urlFiltering.whitelistHint')}
+                />
+              </>}
 
-              <View style={styles.divider} />
+              {VISIBILITY.showUrlFilterAddPatternField && <>
+                <View style={styles.divider} />
 
-              <UrlListEditor
-                urls={urlFilterList}
-                onUrlsChange={onUrlFilterListChange}
-                maxUrls={0}
-                patternMode={true}
-                placeholder={urlFilterMode === 'blacklist' ? '*facebook.com*' : '*mysite.com/*'}
-                emptyTitle={t('security.urlFiltering.emptyTitle')}
-                emptyHint={urlFilterMode === 'blacklist'
-                  ? t('security.urlFiltering.emptyHintBlacklist')
-                  : t('security.urlFiltering.emptyHintWhitelist')}
-              />
+                <UrlListEditor
+                  urls={urlFilterList}
+                  onUrlsChange={onUrlFilterListChange}
+                  maxUrls={0}
+                  patternMode={true}
+                  placeholder={urlFilterMode === 'blacklist' ? '*facebook.com*' : '*mysite.com/*'}
+                  emptyTitle={t('security.urlFiltering.emptyTitle')}
+                  emptyHint={urlFilterMode === 'blacklist'
+                    ? t('security.urlFiltering.emptyHintBlacklist')
+                    : t('security.urlFiltering.emptyHintWhitelist')}
+                />
+              </>}
 
-              <SettingsInfoBox variant="info">
-                <Text style={styles.infoText}>
-                  {t('security.urlFiltering.wildcardInfo')}
-                </Text>
-              </SettingsInfoBox>
+              {VISIBILITY.showUrlFilteringInfo && <>
+                <SettingsInfoBox variant="info">
+                  <Text style={styles.infoText}>
+                    {t('security.urlFiltering.wildcardInfo')}
+                  </Text>
+                </SettingsInfoBox>
 
-              <SettingsInfoBox variant="success">
-                <Text style={styles.infoText}>
-                  {t('security.urlFiltering.mainUrlAlwaysAllowed')}
-                </Text>
-              </SettingsInfoBox>
+                <SettingsInfoBox variant="success">
+                  <Text style={styles.infoText}>
+                    {t('security.urlFiltering.mainUrlAlwaysAllowed')}
+                  </Text>
+                </SettingsInfoBox>
+              </>}
 
-              <View style={styles.divider} />
+              {VISIBILITY.showBlockedNotificationToggle && <>
+                <View style={styles.divider} />
 
-              <SettingsSwitch
-                label={t('security.urlFiltering.showBlockedNotif')}
-                hint={t('security.urlFiltering.showBlockedNotifHint')}
-                value={urlFilterShowFeedback}
-                onValueChange={onUrlFilterShowFeedbackChange}
-              />
+                <SettingsSwitch
+                  label={t('security.urlFiltering.showBlockedNotif')}
+                  hint={t('security.urlFiltering.showBlockedNotifHint')}
+                  value={urlFilterShowFeedback}
+                  onValueChange={onUrlFilterShowFeedbackChange}
+                />
+              </>}
             </>
           )}
         </SettingsSection>
@@ -689,7 +709,7 @@ const SecurityTab: React.FC<SecurityTabProps> = ({
       {displayMode === 'external_app' && (
         <>
           {/* Auto Relaunch */}
-          <SettingsSection title={t('security.externalAppBehavior.title')} icon="application">
+          {VISIBILITY.showExternalAppAutoLaunchToggle && <SettingsSection title={t('security.externalAppBehavior.title')} icon="application">
             <SettingsSwitch
               label={t('security.externalAppBehavior.autoRelaunch')}
               icon="restart"
@@ -697,11 +717,11 @@ const SecurityTab: React.FC<SecurityTabProps> = ({
               value={autoRelaunchApp}
               onValueChange={onAutoRelaunchAppChange}
             />
-          </SettingsSection>
+          </SettingsSection>}
 
           {/* Back Button Behavior */}
-          <SettingsSection title={t('security.backButton.title')} icon="undo">
-            <SettingsRadioGroup
+          {(VISIBILITY.showExternalAppBackButtonSelect || VISIBILITY.showExternalAppTimerField) && <SettingsSection title={t('security.backButton.title')} icon="undo">
+            {VISIBILITY.showExternalAppBackButtonSelect && <SettingsRadioGroup
               hint={t('security.backButton.hint')}
               options={[
                 {
@@ -725,9 +745,9 @@ const SecurityTab: React.FC<SecurityTabProps> = ({
               ]}
               value={backButtonMode}
               onValueChange={onBackButtonModeChange}
-            />
+            />}
 
-            {backButtonMode === 'timer' && (
+            {backButtonMode === 'timer' && VISIBILITY.showExternalAppTimerField && (
               <View style={styles.timerInput}>
                 <SettingsInput
                   label={t('security.backButton.delayLabel')}
@@ -742,12 +762,12 @@ const SecurityTab: React.FC<SecurityTabProps> = ({
                 />
               </View>
             )}
-          </SettingsSection>
+          </SettingsSection>}
         </>
       )}
       
       {/* Lock Screen Controls */}
-      <SettingsSection title={t('security.lockScreenControls.title')} icon="lock">
+      {VISIBILITY.showLockScreenControlsCard && <SettingsSection title={t('security.lockScreenControls.title')} icon="lock">
         <SettingsSwitch
           label={t('security.lockScreenControls.enable')}
           hint={t('security.lockScreenControls.enableHint')}
@@ -756,94 +776,107 @@ const SecurityTab: React.FC<SecurityTabProps> = ({
         />
         {lockscreenControlsEnabled && (
           <>
-            <SettingsInfoBox variant="info">
+            {VISIBILITY.showLockScreenControlsInfo && <SettingsInfoBox variant="info">
               <Text style={styles.infoText}>
                 {t('security.lockScreenControls.info')}
               </Text>
-            </SettingsInfoBox>
-            <View style={styles.divider} />
-            <SettingsSwitch
-              label={t('security.lockScreenControls.wifi')}
-              icon="wifi"
-              hint={t('security.lockScreenControls.wifiHint')}
-              value={lockscreenWifiEnabled}
-              onValueChange={onLockscreenWifiEnabledChange}
-            />
-            <View style={styles.divider} />
-            <SettingsSwitch
-              label={t('security.lockScreenControls.bluetooth')}
-              icon="bluetooth"
-              hint={t('security.lockScreenControls.bluetoothHint')}
-              value={lockscreenBluetoothEnabled}
-              onValueChange={onLockscreenBluetoothEnabledChange}
-            />
-            {!Platform.isTV && (
-              <>
+            </SettingsInfoBox>}
+
+            {VISIBILITY.showLockScreenCotnrolsWifiToggle && <>
               <View style={styles.divider} />
               <SettingsSwitch
-                label={t('security.lockScreenControls.emergencyCall')}
-                icon="phone"
-                hint={t('security.lockScreenControls.emergencyCallHint')}
-                value={lockscreenEmergencyCallEnabled}
-                onValueChange={onLockscreenEmergencyCallEnabledChange}
+                label={t('security.lockScreenControls.wifi')}
+                icon="wifi"
+                hint={t('security.lockScreenControls.wifiHint')}
+                value={lockscreenWifiEnabled}
+                onValueChange={onLockscreenWifiEnabledChange}
               />
+            </>}
+
+            {VISIBILITY.showLockScreenControlsBluetoothToggle && <>
+              <View style={styles.divider} />
+              <SettingsSwitch
+                label={t('security.lockScreenControls.bluetooth')}
+                icon="bluetooth"
+                hint={t('security.lockScreenControls.bluetoothHint')}
+                value={lockscreenBluetoothEnabled}
+                onValueChange={onLockscreenBluetoothEnabledChange}
+              />
+            </>}
+
+            {VISIBILITY.showLockScreenControlsEmergencyToggle && !Platform.isTV && (
+              <>
+                <View style={styles.divider} />
+                <SettingsSwitch
+                  label={t('security.lockScreenControls.emergencyCall')}
+                  icon="phone"
+                  hint={t('security.lockScreenControls.emergencyCallHint')}
+                  value={lockscreenEmergencyCallEnabled}
+                  onValueChange={onLockscreenEmergencyCallEnabledChange}
+                />
               </>
             )}
-            <View style={styles.divider} />
-            <SettingsSwitch
-              label={t('security.lockScreenControls.audio')}
-              icon="volume-high"
-              hint={t('security.lockScreenControls.audioHint')}
-              value={lockscreenAudioEnabled}
-              onValueChange={onLockscreenAudioEnabledChange}
-            />
-            {!Platform.isTV && (
-              <>
+
+            {VISIBILITY.showLockScreenControlsAudioToggle && <>
               <View style={styles.divider} />
               <SettingsSwitch
-                label={t('security.lockScreenControls.flashlight')}
-                icon="flashlight"
-                hint={t('security.lockScreenControls.flashlightHint')}
-                value={lockscreenFlashlightEnabled}
-                onValueChange={onLockscreenFlashlightEnabledChange}
+                label={t('security.lockScreenControls.audio')}
+                icon="volume-high"
+                hint={t('security.lockScreenControls.audioHint')}
+                value={lockscreenAudioEnabled}
+                onValueChange={onLockscreenAudioEnabledChange}
               />
+            </>}
+
+            {VISIBILITY.showLockScreenControlsFlashlightToggle && !Platform.isTV && (
+              <>
+                <View style={styles.divider} />
+                <SettingsSwitch
+                  label={t('security.lockScreenControls.flashlight')}
+                  icon="flashlight"
+                  hint={t('security.lockScreenControls.flashlightHint')}
+                  value={lockscreenFlashlightEnabled}
+                  onValueChange={onLockscreenFlashlightEnabledChange}
+                />
               </>
             )}
-            {!Platform.isTV && (
+
+            {VISIBILITY.showLockScreenControlsBrightnessToggle && !Platform.isTV && (
               <>
-              <View style={styles.divider} />
-              <SettingsSwitch
-                label={t('security.lockScreenControls.brightness')}
-                icon="white-balance-sunny"
-                hint={t('security.lockScreenControls.brightnessHint')}
-                value={lockscreenBrightnessEnabled}
-                onValueChange={onLockscreenBrightnessEnabledChange}
-              />
+                <View style={styles.divider} />
+                <SettingsSwitch
+                  label={t('security.lockScreenControls.brightness')}
+                  icon="white-balance-sunny"
+                  hint={t('security.lockScreenControls.brightnessHint')}
+                  value={lockscreenBrightnessEnabled}
+                  onValueChange={onLockscreenBrightnessEnabledChange}
+                />
               </>
             )}
-            {!Platform.isTV && (
+
+            {VISIBILITY.showLockScreenControlsRotationToggle && !Platform.isTV && (
               <>
-              <View style={styles.divider} />
-              <SettingsSwitch
-                label={t('security.lockScreenControls.rotationLock')}
-                icon="screen-rotation"
-                hint={
-                  lockscreenRotationLockAvailable
-                    ? t('security.lockScreenControls.rotationLockHintAvailable')
-                    : t('security.lockScreenControls.rotationLockHintUnavailable')
-                }
-                value={lockscreenRotationLockAvailable && lockscreenRotationLockEnabled}
-                onValueChange={onLockscreenRotationLockEnabledChange}
-                disabled={!lockscreenRotationLockAvailable}
-              />
+                <View style={styles.divider} />
+                <SettingsSwitch
+                  label={t('security.lockScreenControls.rotationLock')}
+                  icon="screen-rotation"
+                  hint={
+                    lockscreenRotationLockAvailable
+                      ? t('security.lockScreenControls.rotationLockHintAvailable')
+                      : t('security.lockScreenControls.rotationLockHintUnavailable')
+                  }
+                  value={lockscreenRotationLockAvailable && lockscreenRotationLockEnabled}
+                  onValueChange={onLockscreenRotationLockEnabledChange}
+                  disabled={!lockscreenRotationLockAvailable}
+                />
               </>
             )}
           </>
         )}
-      </SettingsSection>
+      </SettingsSection>}
 
       {/* Return Mechanism Info - Always visible */}
-      <SettingsSection variant="info">
+      {VISIBILITY.showReturnMechanismInfo && <SettingsSection variant="info">
         <Text style={styles.infoTitle}>{t('security.returnInfo.title')}</Text>
         <Text style={styles.infoText}>
           {Platform.isTV
@@ -864,7 +897,7 @@ const SecurityTab: React.FC<SecurityTabProps> = ({
           {!Platform.isTV && displayMode === 'external_app' && '\n' + t('security.returnInfo.recentApps')}
           {!Platform.isTV && (displayMode === 'webview' || displayMode === 'media_player') && volumeUp5TapEnabled && '\n' + t('security.returnInfo.volumeAlt', { count: returnTapCount || '5' })}
         </Text>
-      </SettingsSection>
+      </SettingsSection>}
     </View>
   );
 };

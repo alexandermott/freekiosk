@@ -214,33 +214,40 @@ export const DISPLAY_TAB_VISIBILITY_CONFIG = {
 };
 
 export const SECURITY_TAB_VISIBILITY_CONFIG = {
-  showReturnToSettingsInfo: true,
   /** Lock Mode */
   showLockModeCard: true,
   /** AutoLaunch */
   showAutoLaunchCard: true,
   showAutoLaunchBootToggle: true,
-  showAutoLaunchHomeToggle: true,
+  showAppearOnTopInfo: true,
+  showDefaultLauncherToggle: true,
   /** Return to Settings */
   showReturnToSettingsCard: true,
   showReturnTapModeSelect: true,
-  showReturnTapCountField: true,
+  showReturnNumTapsField: true,
   showReturnTapTimeoutField: true,
   showTapButtonPositionSelect: true,
   showTapButtonVisibilityToggle: true,
-  showVolumeControlToggle: true,
+  showReturnAltVolumeControlToggle: true,
   showVolumeControlSelect: true,
+  showVolumeMinimumField: true,
   /** Touch Blocking */
   showTouchBlockingCard: true,
   /** URL Filtering */
   showUrlFilteringCard: true,
   showUrlFilteringToggle: true,
+  showUrlFilterModeSelect: true,
   showUrlFilterAddPatternField: true,
   showBlockedNotificationToggle: true,
   showUrlFilteringInfo: true,
+  /** External App Options */
+  showExternalAppAutoLaunchToggle: true,
+  showExternalAppBackButtonSelect: true,
+  showExternalAppTimerField: true,
   /** Lock Screen Controls */
   showLockScreenControlsCard: true,
   showLockScreenControlsToggle: true,
+  showLockScreenControlsInfo: true,
   showLockScreenCotnrolsWifiToggle: true,
   showLockScreenControlsBluetoothToggle: true,
   showLockScreenControlsEmergencyToggle: true,
@@ -248,6 +255,9 @@ export const SECURITY_TAB_VISIBILITY_CONFIG = {
   showLockScreenControlsFlashlightToggle: true,
   showLockScreenControlsBrightnessToggle: true,
   showLockScreenControlsRotationToggle: true,
+  /** Footer */
+  showReturnToSettingsInfo: true,
+  showReturnMechanismInfo: true,
 };
 
 export const ADVANCED_TAB_VISIBILITY_CONFIG = {
