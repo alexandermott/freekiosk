@@ -22,6 +22,7 @@ import AppLauncherModule, { AppInfoAll } from '../../utils/AppLauncherModule';
 import { Colors, Spacing, Typography } from '../../theme';
 import Icon from '../Icon';
 import { useTranslation } from 'react-i18next';
+import { GENERAL_TAB_VISIBILITY_CONFIG as VISIBILITY } from '../../config/visibility'
 
 interface ManagedAppsSectionProps {
   managedApps: ManagedApp[];
@@ -188,7 +189,7 @@ const ManagedAppsSection: React.FC<ManagedAppsSectionProps> = ({
       )}
 
       {/* Add app button */}
-      <TouchableOpacity
+      {VISIBILITY.showAdditionalApplicationSelectButton && <TouchableOpacity
         style={styles.addButton}
         onPress={loadInstalledApps}
         disabled={loadingApps}
@@ -201,7 +202,7 @@ const ManagedAppsSection: React.FC<ManagedAppsSectionProps> = ({
             <Text style={styles.addButtonText}>{t('components.managedApps.addManagedApp')}</Text>
           </>
         )}
-      </TouchableOpacity>
+      </TouchableOpacity>}
 
       {/* App picker modal */}
       <Modal

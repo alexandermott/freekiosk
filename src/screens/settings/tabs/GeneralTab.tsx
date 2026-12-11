@@ -37,6 +37,28 @@ import { useTranslation } from 'react-i18next';
 import { LANGUAGE_OPTIONS, type SupportedLanguage } from '../../../i18n';
 import { GENERAL_TAB_VISIBILITY_CONFIG as VISIBILITY } from '../../../config/visibility'
 
+const WEBVIEW_URL_INPUT_CARD_HAS_SUBITEMS: boolean = (
+  VISIBILITY.showUrlInputCard && (
+    VISIBILITY.showDashboardModeToggle ||
+    VISIBILITY.showUrlInputField ||
+    VISIBILITY.showLocalHtmlUpload)
+);
+const MEDIA_PLAYLIST_CARD_HAS_SUBITEMS: boolean = (
+  VISIBILITY.showMediaPlaylistCard && (
+    VISIBILITY.showMediaPlaylistFilePicker ||
+    VISIBILITY.showMediaPlaylistUrlEntry)
+);
+const MEDIA_PLAYBACK_CARD_HAS_SUBITEMS: boolean = (
+  VISIBILITY.showMediaPlaybackCard && (
+    VISIBILITY.showMediaPlaybackAutoToggle ||
+    VISIBILITY.showMediaPlaybackLoopToggle ||
+    VISIBILITY.showMediaPlaybackShuffleToggle ||
+    VISIBILITY.showMediaPlaybackMuteVideoToggle ||
+    VISIBILITY.showMediaPlayerOfflineCacheToggle ||
+    VISIBILITY.showMediaPlayerUnattendedPlaybackToggle ||
+    VISIBILITY.showMediaPlayerDefaultDurationFieldToggle)
+);
+
 interface GeneralTabProps {
   // Language
   language: SupportedLanguage;
@@ -45,34 +67,34 @@ interface GeneralTabProps {
   // Display mode
   displayMode: 'webview' | 'external_app' | 'media_player';
   onDisplayModeChange: (mode: 'webview' | 'external_app' | 'media_player') => void;
-  
+
   // WebView settings
   url: string;
   onUrlChange: (url: string) => void;
-  
+
   // External app settings
   externalAppPackage: string;
   onExternalAppPackageChange: (pkg: string) => void;
   onPickApp: () => void;
   loadingApps: boolean;
-  
+
   // External app sub-mode (single vs multi)
   multiAppAppearance: MultiAppAppearance;
   onMultiAppAppearanceChange: (value: MultiAppAppearance) => void;
   externalAppMode: 'single' | 'multi';
   onExternalAppModeChange: (mode: 'single' | 'multi') => void;
-  
+
   // Managed apps (multi-app mode)
   managedApps: ManagedApp[];
   onManagedAppsChange: (apps: ManagedApp[]) => void;
-  
+
   // Permissions
   hasOverlayPermission: boolean;
   onRequestOverlayPermission: () => void;
   hasUsageStatsPermission: boolean;
   onRequestUsageStatsPermission: () => void;
   isDeviceOwner: boolean;
-  
+
   // PIN
   pin: string;
   onPinChange: (pin: string) => void;
@@ -83,7 +105,7 @@ interface GeneralTabProps {
   onPinMaxAttemptsBlur: () => void;
   pinMode: 'numeric' | 'alphanumeric';
   onPinModeChange: (mode: 'numeric' | 'alphanumeric') => void;
-  
+
   // Dashboard mode (webview only)
   dashboardModeEnabled: boolean;
   onDashboardModeEnabledChange: (value: boolean) => void;
@@ -95,11 +117,11 @@ interface GeneralTabProps {
   onHideErrorUrlChange: (value: boolean) => void;
   alwaysLoadFromNetwork: boolean;
   onAlwaysLoadFromNetworkChange: (value: boolean) => void;
-  
+
   // PDF Viewer (webview only)
   pdfViewerEnabled: boolean;
   onPdfViewerEnabledChange: (value: boolean) => void;
-  
+
   // Printing (webview only)
   windowPrintEnabled: boolean;
   onWindowPrintEnabledChange: (value: boolean) => void;
@@ -117,7 +139,7 @@ interface GeneralTabProps {
   onEscPosFeedLinesChange: (value: number) => void;
   printOrigins: string[] | null;
   onPrintOriginsChange: (value: string[] | null) => void;
-  
+
   // URL Rotation (webview only)
   urlRotationEnabled: boolean;
   onUrlRotationEnabledChange: (value: boolean) => void;
@@ -129,7 +151,7 @@ interface GeneralTabProps {
   onUrlRotationPauseOnTouchChange: (value: boolean) => void;
   urlRotationResumeDelay: string;
   onUrlRotationResumeDelayChange: (value: string) => void;
-  
+
   // URL Planner (webview only)
   urlPlannerEnabled: boolean;
   onUrlPlannerEnabledChange: (value: boolean) => void;
@@ -138,7 +160,7 @@ interface GeneralTabProps {
   onAddRecurringEvent: () => void;
   onAddOneTimeEvent: () => void;
   onEditEvent: (event: ScheduledEvent) => void;
-  
+
   // WebView Back Button (webview only)
   webViewBackButtonEnabled: boolean;
   onWebViewBackButtonEnabledChange: (value: boolean) => void;
@@ -167,7 +189,7 @@ interface GeneralTabProps {
   onInactivityReturnClearCacheChange: (value: boolean) => void;
   inactivityReturnScrollTop: boolean;
   onInactivityReturnScrollTopChange: (value: boolean) => void;
-  
+
   // Media Player settings
   mediaPlayerItems: MediaItem[];
   onMediaPlayerItemsChange: (items: MediaItem[]) => void;
@@ -197,7 +219,7 @@ interface GeneralTabProps {
   onMediaPlayerUnattendedChange: (value: boolean) => void;
   onPickMediaFromDevice: (type: 'video' | 'image' | 'any') => void;
   pickingMedia: boolean;
-  
+
   // HTTP Basic Auth (webview only)
   basicAuthUsername: string;
   onBasicAuthUsernameChange: (value: string) => void;
@@ -402,287 +424,10 @@ const GeneralTab: React.FC<GeneralTabProps> = ({
               : t('general.howToUse.webview')}
         </Text>
       </SettingsSection>}
-      
-      {/* TODO: Visibility Options */}
-      {/* ===== MEDIA PLAYER SETTINGS ===== */}
-      {displayMode === 'media_player' && (
-        <>
-          {/* Media Items / Playlist */}
-          <SettingsSection title={t('general.mediaPlaylist.title')} icon="play-circle-outline">
-            <SignageManagedNotice />
-            <SettingsInfoBox variant="info">
-              <Text style={styles.infoText}>
-                {t('general.mediaPlaylist.info')}
-              </Text>
-            </SettingsInfoBox>
 
-            {/* Pick from device buttons: a TV usually has no file picker */}
-            {filePickerAvailable === false ? (
-              <SettingsInfoBox variant="warning">
-                <Text style={styles.infoText}>{t('general.mediaPlaylist.noFilePicker')}</Text>
-              </SettingsInfoBox>
-            ) : (
-            <View style={styles.pickButtonsRow}>
-              <TouchableOpacity
-                style={[styles.pickButton, pickingMedia && styles.pickButtonDisabled]}
-                onPress={() => !pickingMedia && onPickMediaFromDevice('any')}
-                disabled={pickingMedia}
-              >
-                <View style={styles.pickButtonRow}>
-                  <Icon name="folder-open-outline" size={18} color={Colors.textOnPrimary} style={styles.pickButtonIcon} />
-                  <Text style={styles.pickButtonText}>
-                    {pickingMedia ? t('general.mediaPlaylist.picking') : t('general.mediaPlaylist.pickFromDevice')}
-                  </Text>
-                </View>
-              </TouchableOpacity>
-              <TouchableOpacity
-                style={[styles.pickButtonSmall, { backgroundColor: Colors.info }, pickingMedia && styles.pickButtonDisabled]}
-                onPress={() => !pickingMedia && onPickMediaFromDevice('video')}
-                disabled={pickingMedia}
-              >
-                <Icon name="video-outline" size={20} color={Colors.textOnPrimary} />
-              </TouchableOpacity>
-              <TouchableOpacity
-                style={[styles.pickButtonSmall, { backgroundColor: Colors.secondary }, pickingMedia && styles.pickButtonDisabled]}
-                onPress={() => !pickingMedia && onPickMediaFromDevice('image')}
-                disabled={pickingMedia}
-              >
-                <Icon name="image-outline" size={20} color={Colors.textOnPrimary} />
-              </TouchableOpacity>
-            </View>
-            )}
-            
-            {mediaPlayerItems.map((item, index) => (
-              <View key={item.id} style={styles.mediaItemCard}>
-                <View style={styles.mediaItemHeader}>
-                  <Text style={styles.mediaItemIndex}>{index + 1}</Text>
-                  <View style={[
-                    styles.mediaItemTypeBadge,
-                    { backgroundColor: item.type === 'video' ? Colors.info : Colors.secondary }
-                  ]}>
-                    <Text style={styles.mediaItemTypeText}>
-                      {item.type === 'video' ? t('general.mediaPlaylist.video') : t('general.mediaPlaylist.image')}
-                    </Text>
-                  </View>
-                  {item.isLocal && (
-                    <View style={styles.localBadge}>
-                      <Text style={styles.localBadgeText}>{t('general.mediaPlaylist.local')}</Text>
-                    </View>
-                  )}
-                  <TouchableOpacity
-                    style={styles.mediaItemDeleteBtn}
-                    onPress={() => {
-                      // The copied file is deleted on Save (SettingsScreenNew), not here: leaving
-                      // without saving used to keep a playlist pointing at a file already gone.
-                      const updated = mediaPlayerItems.filter(i => i.id !== item.id);
-                      onMediaPlayerItemsChange(updated);
-                    }}
-                  >
-                    <Icon name="close" size={18} color={Colors.error} />
-                  </TouchableOpacity>
-                </View>
-                
-                {item.isLocal ? (
-                  <View style={styles.localFileInfo}>
-                    <Text style={styles.localFileName} numberOfLines={1}>
-                      {getMediaDisplayName(item)}
-                    </Text>
-                    <Text style={styles.localFilePath} numberOfLines={1}>
-                      {item.url}
-                    </Text>
-                  </View>
-                ) : (
-                  <SettingsInput
-                    label={t('general.mediaPlaylist.urlLabel')}
-                    value={item.url}
-                    onChangeText={(text) => {
-                      const updated = mediaPlayerItems.map(i =>
-                        i.id === item.id ? { ...i, url: text, type: detectMediaType(text) } : i
-                      );
-                      onMediaPlayerItemsChange(updated);
-                    }}
-                    placeholder={t('general.mediaPlaylist.urlPlaceholder')}
-                    keyboardType="url"
-                  />
-                )}
-
-                {item.type === 'image' && (
-                  <SettingsInput
-                    label={t('general.mediaPlaylist.durationLabel')}
-                    value={item.duration ? String(item.duration) : ''}
-                    onChangeText={(text) => {
-                      const dur = parseInt(text, 10);
-                      const updated = mediaPlayerItems.map(i =>
-                        i.id === item.id ? { ...i, duration: isNaN(dur) ? undefined : dur } : i
-                      );
-                      onMediaPlayerItemsChange(updated);
-                    }}
-                    placeholder={mediaPlayerImageDuration || '10'}
-                    keyboardType="numeric"
-                    hint={t('general.mediaPlaylist.durationHint')}
-                  />
-                )}
-              </View>
-            ))}
-
-            <SettingsButton
-              title={t('general.mediaPlaylist.addUrlEntry')}
-              icon="plus-circle"
-              variant="success"
-              onPress={() => {
-                const newItem: MediaItem = {
-                  id: generateMediaItemId(),
-                  url: '',
-                  type: 'video',
-                  isLocal: false,
-                };
-                onMediaPlayerItemsChange([...mediaPlayerItems, newItem]);
-              }}
-            />
-
-            {mediaPlayerItems.length > 1 && (
-              <SettingsButton
-                title={t('general.mediaPlaylist.removeAll')}
-                icon="delete-outline"
-                variant="danger"
-                onPress={() => {
-                  // #269: one confirmation instead of one tap per item.
-                  Alert.alert(
-                    t('general.mediaPlaylist.removeAllTitle'),
-                    t('general.mediaPlaylist.removeAllMessage'),
-                    [
-                      { text: t('general.mediaPlaylist.removeAllCancel'), style: 'cancel' },
-                      {
-                        text: t('general.mediaPlaylist.removeAllConfirm'),
-                        style: 'destructive',
-                        onPress: () => onMediaPlayerItemsChange([]),
-                      },
-                    ],
-                  );
-                }}
-              />
-            )}
-
-            {mediaPlayerItems.length === 0 && (
-              <SettingsInfoBox variant="warning">
-                <Text style={styles.infoText}>
-                  {t('general.mediaPlaylist.emptyWarning')}
-                </Text>
-              </SettingsInfoBox>
-            )}
-          </SettingsSection>
-
-          {/* Playback Settings */}
-          <SettingsSection title={t('general.playback.title')} icon="play">
-            <SettingsSwitch
-              label={t('general.playback.autoPlay')}
-              value={mediaPlayerAutoPlay}
-              onValueChange={onMediaPlayerAutoPlayChange}
-              hint={t('general.playback.autoPlayHint')}
-            />
-
-            <SettingsSwitch
-              label={t('general.playback.loop')}
-              value={mediaPlayerLoop}
-              onValueChange={onMediaPlayerLoopChange}
-              hint={t('general.playback.loopHint')}
-            />
-
-            <SettingsSwitch
-              label={t('general.playback.shuffle')}
-              value={mediaPlayerShuffle}
-              onValueChange={onMediaPlayerShuffleChange}
-              hint={t('general.playback.shuffleHint')}
-            />
-
-            <SettingsSwitch
-              label={t('general.playback.mute')}
-              value={mediaPlayerMute}
-              onValueChange={onMediaPlayerMuteChange}
-              hint={t('general.playback.muteHint')}
-            />
-
-            <SettingsSwitch
-              label={t('general.playback.cache')}
-              value={mediaPlayerCache}
-              onValueChange={onMediaPlayerCacheChange}
-              hint={t('general.playback.cacheHint')}
-            />
-            {mediaPlayerCache && <MediaCacheStatus />}
-
-            <SettingsSwitch
-              label={t('general.playback.unattended')}
-              value={mediaPlayerUnattended}
-              onValueChange={onMediaPlayerUnattendedChange}
-              hint={t('general.playback.unattendedHint')}
-            />
-
-            <View style={styles.rotationSpacer} />
-            <SettingsInput
-              label={t('general.playback.defaultDuration')}
-              value={mediaPlayerImageDuration}
-              onChangeText={onMediaPlayerImageDurationChange}
-              placeholder="10"
-              keyboardType="numeric"
-              hint={t('general.playback.defaultDurationHint')}
-            />
-          </SettingsSection>
-
-          {/* Display Settings */}
-          <SettingsSection title={t('general.displayOptions.title')} icon="monitor">
-            <SettingsSwitch
-              label={t('general.displayOptions.showControls')}
-              value={mediaPlayerShowControls}
-              onValueChange={onMediaPlayerShowControlsChange}
-              hint={t('general.displayOptions.showControlsHint')}
-            />
-
-            <View style={styles.rotationSpacer} />
-            <SettingsRadioGroup
-              label={t('general.displayOptions.fitMode')}
-              options={[
-                { value: 'contain', label: t('general.displayOptions.fitContain') },
-                { value: 'cover', label: t('general.displayOptions.fitCover') },
-                { value: 'fill', label: t('general.displayOptions.fitFill') },
-              ]}
-              value={mediaPlayerFitMode}
-              onValueChange={(v) => onMediaPlayerFitModeChange(v as MediaFitMode)}
-            />
-
-            <View style={styles.rotationSpacer} />
-            <SettingsInput
-              label={t('general.displayOptions.bgColor')}
-              value={mediaPlayerBgColor}
-              onChangeText={onMediaPlayerBgColorChange}
-              placeholder="#000000"
-              hint={t('general.displayOptions.bgColorHint')}
-            />
-
-            <View style={styles.rotationSpacer} />
-            <SettingsSwitch
-              label={t('general.displayOptions.crossfade')}
-              value={mediaPlayerTransition}
-              onValueChange={onMediaPlayerTransitionChange}
-              hint={t('general.displayOptions.crossfadeHint')}
-            />
-
-            {mediaPlayerTransition && (
-              <SettingsInput
-                label={t('general.displayOptions.transitionDuration')}
-                value={mediaPlayerTransitionDuration}
-                onChangeText={onMediaPlayerTransitionDurationChange}
-                placeholder="500"
-                keyboardType="numeric"
-                hint={t('general.displayOptions.transitionDurationHint')}
-              />
-            )}
-          </SettingsSection>
-        </>
-      )}
-      
       {/* URL Input (WebView mode) */}
-      {displayMode === 'webview' && <>
-        {VISIBILITY.showUrlInputCard && (
+      {displayMode === 'webview' && (<>
+        {WEBVIEW_URL_INPUT_CARD_HAS_SUBITEMS && (
           <SettingsSection title={t('general.urlSection.title')} icon="link-variant">
             {VISIBILITY.showDashboardModeToggle && <SettingsSwitch
               label={t('general.urlSection.dashboardMode')}
@@ -799,7 +544,7 @@ const GeneralTab: React.FC<GeneralTabProps> = ({
                       hint={t('general.urlRotation.intervalHint')}
                     />}
 
-                    { VISIBILITY.showUrlRotationPauseOnTouchToggle && <SettingsSwitch
+                    {VISIBILITY.showUrlRotationPauseOnTouchToggle && <SettingsSwitch
                       label={t('general.urlRotation.pauseOnTouch')}
                       hint={t('general.urlRotation.pauseOnTouchHint')}
                       value={urlRotationPauseOnTouch}
@@ -847,9 +592,9 @@ const GeneralTab: React.FC<GeneralTabProps> = ({
                     {t('general.urlPlanner.priorityInfo')}
                   </Text>
                 </SettingsInfoBox>
-                
+
                 <View style={styles.rotationSpacer} />
-                
+
                 <ScheduleEventList
                   events={urlPlannerEvents}
                   onEventsChange={onUrlPlannerEventsChange}
@@ -883,7 +628,7 @@ const GeneralTab: React.FC<GeneralTabProps> = ({
                   keyboardType="numeric"
                   hint={t('general.inactivityReturn.timeoutHint')}
                 />}
-                
+
                 {/* Only show second spacer if the timeout field exists */}
                 {VISIBILITY.showInactivityTimeoutField && <View style={styles.rotationSpacer} />}
                 {VISIBILITY.showInactivityResetTimerOnPageLoadToggle && <SettingsSwitch
@@ -960,49 +705,49 @@ const GeneralTab: React.FC<GeneralTabProps> = ({
             )}
           </SettingsSection>
         )}
-        
+
         {/* Printing - WebView only */}
         {VISIBILITY.showPrintingCard && (
           <SettingsSection title={t('general.printing.title')} icon="printer">
             {/* Window Printing (Android print dialog): a TV has no print service */}
             {!Platform.isTV && (
-            <>
-            {/* Don't show window printing title if it is the only option available */}
-            {VISIBILITY.showSilentPrintEnableToggle && VISIBILITY.showWindowPrintEnableToggle && <Text style={[styles.subSectionTitle, styles.subSectionTitleFirst]}>{t('general.printing.windowTitle')}</Text>}
-            {VISIBILITY.showWindowPrintEnableToggle && <SettingsSwitch
-              label={t('general.printing.allow')}
-              hint={t('general.printing.allowHint')}
-              value={windowPrintEnabled}
-              onValueChange={onWindowPrintEnabledChange}
-            />}
-
-            {windowPrintEnabled && (
               <>
-                <View style={styles.rotationSpacer} />
-                <SettingsRadioGroup
-                  label={t('general.printing.paperSize')}
-                  options={[
-                    { value: 'A4',     label: 'A4 (210 × 297 mm)' },
-                    { value: 'A5',     label: 'A5 (148 × 210 mm)' },
-                    { value: 'A3',     label: 'A3 (297 × 420 mm)' },
-                    { value: 'LETTER', label: 'Letter (8.5 × 11 in)' },
-                    { value: 'LEGAL',  label: 'Legal (8.5 × 14 in)' },
-                  ]}
-                  value={printPaperSize}
-                  onValueChange={onPrintPaperSizeChange}
-                />
+                {/* Don't show window printing title if it is the only option available */}
+                {VISIBILITY.showSilentPrintEnableToggle && VISIBILITY.showWindowPrintEnableToggle && <Text style={[styles.subSectionTitle, styles.subSectionTitleFirst]}>{t('general.printing.windowTitle')}</Text>}
+                {VISIBILITY.showWindowPrintEnableToggle && <SettingsSwitch
+                  label={t('general.printing.allow')}
+                  hint={t('general.printing.allowHint')}
+                  value={windowPrintEnabled}
+                  onValueChange={onWindowPrintEnabledChange}
+                />}
+
+                {windowPrintEnabled && (
+                  <>
+                    <View style={styles.rotationSpacer} />
+                    <SettingsRadioGroup
+                      label={t('general.printing.paperSize')}
+                      options={[
+                        { value: 'A4', label: 'A4 (210 × 297 mm)' },
+                        { value: 'A5', label: 'A5 (148 × 210 mm)' },
+                        { value: 'A3', label: 'A3 (297 × 420 mm)' },
+                        { value: 'LETTER', label: 'Letter (8.5 × 11 in)' },
+                        { value: 'LEGAL', label: 'Legal (8.5 × 14 in)' },
+                      ]}
+                      value={printPaperSize}
+                      onValueChange={onPrintPaperSizeChange}
+                    />
+                  </>
+                )}
+
+                {windowPrintEnabled && (
+                  <SettingsInfoBox variant="info">
+                    <Text style={styles.infoText}>
+                      {t('general.printing.info')}
+                    </Text>
+                  </SettingsInfoBox>
+                )}
+
               </>
-            )}
-
-            {windowPrintEnabled && (
-              <SettingsInfoBox variant="info">
-                <Text style={styles.infoText}>
-                  {t('general.printing.info')}
-                </Text>
-              </SettingsInfoBox>
-            )}
-
-            </>
             )}
 
             {/* Silent Printing (USB ESC/POS, no dialog) */}
@@ -1171,56 +916,351 @@ const GeneralTab: React.FC<GeneralTabProps> = ({
             />
           </SettingsSection>
         )}
-      </>}
+      </>)}
+
+      {/* ===== MEDIA PLAYER SETTINGS ===== */}
+      {displayMode === 'media_player' && (
+        <>
+          {/* Media Items / Playlist */}
+          {MEDIA_PLAYLIST_CARD_HAS_SUBITEMS &&
+            <SettingsSection title={t('general.mediaPlaylist.title')} icon="play-circle-outline">
+              <SignageManagedNotice />
+              {/* Hide the info box if either URL or filepicker is disabled since info references "from device or URL" */}
+              {VISIBILITY.showMediaPlaylistFilePicker && VISIBILITY.showMediaPlaylistUrlEntry && 
+              <SettingsInfoBox variant="info">
+                <Text style={styles.infoText}>
+                  {t('general.mediaPlaylist.info')}
+                </Text>
+              </SettingsInfoBox>}
+
+              {/* Pick from device buttons: a TV usually has no file picker */}
+              {VISIBILITY.showMediaPlaylistFilePicker && <>
+                {filePickerAvailable === false ? (
+                  <SettingsInfoBox variant="warning">
+                    <Text style={styles.infoText}>{t('general.mediaPlaylist.noFilePicker')}</Text>
+                  </SettingsInfoBox>
+                ) : (
+                  <View style={styles.pickButtonsRow}>
+                    <TouchableOpacity
+                      style={[styles.pickButton, pickingMedia && styles.pickButtonDisabled]}
+                      onPress={() => !pickingMedia && onPickMediaFromDevice('any')}
+                      disabled={pickingMedia}
+                    >
+                      <View style={styles.pickButtonRow}>
+                        <Icon name="folder-open-outline" size={18} color={Colors.textOnPrimary} style={styles.pickButtonIcon} />
+                        <Text style={styles.pickButtonText}>
+                          {pickingMedia ? t('general.mediaPlaylist.picking') : t('general.mediaPlaylist.pickFromDevice')}
+                        </Text>
+                      </View>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      style={[styles.pickButtonSmall, { backgroundColor: Colors.info }, pickingMedia && styles.pickButtonDisabled]}
+                      onPress={() => !pickingMedia && onPickMediaFromDevice('video')}
+                      disabled={pickingMedia}
+                    >
+                      <Icon name="video-outline" size={20} color={Colors.textOnPrimary} />
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      style={[styles.pickButtonSmall, { backgroundColor: Colors.secondary }, pickingMedia && styles.pickButtonDisabled]}
+                      onPress={() => !pickingMedia && onPickMediaFromDevice('image')}
+                      disabled={pickingMedia}
+                    >
+                      <Icon name="image-outline" size={20} color={Colors.textOnPrimary} />
+                    </TouchableOpacity>
+                  </View>
+                )}
+              </>}
+
+              {VISIBILITY.showMediaPlaylistUrlEntry && <>
+                {mediaPlayerItems.map((item, index) => (
+                  <View key={item.id} style={styles.mediaItemCard}>
+                    <View style={styles.mediaItemHeader}>
+                      <Text style={styles.mediaItemIndex}>{index + 1}</Text>
+                      <View style={[
+                        styles.mediaItemTypeBadge,
+                        { backgroundColor: item.type === 'video' ? Colors.info : Colors.secondary }
+                      ]}>
+                        <Text style={styles.mediaItemTypeText}>
+                          {item.type === 'video' ? t('general.mediaPlaylist.video') : t('general.mediaPlaylist.image')}
+                        </Text>
+                      </View>
+                      {item.isLocal && (
+                        <View style={styles.localBadge}>
+                          <Text style={styles.localBadgeText}>{t('general.mediaPlaylist.local')}</Text>
+                        </View>
+                      )}
+                      <TouchableOpacity
+                        style={styles.mediaItemDeleteBtn}
+                        onPress={() => {
+                          // The copied file is deleted on Save (SettingsScreenNew), not here: leaving
+                          // without saving used to keep a playlist pointing at a file already gone.
+                          const updated = mediaPlayerItems.filter(i => i.id !== item.id);
+                          onMediaPlayerItemsChange(updated);
+                        }}
+                      >
+                        <Icon name="close" size={18} color={Colors.error} />
+                      </TouchableOpacity>
+                    </View>
+
+                    {item.isLocal ? (
+                      <View style={styles.localFileInfo}>
+                        <Text style={styles.localFileName} numberOfLines={1}>
+                          {getMediaDisplayName(item)}
+                        </Text>
+                        <Text style={styles.localFilePath} numberOfLines={1}>
+                          {item.url}
+                        </Text>
+                      </View>
+                    ) : (
+                      <SettingsInput
+                        label={t('general.mediaPlaylist.urlLabel')}
+                        value={item.url}
+                        onChangeText={(text) => {
+                          const updated = mediaPlayerItems.map(i =>
+                            i.id === item.id ? { ...i, url: text, type: detectMediaType(text) } : i
+                          );
+                          onMediaPlayerItemsChange(updated);
+                        }}
+                        placeholder={t('general.mediaPlaylist.urlPlaceholder')}
+                        keyboardType="url"
+                      />
+                    )}
+
+                    {item.type === 'image' && (
+                      <SettingsInput
+                        label={t('general.mediaPlaylist.durationLabel')}
+                        value={item.duration ? String(item.duration) : ''}
+                        onChangeText={(text) => {
+                          const dur = parseInt(text, 10);
+                          const updated = mediaPlayerItems.map(i =>
+                            i.id === item.id ? { ...i, duration: isNaN(dur) ? undefined : dur } : i
+                          );
+                          onMediaPlayerItemsChange(updated);
+                        }}
+                        placeholder={mediaPlayerImageDuration || '10'}
+                        keyboardType="numeric"
+                        hint={t('general.mediaPlaylist.durationHint')}
+                      />
+                    )}
+                  </View>
+                ))}
+
+                <SettingsButton
+                  title={t('general.mediaPlaylist.addUrlEntry')}
+                  icon="plus-circle"
+                  variant="success"
+                  onPress={() => {
+                    const newItem: MediaItem = {
+                      id: generateMediaItemId(),
+                      url: '',
+                      type: 'video',
+                      isLocal: false,
+                    };
+                    onMediaPlayerItemsChange([...mediaPlayerItems, newItem]);
+                  }}
+                />
+
+                {mediaPlayerItems.length > 1 && (
+                  <SettingsButton
+                    title={t('general.mediaPlaylist.removeAll')}
+                    icon="delete-outline"
+                    variant="danger"
+                    onPress={() => {
+                      // #269: one confirmation instead of one tap per item.
+                      Alert.alert(
+                        t('general.mediaPlaylist.removeAllTitle'),
+                        t('general.mediaPlaylist.removeAllMessage'),
+                        [
+                          { text: t('general.mediaPlaylist.removeAllCancel'), style: 'cancel' },
+                          {
+                            text: t('general.mediaPlaylist.removeAllConfirm'),
+                            style: 'destructive',
+                            onPress: () => onMediaPlayerItemsChange([]),
+                          },
+                        ],
+                      );
+                    }}
+                  />
+                )}
+
+                {mediaPlayerItems.length === 0 && (
+                  <SettingsInfoBox variant="warning">
+                    <Text style={styles.infoText}>
+                      {t('general.mediaPlaylist.emptyWarning')}
+                    </Text>
+                  </SettingsInfoBox>
+                )}
+              </>}
+            </SettingsSection>}
+
+          {/* Playback Settings */}
+          {MEDIA_PLAYBACK_CARD_HAS_SUBITEMS && <SettingsSection title={t('general.playback.title')} icon="play">
+              {VISIBILITY.showMediaPlaybackAutoToggle && <SettingsSwitch
+                label={t('general.playback.autoPlay')}
+                value={mediaPlayerAutoPlay}
+                onValueChange={onMediaPlayerAutoPlayChange}
+                hint={t('general.playback.autoPlayHint')}
+              />}
+
+              {VISIBILITY.showMediaPlaybackLoopToggle && <SettingsSwitch
+                label={t('general.playback.loop')}
+                value={mediaPlayerLoop}
+                onValueChange={onMediaPlayerLoopChange}
+                hint={t('general.playback.loopHint')}
+              />}
+
+              {VISIBILITY.showMediaPlaybackShuffleToggle && <SettingsSwitch
+                label={t('general.playback.shuffle')}
+                value={mediaPlayerShuffle}
+                onValueChange={onMediaPlayerShuffleChange}
+                hint={t('general.playback.shuffleHint')}
+              />}
+
+              {VISIBILITY.showMediaPlaybackMuteVideoToggle && <SettingsSwitch
+                label={t('general.playback.mute')}
+                value={mediaPlayerMute}
+                onValueChange={onMediaPlayerMuteChange}
+                hint={t('general.playback.muteHint')}
+              />}
+
+              {VISIBILITY.showMediaPlayerOfflineCacheToggle &&  <>
+                  <SettingsSwitch
+                    label={t('general.playback.cache')}
+                    value={mediaPlayerCache}
+                    onValueChange={onMediaPlayerCacheChange}
+                    hint={t('general.playback.cacheHint')}
+                  />
+                  {mediaPlayerCache && <MediaCacheStatus />}
+                </>}
+
+              {VISIBILITY.showMediaPlayerUnattendedPlaybackToggle && <SettingsSwitch
+                label={t('general.playback.unattended')}
+                value={mediaPlayerUnattended}
+                onValueChange={onMediaPlayerUnattendedChange}
+                hint={t('general.playback.unattendedHint')}
+              />}
+
+              {VISIBILITY.showMediaPlayerDefaultDurationFieldToggle &&  <>
+                <View style={styles.rotationSpacer} />
+                <SettingsInput
+                  label={t('general.playback.defaultDuration')}
+                  value={mediaPlayerImageDuration}
+                  onChangeText={onMediaPlayerImageDurationChange}
+                  placeholder="10"
+                  keyboardType="numeric"
+                  hint={t('general.playback.defaultDurationHint')}
+                /> 
+              </>}
+            </SettingsSection>
+          }
+
+          {/* Display Settings */}
+          {VISIBILITY.showMediaPlaybackDisplayCard && <SettingsSection title={t('general.displayOptions.title')} icon="monitor">
+            {VISIBILITY && <SettingsSwitch
+              label={t('general.displayOptions.showControls')}
+              value={mediaPlayerShowControls}
+              onValueChange={onMediaPlayerShowControlsChange}
+              hint={t('general.displayOptions.showControlsHint')}
+            />}
+
+            {VISIBILITY.showMediaPlaybackFitSelect && <>
+              <View style={styles.rotationSpacer} />
+              <SettingsRadioGroup
+                label={t('general.displayOptions.fitMode')}
+                options={[
+                  { value: 'contain', label: t('general.displayOptions.fitContain') },
+                  { value: 'cover', label: t('general.displayOptions.fitCover') },
+                  { value: 'fill', label: t('general.displayOptions.fitFill') },
+                ]}
+                value={mediaPlayerFitMode}
+                onValueChange={(v) => onMediaPlayerFitModeChange(v as MediaFitMode)}
+              />
+            </>}
+
+            {VISIBILITY.showMediaPlaybackBackgroundColorField && <>
+              <View style={styles.rotationSpacer} />
+              <SettingsInput
+                label={t('general.displayOptions.bgColor')}
+                value={mediaPlayerBgColor}
+                onChangeText={onMediaPlayerBgColorChange}
+                placeholder="#000000"
+                hint={t('general.displayOptions.bgColorHint')}
+              />
+            </>}
+
+            {VISIBILITY.showMediaPlaybackCrossfadeToggle && <>
+              <View style={styles.rotationSpacer} />
+              <SettingsSwitch
+                label={t('general.displayOptions.crossfade')}
+                value={mediaPlayerTransition}
+                onValueChange={onMediaPlayerTransitionChange}
+                hint={t('general.displayOptions.crossfadeHint')}
+              />
+            </>}
+
+            {VISIBILITY.showMediaPlaybackCrossfadeTimeField && mediaPlayerTransition && (
+              <SettingsInput
+                label={t('general.displayOptions.transitionDuration')}
+                value={mediaPlayerTransitionDuration}
+                onChangeText={onMediaPlayerTransitionDurationChange}
+                placeholder="500"
+                keyboardType="numeric"
+                hint={t('general.displayOptions.transitionDurationHint')}
+              />
+            )}
+          </SettingsSection>}
+        </>
+      )}
 
       {/* TODO: Visibility Options */}
       {/* External App Sub-Mode Selection */}
       {displayMode === 'external_app' && (
         <>
-          <SettingsSection title={t('general.appMode.title')} icon="apps">
-            <SettingsModeSelector
-              options={[
-                { value: 'single', label: t('general.appMode.single'), icon: 'cellphone' },
-                { value: 'multi', label: t('general.appMode.multi'), icon: 'view-grid', badge: 'BETA', badgeColor: Colors.warning },
-              ]}
-              value={externalAppMode}
-              onValueChange={(value) => onExternalAppModeChange(value as 'single' | 'multi')}
-              hint={externalAppMode === 'single'
-                ? t('general.appMode.singleHint')
-                : t('general.appMode.multiHint')}
-            />
-          </SettingsSection>
+          {VISIBILITY.showExternalAppModeSelectCard && 
+            <SettingsSection title={t('general.appMode.title')} icon="apps">
+              <SettingsModeSelector
+                options={[
+                  { value: 'single', label: t('general.appMode.single'), icon: 'cellphone' },
+                  { value: 'multi', label: t('general.appMode.multi'), icon: 'view-grid', badge: 'BETA', badgeColor: Colors.warning },
+                ]}
+                value={externalAppMode}
+                onValueChange={(value) => onExternalAppModeChange(value as 'single' | 'multi')}
+                hint={externalAppMode === 'single'
+                  ? t('general.appMode.singleHint')
+                  : t('general.appMode.multiHint')}
+              />
+            </SettingsSection>}
 
           {/* Single App: classic package name + picker */}
-          {externalAppMode === 'single' && (
+          {externalAppMode === 'single' && VISIBILITY.showApplicationSelectCard && (
             <SettingsSection title={t('general.application.title')} icon="cellphone-link">
-              <SettingsInput
+              {VISIBILITY.showApplicationSelectCard && <SettingsInput
                 label={t('general.application.packageName')}
                 value={externalAppPackage}
                 onChangeText={onExternalAppPackageChange}
                 placeholder={t('general.application.packageNamePlaceholder')}
                 hint={t('general.application.packageNameHint')}
-              />
+              />}
 
-              <SettingsButton
+              {VISIBILITY.showApplicationSelectButton && <SettingsButton
                 title={loadingApps ? t('general.application.loading') : t('general.application.choose')}
                 icon="format-list-bulleted"
                 variant="success"
                 onPress={onPickApp}
                 disabled={loadingApps}
                 loading={loadingApps}
-              />
+              />}
             </SettingsSection>
           )}
 
           {/* Multi App: managed apps grid */}
-          {externalAppMode === 'multi' && (
+          {externalAppMode === 'multi' && VISIBILITY.showApplicationSelectCard && (
             <SettingsSection title={t('general.applications.title')} icon="view-grid">
-              <SettingsInfoBox variant="info">
+              {VISIBILITY.showAdditionalAppInfo && <SettingsInfoBox variant="info">
                 <Text style={styles.infoText}>
                   {t('general.applications.info')}
                 </Text>
-              </SettingsInfoBox>
+              </SettingsInfoBox>}
               <ManagedAppsSection
                 managedApps={managedApps}
                 onManagedAppsChange={onManagedAppsChange}
@@ -1229,18 +1269,18 @@ const GeneralTab: React.FC<GeneralTabProps> = ({
             </SettingsSection>
           )}
 
-          {externalAppMode === 'multi' && (
+          {externalAppMode === 'multi' && VISIBILITY.showMultiAppAppearanceCard && (
             <MultiAppAppearanceSection appearance={multiAppAppearance} onChange={onMultiAppAppearanceChange} />
           )}
 
           {/* Managed Apps for Single App mode (optional, for background/accessibility features) */}
-          {externalAppMode === 'single' && (
+          {externalAppMode === 'single' && VISIBILITY.showAdditionalApplicationSelectCard && (
             <SettingsSection title={t('general.additionalApps.title')} icon="apps">
-              <SettingsInfoBox variant="info">
+              {VISIBILITY.showAdditionalAppInfo && <SettingsInfoBox variant="info">
                 <Text style={styles.infoText}>
                   {t('general.additionalApps.info')}
                 </Text>
-              </SettingsInfoBox>
+              </SettingsInfoBox>}
               <ManagedAppsSection
                 managedApps={managedApps}
                 onManagedAppsChange={onManagedAppsChange}

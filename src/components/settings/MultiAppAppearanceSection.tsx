@@ -18,6 +18,7 @@ import {
   normalizeMultiAppAppearance,
 } from '../../types/multiAppAppearance';
 import { Colors } from '../../theme';
+import { GENERAL_TAB_VISIBILITY_CONFIG as VISIBILITY } from '../../config/visibility';
 
 interface Props {
   appearance: MultiAppAppearance;
@@ -63,46 +64,48 @@ const MultiAppAppearanceSection: React.FC<Props> = ({
 
   return (
     <SettingsSection title={t('general.appearance.title')} icon="palette">
-      <Text style={styles.label}>{t('general.appearance.background')}</Text>
-      <View style={styles.swatches}>
-        {PALETTE.map(color => (
-          <TouchableOpacity
-            key={color}
-            accessibilityRole="button"
-            accessibilityLabel={color}
-            accessibilityState={{
-              selected:
-                appearance.backgroundColor.trim().toLowerCase() ===
-                color.toLowerCase(),
-            }}
-            style={[styles.swatch, { backgroundColor: color }]}
-            onPress={() => update({ backgroundColor: color })}
-          >
-            {appearance.backgroundColor.trim().toLowerCase() ===
-              color.toLowerCase() && (
-              <Text style={{ color: getMultiAppForeground(color) }}>✓</Text>
-            )}
-          </TouchableOpacity>
-        ))}
-      </View>
-      <SettingsInput
-        label={t('general.appearance.customColor')}
-        value={appearance.backgroundColor}
-        onChangeText={backgroundColor => update({ backgroundColor })}
-        placeholder="#2b7fff"
-        error={
-          !isHexColor(appearance.backgroundColor)
-            ? t('general.appearance.invalidColor')
-            : undefined
-        }
-        hint={t('general.appearance.colorHint')}
-      />
-      <SettingsSwitch
+      {VISIBILITY.showMultiAppColorPicker && VISIBILITY.showMultiAppCustomColor && <>
+          <Text style={styles.label}>{t('general.appearance.background')}</Text>
+          {VISIBILITY.showMultiAppColorPicker && <View style={styles.swatches}>
+            {PALETTE.map(color => (
+              <TouchableOpacity
+                key={color}
+                accessibilityRole="button"
+                accessibilityLabel={color}
+                accessibilityState={{
+                  selected:
+                    appearance.backgroundColor.trim().toLowerCase() ===
+                    color.toLowerCase(),
+                }}
+                style={[styles.swatch, { backgroundColor: color }]}
+                onPress={() => update({ backgroundColor: color })}
+              >
+                {appearance.backgroundColor.trim().toLowerCase() ===
+                  color.toLowerCase() && (
+                  <Text style={{ color: getMultiAppForeground(color) }}>✓</Text>
+                )}
+              </TouchableOpacity>
+            ))}
+          </View>}
+          {VISIBILITY.showMultiAppCustomColor && <SettingsInput
+              label={t('general.appearance.customColor')}
+              value={appearance.backgroundColor}
+              onChangeText={backgroundColor => update({ backgroundColor })}
+              placeholder="#2b7fff"
+              error={
+                !isHexColor(appearance.backgroundColor)
+                  ? t('general.appearance.invalidColor')
+                  : undefined
+              }
+              hint={t('general.appearance.colorHint')}
+            />}
+        </>}
+      {VISIBILITY.showMultiAppHeadingToggle && <SettingsSwitch
         label={t('general.appearance.showTitle')}
         value={appearance.showTitle}
         onValueChange={showTitle => update({ showTitle })}
-      />
-      {appearance.showTitle && (
+      />}
+      {appearance.showTitle && VISIBILITY.showMultiAppHeadingInput && (
         <SettingsInput
           label={t('general.appearance.heading')}
           value={appearance.title}
@@ -110,11 +113,11 @@ const MultiAppAppearanceSection: React.FC<Props> = ({
           maxLength={100}
         />
       )}
-      <SettingsSwitch
+      {VISIBILITY.showMultiAppHeadingLogoSelect && <SettingsSwitch
         label={t('general.appearance.showLogo')}
         value={appearance.showLogo}
         onValueChange={showLogo => update({ showLogo })}
-      />
+      />}
       {appearance.showLogo && (
         <>
           <SettingsButton
@@ -135,27 +138,29 @@ const MultiAppAppearanceSection: React.FC<Props> = ({
           <Text style={styles.hint}>{t('general.appearance.logoHint')}</Text>
         </>
       )}
-      <Text style={styles.label}>{t('general.appearance.preview')}</Text>
-      <View
-        style={[styles.preview, { backgroundColor: preview.backgroundColor }]}
-      >
-        <MultiAppHeader appearance={preview} />
-        <Text
-          style={[
-            styles.previewLabel,
-            { color: getMultiAppForeground(preview.backgroundColor) },
-          ]}
+      { VISIBILITY.showMultiAppHeadingPreview && <>
+        <Text style={styles.label}>{t('general.appearance.preview')}</Text>
+        <View
+          style={[styles.preview, { backgroundColor: preview.backgroundColor }]}
         >
-          {t('general.appearance.sampleApp')}
-        </Text>
-      </View>
-      <SettingsButton
+          <MultiAppHeader appearance={preview} />
+          <Text
+            style={[
+              styles.previewLabel,
+              { color: getMultiAppForeground(preview.backgroundColor) },
+            ]}
+          >
+            {t('general.appearance.sampleApp')}
+          </Text>
+        </View>
+      </>}
+      {VISIBILITY.showMultiAppAppearanceResetButton && <SettingsButton
         title={t('general.appearance.reset')}
         icon="restore"
         variant="outline"
         disabled={pickingLogo}
         onPress={() => onChange({ ...DEFAULT_MULTI_APP_APPEARANCE })}
-      />
+      />}
     </SettingsSection>
   );
 };

@@ -22,12 +22,29 @@ import type { MediaItem } from '../../../types/mediaPlayer';
 import { getMediaDisplayName } from '../../../types/mediaPlayer';
 import { MAX_SCREENSAVER_FADE_SECONDS } from '../../../utils/storage';
 import { useTranslation } from 'react-i18next';
-import { 
-  DISPLAY_TAB_VISIBILITY_CONFIG as VISIBILITY, 
-  DISPLAY_TAB_STATUS_BAR_HAS_CUSTOMIZATION_MENU, 
-  DISPLAY_TAB_STATUS_BAR_CARD_HAS_SUBITEMS,
-  DISPLAY_TAB_STATUS_BAR_HAS_EXTERNAL_APP_OPTIONS
-} from '../../../config/visibility';
+import { DISPLAY_TAB_VISIBILITY_CONFIG as VISIBILITY } from '../../../config/visibility';
+
+const STATUS_BAR_HAS_EXTERNAL_APP_OPTIONS: boolean = (
+  VISIBILITY.showStatusBarExternalAppOptions && (
+    VISIBILITY.showStatusBarExternalAppOverlayToggle ||
+    VISIBILITY.showStatusBarExternalAppReturnToggle)
+);
+const STATUS_BAR_HAS_CUSTOMIZATION_MENU: boolean = (
+  VISIBILITY.showStatusBarCustomizationMenu && (
+    VISIBILITY.showStatusBarBatteryToggle ||
+    VISIBILITY.showStatusBarWiFiToggle ||
+    VISIBILITY.showStatusBarBluetoothToggle ||
+    VISIBILITY.showStatusBarVolumeToggle ||
+    VISIBILITY.showStatusBarTimeToggle)
+);
+const STATUS_BAR_CARD_HAS_SUBITEMS: boolean = (
+  VISIBILITY.showStatusBarCard && (
+    VISIBILITY.showStatusBarLayoutInfo ||
+    VISIBILITY.showStatusBarThemeSelect ||
+    STATUS_BAR_HAS_EXTERNAL_APP_OPTIONS ||
+    STATUS_BAR_HAS_CUSTOMIZATION_MENU)
+);
+
 
 interface DisplayTabProps {
   displayMode: 'webview' | 'external_app' | 'media_player';
@@ -889,7 +906,7 @@ const DisplayTab: React.FC<DisplayTabProps> = ({
           onValueChange={onStatusBarEnabledChange}
         />
 
-        {statusBarEnabled && DISPLAY_TAB_STATUS_BAR_CARD_HAS_SUBITEMS && (
+        {statusBarEnabled && STATUS_BAR_CARD_HAS_SUBITEMS && (
           <View style={styles.subSection}>
             {VISIBILITY.showStatusBarLayoutInfo && <SettingsInfoBox variant="info">
               <Text style={styles.infoText}>
@@ -919,7 +936,7 @@ const DisplayTab: React.FC<DisplayTabProps> = ({
             />}
 
             {/* Customize Status Bar Items */}
-            {DISPLAY_TAB_STATUS_BAR_HAS_CUSTOMIZATION_MENU && <>
+            {STATUS_BAR_HAS_CUSTOMIZATION_MENU && <>
               <Text style={styles.subSectionTitle}>{t('display.statusBar.customizeItems')}</Text>
 
               <View style={styles.itemsGrid}>
@@ -961,7 +978,7 @@ const DisplayTab: React.FC<DisplayTabProps> = ({
             </>}
 
             {/* External App specific options */}
-            {displayMode === 'external_app' && DISPLAY_TAB_STATUS_BAR_HAS_EXTERNAL_APP_OPTIONS && (
+            {displayMode === 'external_app' && STATUS_BAR_HAS_EXTERNAL_APP_OPTIONS && (
               <View style={styles.externalAppOptions}>
                 <Text style={styles.subSectionTitle}>{t('display.statusBar.externalAppOptions')}</Text>
 

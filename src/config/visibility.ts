@@ -1,6 +1,8 @@
 // For hiding components/cards in settings menus
 // NOTE: not for use in states; these are constants that will permanently hide settings menu options
 
+// TODO: figure out device owner exclusive options for all tabs
+
 export const TABS_VISIBILITY_CONFIG = {
   showGeneralTab: true,
   showDashboardTab: true, // true, //
@@ -17,8 +19,6 @@ export const WELCOME_SCREEN_VISIBILITY_CONFIG = {
   showTapHint: true,
 }
 
-// TODO: figure out device owner exclusive options for all tabs
-
 // TODO: Media, external app exclusive options
 export const GENERAL_TAB_VISIBILITY_CONFIG = {
   /** Common Settings */
@@ -28,6 +28,7 @@ export const GENERAL_TAB_VISIBILITY_CONFIG = {
   // showPasswordCard: boolean; // Should never hide entire card
   showPasswordModeToggle: true,
   showPasswordMaxAttemptsField: true,
+  
   /** WebView Only */
   /*** URL Input */
   showUrlInputCard: true, // disable e.g. if pre-loading local HTML
@@ -79,14 +80,53 @@ export const GENERAL_TAB_VISIBILITY_CONFIG = {
   showWebViewSessionResetToggle: true,
   /*** Background Apps */
   showBackgroundAppsCard: true,
-  /** TODO: Media Player Only */
   
-  /** TODO: External App Only */
+  /** Media Player Only */
+  /*** Media Playlist */
+  showMediaPlaylistCard: true,
+  showMediaPlaylistFilePicker: true,
+  showMediaPlaylistUrlEntry: true,
+  /*** Media Playback */
+  showMediaPlaybackCard: true,
+  showMediaPlaybackAutoToggle: true,
+  showMediaPlaybackLoopToggle: true,
+  showMediaPlaybackShuffleToggle: true,
+  showMediaPlaybackMuteVideoToggle: true,
+  showMediaPlayerOfflineCacheToggle: true,
+  showMediaPlayerUnattendedPlaybackToggle: true,
+  showMediaPlayerDefaultDurationFieldToggle: true,
+  /** Media Playback Display */
+  showMediaPlaybackDisplayCard: true,
+  showMediaPlaybackControlsToggle: true,
+  showMediaPlaybackFitSelect: true,
+  showMediaPlaybackBackgroundColorField: true,
+  showMediaPlaybackCrossfadeToggle: true,
+  showMediaPlaybackCrossfadeTimeField:true, 
 
+  /** External App Only */
+  /*** App Mode Single/Multi */
+  showExternalAppModeSelectCard: true,
+  /*** Selected App(s) */
+  showApplicationSelectCard: true,
+  showApplicationSelectField: true,
+  showApplicationSelectButton: true,
+  /*** Additional Apps */
+  showAdditionalAppInfo: true, // "Additional Managed" if Single, "Applications" if Multi
+  showAdditionalApplicationSelectCard: true,
+  showAdditionalApplicationSelectButton: true,
+  /*** Multi App Color */
+  showMultiAppAppearanceCard: true,
+  showMultiAppColorPicker: true,
+  showMultiAppCustomColor: true,
+  showMultiAppHeadingToggle: true,
+  showMultiAppHeadingInput: true,
+  showMultiAppHeadingLogoSelect: true,
+  showMultiAppHeadingPreview: true,
+  showMultiAppAppearanceResetButton: true,
 }
 
 // TODO: Dashboard tab config
-// TODO: Hide tab if not enabled?
+// TODO: Dynamically hide tab if dashboard mode is not enabled?
 export const DASHBOARD_TAB_VISIBILITY_CONFIG = {}
 
 // TODO: Proximity detect (need capable device)
@@ -155,31 +195,12 @@ export const DISPLAY_TAB_VISIBILITY_CONFIG = {
   /** Keyboard Mode */
   showKeyboardModeCard: true,
 };
-export const DISPLAY_TAB_STATUS_BAR_HAS_EXTERNAL_APP_OPTIONS: boolean = (
-  DISPLAY_TAB_VISIBILITY_CONFIG.showStatusBarExternalAppOptions && 
-  (DISPLAY_TAB_VISIBILITY_CONFIG.showStatusBarExternalAppOverlayToggle ||
-  DISPLAY_TAB_VISIBILITY_CONFIG.showStatusBarExternalAppReturnToggle)
-)
-export const DISPLAY_TAB_STATUS_BAR_HAS_CUSTOMIZATION_MENU: boolean = (
-  DISPLAY_TAB_VISIBILITY_CONFIG.showStatusBarCustomizationMenu &&
-  (DISPLAY_TAB_VISIBILITY_CONFIG.showStatusBarBatteryToggle ||
-  DISPLAY_TAB_VISIBILITY_CONFIG.showStatusBarWiFiToggle ||
-  DISPLAY_TAB_VISIBILITY_CONFIG.showStatusBarBluetoothToggle ||
-  DISPLAY_TAB_VISIBILITY_CONFIG.showStatusBarVolumeToggle ||
-  DISPLAY_TAB_VISIBILITY_CONFIG.showStatusBarTimeToggle)
-);
-export const DISPLAY_TAB_STATUS_BAR_CARD_HAS_SUBITEMS: boolean = (
-  DISPLAY_TAB_VISIBILITY_CONFIG.showStatusBarLayoutInfo || 
-  DISPLAY_TAB_VISIBILITY_CONFIG.showStatusBarThemeSelect ||
-  DISPLAY_TAB_STATUS_BAR_HAS_CUSTOMIZATION_MENU ||
-  DISPLAY_TAB_STATUS_BAR_HAS_EXTERNAL_APP_OPTIONS
-);
 
 export const SECURITY_TAB_VISIBILITY_CONFIG = {};
 
 // TODO: ApiSettingsSection.tsx & MqttSettingsSection.tsx
 export const ADVANCED_TAB_VISIBILITY_CONFIG = {
-/*** Cloud Management */
+  /*** Cloud Management */
   showCloudManagementCard: true,
   showCloudQrScanButton: true,
   showCloudZeroTouchHelp: true,
@@ -189,7 +210,7 @@ export const ADVANCED_TAB_VISIBILITY_CONFIG = {
   /*** Trusted Certs */
   showTrustedCertsCard: true,
   /*** REST API */
-  showRestApiCard:true,
+  showRestApiCard: true,
   showRestPortField: true,
   showRestApiKeyField: true,
   showRestAllowRemoteControlToggle: true,
@@ -237,39 +258,6 @@ export const ADVANCED_TAB_VISIBILITY_CONFIG = {
 };
 
 /*
-## General tab ##
-  ### Media ###
-    Card: playlist
-      Upload: pick from device
-      Button: add URL
-    Card: playback
-      Switch: auto
-      Switch: loop
-      Switch: shuffle
-      Switch: mute videos
-      Switch: play from device (offline)
-      Switch: unattended playback
-      Field: default image duration
-    Card: display
-      OptionList: contain/cover/fill
-      Field: background color
-      Switch: crossfade transition
-        Field: duration
-  ### App ###
-    Card: display mode select
-    #### Single ####
-      Card: application (no options to hide)
-      Card: additional apps (no options to hide)
-    #### Multi ####
-      Card: applications (no options to hide)
-      Card: multi-app appearance
-        OptionList: background colors
-        Field: custom color
-        Switch: show heading
-          Field: heading text
-        Switch: show logo
-          Upload: logo select
-
 ## Security ##
   Card: lock mode (no options to hide)
   Card: auto launch
