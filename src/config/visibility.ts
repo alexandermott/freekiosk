@@ -20,7 +20,7 @@ export const TABS_VISIBILITY_CONFIG = {
 
 export const WELCOME_SCREEN_VISIBILITY_CONFIG = {
   /* Navigation */
-  showWelcomeScreen: false,
+  showWelcomeScreen: true,
   showFeatures: true, // Showing features can cause low-DPI screens to require scrolling
   showCloudPromo: true,
   showTapHint: true,

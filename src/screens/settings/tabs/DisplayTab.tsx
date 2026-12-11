@@ -497,119 +497,120 @@ const DisplayTab: React.FC<DisplayTabProps> = ({
               {/* Screensaver Style (dim / url / video) */}
               {/* URL/Video styles have additional options that we do not want to hide, so only hide
               entire section if hiding style select and mode is not dim */}
-              {(VISIBILITY.showScreensaverStyleSelect || screensaverType !== 'dim') && <View style={styles.subSection}>
-                  {VISIBILITY.showScreensaverStyleSelect && <>
-                  <Text style={styles.subSectionTitle}>{t('display.screensaver.styleTitle')}</Text>
-                  <SettingsRadioGroup
-                    options={[
-                      { label: t('display.screensaver.styleDim'), value: 'dim', hint: t('display.screensaver.styleDimHint') },
-                      { label: t('display.screensaver.styleUrl'), value: 'url', hint: t('display.screensaver.styleUrlHint') },
-                      { label: t('display.screensaver.styleVideo'), value: 'video', hint: t('display.screensaver.styleVideoHint') },
-                    ]}
-                    value={screensaverType}
-                    onValueChange={(v) => onScreensaverTypeChange(v as 'dim' | 'url' | 'video')}
-                  />
-                </>}
-
-                {/* #266: opt-in, External App + Dim only. Off keeps today's behaviour. */}
-                {displayMode === 'external_app' && screensaverType === 'dim' && (
-                  <SettingsSwitch
-                    label={t('display.screensaver.keepExternalApp')}
-                    hint={t('display.screensaver.keepExternalAppHint')}
-                    value={screensaverKeepExternalApp}
-                    onValueChange={onScreensaverKeepExternalAppChange}
-                  />
-                )}
-
-                {screensaverType === 'url' && (
-                  <>
-                    <SettingsInput
-                      label={t('display.screensaver.urlLabel')}
-                      value={screensaverUrl}
-                      onChangeText={onScreensaverUrlChange}
-                      placeholder="https://example.com/clock"
-                      keyboardType="url"
-                      autoCapitalize="none"
-                      hint={t('display.screensaver.urlHint')}
+              {(VISIBILITY.showScreensaverStyleSelect || screensaverType !== 'dim') && 
+                <View style={styles.subSection}>
+                    {VISIBILITY.showScreensaverStyleSelect && <>
+                    <Text style={styles.subSectionTitle}>{t('display.screensaver.styleTitle')}</Text>
+                    <SettingsRadioGroup
+                      options={[
+                        { label: t('display.screensaver.styleDim'), value: 'dim', hint: t('display.screensaver.styleDimHint') },
+                        { label: t('display.screensaver.styleUrl'), value: 'url', hint: t('display.screensaver.styleUrlHint') },
+                        { label: t('display.screensaver.styleVideo'), value: 'video', hint: t('display.screensaver.styleVideoHint') },
+                      ]}
+                      value={screensaverType}
+                      onValueChange={(v) => onScreensaverTypeChange(v as 'dim' | 'url' | 'video')}
                     />
-                    {screensaverUrl.trim().length > 0 && (() => {
-                      try { new URL(screensaverUrl.trim()); return null; } catch {
-                        return (
-                          <SettingsInfoBox variant="error">
-                            <Text style={styles.infoText}>
-                              {t('display.screensaver.invalidUrl')}
-                            </Text>
-                          </SettingsInfoBox>
-                        );
-                      }
-                    })()}
-                  </>
-                )}
+                  </>}
 
-                {screensaverType === 'video' && (
-                  <>
-                    <SettingsInfoBox variant="info">
-                      <Text style={styles.infoText}>
-                        {t('display.screensaver.pickInfo')}
-                      </Text>
-                    </SettingsInfoBox>
-                    <TouchableOpacity
-                      style={[styles.ssPickButton, pickingScreensaverMedia && styles.ssPickButtonDisabled]}
-                      onPress={() => !pickingScreensaverMedia && onPickScreensaverMedia('any')}
-                      disabled={pickingScreensaverMedia}
-                    >
-                      <Text style={styles.ssPickButtonText}>
-                        {pickingScreensaverMedia ? t('display.screensaver.picking') : t('display.screensaver.pickFromDevice')}
-                      </Text>
-                    </TouchableOpacity>
-
-                    {screensaverVideoItems.map((item, index) => (
-                      <View key={item.id} style={styles.ssMediaCard}>
-                        <Text style={styles.ssMediaIndex}>{index + 1}</Text>
-                        <Icon
-                          name={item.type === 'video' ? 'video-outline' : 'image-outline'}
-                          size={16}
-                          color={Colors.textSecondary}
-                          style={styles.ssMediaTypeIcon}
-                        />
-                        <Text style={styles.ssMediaName} numberOfLines={1}>
-                          {getMediaDisplayName(item)}
-                        </Text>
-                        <TouchableOpacity
-                          onPress={() => {
-                            onScreensaverVideoItemsChange(screensaverVideoItems.filter(i => i.id !== item.id));
-                          }}
-                        >
-                          <Icon name="close" size={18} color={Colors.error} style={styles.ssMediaDelete} />
-                        </TouchableOpacity>
-                      </View>
-                    ))}
-
+                  {/* #266: opt-in, External App + Dim only. Off keeps today's behaviour. */}
+                  {displayMode === 'external_app' && screensaverType === 'dim' && (
                     <SettingsSwitch
-                      label={t('display.screensaver.loopPlaylist')}
-                      hint={t('display.screensaver.loopPlaylistHint')}
-                      value={screensaverVideoLoop}
-                      onValueChange={onScreensaverVideoLoopChange}
+                      label={t('display.screensaver.keepExternalApp')}
+                      hint={t('display.screensaver.keepExternalAppHint')}
+                      value={screensaverKeepExternalApp}
+                      onValueChange={onScreensaverKeepExternalAppChange}
                     />
+                  )}
 
-                    {screensaverVideoItems.length === 0 && (
-                      <SettingsInfoBox variant="warning">
+                  {screensaverType === 'url' && (
+                    <>
+                      <SettingsInput
+                        label={t('display.screensaver.urlLabel')}
+                        value={screensaverUrl}
+                        onChangeText={onScreensaverUrlChange}
+                        placeholder="https://example.com/clock"
+                        keyboardType="url"
+                        autoCapitalize="none"
+                        hint={t('display.screensaver.urlHint')}
+                      />
+                      {screensaverUrl.trim().length > 0 && (() => {
+                        try { new URL(screensaverUrl.trim()); return null; } catch {
+                          return (
+                            <SettingsInfoBox variant="error">
+                              <Text style={styles.infoText}>
+                                {t('display.screensaver.invalidUrl')}
+                              </Text>
+                            </SettingsInfoBox>
+                          );
+                        }
+                      })()}
+                    </>
+                  )}
+
+                  {screensaverType === 'video' && (
+                    <>
+                      <SettingsInfoBox variant="info">
                         <Text style={styles.infoText}>
-                          {t('display.screensaver.noMediaWarning')}
+                          {t('display.screensaver.pickInfo')}
                         </Text>
                       </SettingsInfoBox>
-                    )}
-                  </>
-                )}
+                      <TouchableOpacity
+                        style={[styles.ssPickButton, pickingScreensaverMedia && styles.ssPickButtonDisabled]}
+                        onPress={() => !pickingScreensaverMedia && onPickScreensaverMedia('any')}
+                        disabled={pickingScreensaverMedia}
+                      >
+                        <Text style={styles.ssPickButtonText}>
+                          {pickingScreensaverMedia ? t('display.screensaver.picking') : t('display.screensaver.pickFromDevice')}
+                        </Text>
+                      </TouchableOpacity>
 
-                {(screensaverType === 'url' || screensaverType === 'video') && screensaverBrightness < 0.1 && brightnessManagementEnabled && (
-                  <SettingsInfoBox variant="warning">
-                    <Text style={styles.infoText}>
-                      {t('display.screensaver.lowBrightnessWarning')}
-                    </Text>
-                  </SettingsInfoBox>
-                )}
-              </View>}
+                      {screensaverVideoItems.map((item, index) => (
+                        <View key={item.id} style={styles.ssMediaCard}>
+                          <Text style={styles.ssMediaIndex}>{index + 1}</Text>
+                          <Icon
+                            name={item.type === 'video' ? 'video-outline' : 'image-outline'}
+                            size={16}
+                            color={Colors.textSecondary}
+                            style={styles.ssMediaTypeIcon}
+                          />
+                          <Text style={styles.ssMediaName} numberOfLines={1}>
+                            {getMediaDisplayName(item)}
+                          </Text>
+                          <TouchableOpacity
+                            onPress={() => {
+                              onScreensaverVideoItemsChange(screensaverVideoItems.filter(i => i.id !== item.id));
+                            }}
+                          >
+                            <Icon name="close" size={18} color={Colors.error} style={styles.ssMediaDelete} />
+                          </TouchableOpacity>
+                        </View>
+                      ))}
+
+                      <SettingsSwitch
+                        label={t('display.screensaver.loopPlaylist')}
+                        hint={t('display.screensaver.loopPlaylistHint')}
+                        value={screensaverVideoLoop}
+                        onValueChange={onScreensaverVideoLoopChange}
+                      />
+
+                      {screensaverVideoItems.length === 0 && (
+                        <SettingsInfoBox variant="warning">
+                          <Text style={styles.infoText}>
+                            {t('display.screensaver.noMediaWarning')}
+                          </Text>
+                        </SettingsInfoBox>
+                      )}
+                    </>
+                  )}
+
+                  {(screensaverType === 'url' || screensaverType === 'video') && screensaverBrightness < 0.1 && brightnessManagementEnabled && (
+                    <SettingsInfoBox variant="warning">
+                      <Text style={styles.infoText}>
+                        {t('display.screensaver.lowBrightnessWarning')}
+                      </Text>
+                    </SettingsInfoBox>
+                  )}
+                </View>}
 
               {/* Screensaver Brightness - only when app manages brightness */}
               {brightnessManagementEnabled && VISIBILITY.showScreensaverBrightness  && (
