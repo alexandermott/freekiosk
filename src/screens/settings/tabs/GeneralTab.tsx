@@ -752,17 +752,17 @@ const GeneralTab: React.FC<GeneralTabProps> = ({
 
             {/* Silent Printing (USB ESC/POS, no dialog) */}
             {/* Don't show subsection divider if enable silent is the only option */}
-            {VISIBILITY.showSilentPrintEnableToggle && VISIBILITY.showWindowPrintEnableToggle && <View style={styles.subSection}>
+            {VISIBILITY.showSilentPrintEnableToggle || VISIBILITY.showWindowPrintEnableToggle && <View style={styles.subSection}>
 
               <Text style={styles.subSectionTitle}>{t('general.printing.silentTitle')}</Text>
-              <SettingsSwitch
+              {VISIBILITY.showSilentPrintEnableToggle && <SettingsSwitch
                 label={t('general.printing.silentEnable')}
                 hint={t('general.printing.silentEnableHint')}
                 value={silentPrintEnabled}
                 onValueChange={onSilentPrintEnabledChange}
-              />
+              />}
 
-              {silentPrintEnabled && (
+              {silentPrintEnabled && VISIBILITY.showSilentPrintToPrinterToggle && (
                 <SettingsSwitch
                   label={t('general.printing.silentWindowPrint')}
                   hint={t('general.printing.silentWindowPrintHint')}
@@ -786,12 +786,21 @@ const GeneralTab: React.FC<GeneralTabProps> = ({
             </View>}
             {/* Don't show a second Silent Print section if both are enabled */}
             {VISIBILITY.showSilentPrintEnableToggle && !VISIBILITY.showWindowPrintEnableToggle && <>
-              <SettingsSwitch
+              {VISIBILITY.showSilentPrintEnableToggle && <SettingsSwitch
                 label={t('general.printing.silentEnable')}
                 hint={t('general.printing.silentEnableHint')}
                 value={silentPrintEnabled}
                 onValueChange={onSilentPrintEnabledChange}
-              />
+              />}
+
+              {silentPrintEnabled && VISIBILITY.showSilentPrintToPrinterToggle && (
+                <SettingsSwitch
+                  label={t('general.printing.silentWindowPrint')}
+                  hint={t('general.printing.silentWindowPrintHint')}
+                  value={silentPrintWindowPrint}
+                  onValueChange={onSilentPrintWindowPrintChange}
+                />
+              )}
 
               {silentPrintEnabled && (
                 <EscPosPrinterSection

@@ -19,6 +19,7 @@ import SettingsInput from './SettingsInput';
 import SettingsSlider from './SettingsSlider';
 import SettingsSwitch from './SettingsSwitch';
 import UrlListEditor from './UrlListEditor';
+import { GENERAL_TAB_VISIBILITY_CONFIG as VISIBILITY } from '../../config/visibility';
 
 interface EscPosPrinterSectionProps {
   widthDots: number;
@@ -122,7 +123,7 @@ const EscPosPrinterSection: React.FC<EscPosPrinterSectionProps> = ({
 
   return (
     <>
-      <View style={styles.card}>
+      {VISIBILITY.showSilentPrintToPrinterDisplay && <View style={styles.card}>
         <View style={styles.statusRow}>
           <Icon
             name={state === 'ready' ? 'check-circle' : 'alert-circle'}
@@ -167,18 +168,18 @@ const EscPosPrinterSection: React.FC<EscPosPrinterSectionProps> = ({
             />
           )}
         </View>
-      </View>
+      </View>}
 
-      <SettingsInput
+      {VISIBILITY.showSilentDotsWidthField && <SettingsInput
         label={t('components.escPos.widthDots')}
         hint={t('components.escPos.widthDotsHint')}
         value={String(widthDots)}
         onChangeText={(text) => onWidthDotsChange(parseInt(text, 10) || 0)}
         placeholder={String(DEFAULT_ESC_POS_WIDTH_DOTS)}
         keyboardType="number-pad"
-      />
+      />}
 
-      <SettingsSlider
+      {VISIBILITY.showSilentFeedSlider && <SettingsSlider
         label={t('components.escPos.feedLines')}
         hint={t('components.escPos.feedLinesHint')}
         value={feedLines}
@@ -187,21 +188,21 @@ const EscPosPrinterSection: React.FC<EscPosPrinterSectionProps> = ({
         maximumValue={10}
         step={1}
         formatValue={(value) => t('components.escPos.feedLinesValue', { count: Math.round(value) })}
-      />
+      />}
 
-      <SettingsSwitch
+      {VISIBILITY.showSilentCutPaperToggle && <SettingsSwitch
         label={t('components.escPos.cut')}
         hint={t('components.escPos.cutHint')}
         value={cut}
         onValueChange={onCutChange}
-      />
+      />}
 
-      <SettingsSwitch
+      {VISIBILITY.showSilentRestrictOriginToggle && <SettingsSwitch
         label={t('components.escPos.restrictOrigins')}
         hint={t('components.escPos.restrictOriginsHint')}
         value={origins !== null}
         onValueChange={(enabled) => onOriginsChange(enabled ? [] : null)}
-      />
+      />}
 
       {origins !== null && (
         <UrlListEditor
@@ -214,20 +215,20 @@ const EscPosPrinterSection: React.FC<EscPosPrinterSectionProps> = ({
         />
       )}
 
-      <SettingsButton
+      {VISIBILITY.showSilentPrintTestPageToggle && <SettingsButton
         title={t('components.escPos.printTestPage')}
         icon="printer"
         variant="secondary"
         loading={printing}
         disabled={state === 'no_printer'}
         onPress={handleTestPage}
-      />
+      />}
 
-      <SettingsInfoBox variant="info">
+      {VISIBILITY.showSilentPrintInfo && <SettingsInfoBox variant="info">
         <Text style={styles.infoText}>
           {t('components.escPos.info')}
         </Text>
-      </SettingsInfoBox>
+      </SettingsInfoBox>}
     </>
   );
 };

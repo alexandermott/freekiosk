@@ -1,5 +1,7 @@
 // For hiding components/cards in settings menus
-// NOTE: not for use in states; these are constants that will permanently hide settings menu options
+// NOTE: not for use in states; these are constants that will permanently hide 
+//       settings menu options intended to prevent end-user from making breaking
+//       changes to pre-configured tablets
 
 // TODO: figure out device owner exclusive options for all tabs
 
@@ -68,12 +70,15 @@ export const GENERAL_TAB_VISIBILITY_CONFIG = {
   showWindowPrintEnableToggle: true,
   showWindowPrintDefaultPaperSize: true,
   showSilentPrintEnableToggle: true,
-  // TODO: silent print fields are in EscPosPrinterSection.tsx, not GeneralTab.tsx
-  showSilentWidthField: true,
-  showSilentFeedToggle: true,
+  // EscPosPrinterSection.tsx
+  showSilentPrintToPrinterToggle: true,
+  showSilentPrintToPrinterDisplay: true,
+  showSilentDotsWidthField: true,
   showSilentFeedSlider: true,
   showSilentCutPaperToggle: true,
   showSilentRestrictOriginToggle: true,
+  showSilentPrintTestPageToggle: true,
+  showSilentPrintInfo: true,
   /*** WebView Back Button */
   showWebViewBackButtonToggle: true,
   // TODO: position filters?
