@@ -21,7 +21,7 @@ import Icon from './Icon';
 import { StorageService } from '../utils/storage';
 import { httpServer } from '../utils/HttpServerModule';
 import { useTranslation } from 'react-i18next';
-import { WELCOME_SCREEN_VISIBILITY_CONFIG as VISIBILITY } from '../config/visibility';
+import { ADVANCED_TAB_VISIBILITY_CONFIG as VISIBILITY } from '../config/visibility';
 
 interface ApiSettingsSectionProps {
   onSettingsChanged?: () => void;
@@ -311,12 +311,12 @@ export const ApiSettingsSection: React.FC<ApiSettingsSectionProps> = ({
       title={t('components.apiSettings.title')}
       icon="api"
     >
-      <SettingsSwitch
+      {VISIBILITY.showRestApiEnableToggle && <SettingsSwitch
         label={t('components.apiSettings.enable')}
         value={apiEnabled}
         onValueChange={handleApiEnabledChange}
         icon="server-network"
-      />
+      />}
 
       {apiEnabled && (
         <>
@@ -346,7 +346,7 @@ export const ApiSettingsSection: React.FC<ApiSettingsSectionProps> = ({
           </View>
 
           {/* Port Setting */}
-          <SettingsInput
+          {VISIBILITY.showRestPortField && <SettingsInput
             label={t('components.apiSettings.port')}
             value={apiPort}
             onChangeText={handlePortChange}
@@ -354,10 +354,10 @@ export const ApiSettingsSection: React.FC<ApiSettingsSectionProps> = ({
             keyboardType="numeric"
             icon="numeric"
             hint={t('components.apiSettings.portHint')}
-          />
+          />}
 
           {/* API Key */}
-          <View style={styles.apiKeyContainer}>
+          {VISIBILITY.showRestApiKeyField && <View style={styles.apiKeyContainer}>
             <SettingsInput
               label={t('components.apiSettings.apiKey')}
               value={apiKey}
@@ -385,19 +385,19 @@ export const ApiSettingsSection: React.FC<ApiSettingsSectionProps> = ({
                 </TouchableOpacity>
               ) : null}
             </View>
-          </View>
+          </View>}
 
           {/* Allow Control */}
-          <SettingsSwitch
+          {VISIBILITY.showRestAllowRemoteControlToggle && <SettingsSwitch
             label={t('components.apiSettings.allowControl')}
             value={allowControl}
             onValueChange={handleAllowControlChange}
             icon="remote"
             hint={t('components.apiSettings.allowControlHint')}
-          />
+          />}
 
           {/* Camera rotation: photos (REST and MQTT) and the live stream */}
-          <SettingsInput
+          {VISIBILITY.showRestCameraRotationField && <SettingsInput
             label={t('components.apiSettings.cameraRotation')}
             value={streamRotate}
             onChangeText={handleStreamRotateChange}
@@ -405,28 +405,28 @@ export const ApiSettingsSection: React.FC<ApiSettingsSectionProps> = ({
             keyboardType="numeric"
             icon="rotate-right"
             hint={t('components.apiSettings.cameraRotationHint')}
-          />
+          />}
 
           {/* Live camera stream */}
-          <SettingsSwitch
+          {VISIBILITY.showRestLiveCameraToggle && <SettingsSwitch
             label={t('components.apiSettings.stream')}
             value={streamEnabled}
             onValueChange={handleStreamEnabledChange}
             icon="video"
             hint={t('components.apiSettings.streamHint')}
-          />
+          />}
 
           {streamEnabled && (
             <>
-              <SettingsSwitch
+              {VISIBILITY.showRestBackCameraToggle && <SettingsSwitch
                 label={t('components.apiSettings.streamBackCamera')}
                 value={streamCamera === 'back'}
                 onValueChange={(value) => handleStreamCameraChange(value ? 'back' : 'front')}
                 icon="camera-flip"
                 hint={t('components.apiSettings.streamBackCameraHint')}
-              />
+              />}
 
-              <SettingsInput
+              {VISIBILITY.showRestFpsField && <SettingsInput
                 label={t('components.apiSettings.streamFps')}
                 value={streamFps}
                 onChangeText={handleStreamFpsChange}
@@ -434,9 +434,9 @@ export const ApiSettingsSection: React.FC<ApiSettingsSectionProps> = ({
                 keyboardType="numeric"
                 icon="speedometer"
                 hint={t('components.apiSettings.streamFpsHint')}
-              />
+              />}
 
-              <SettingsInput
+              {VISIBILITY.showRestStreamQualityField && <SettingsInput
                 label={t('components.apiSettings.streamQuality')}
                 value={streamQuality}
                 onChangeText={handleStreamQualityChange}
@@ -444,9 +444,9 @@ export const ApiSettingsSection: React.FC<ApiSettingsSectionProps> = ({
                 keyboardType="numeric"
                 icon="quality-high"
                 hint={t('components.apiSettings.streamQualityHint')}
-              />
+              />}
 
-              <SettingsInput
+              {VISIBILITY.showRestStreamMaxWidthField && <SettingsInput
                 label={t('components.apiSettings.streamWidth')}
                 value={streamWidth}
                 onChangeText={handleStreamWidthChange}
@@ -454,13 +454,13 @@ export const ApiSettingsSection: React.FC<ApiSettingsSectionProps> = ({
                 keyboardType="numeric"
                 icon="arrow-expand-horizontal"
                 hint={t('components.apiSettings.streamWidthHint')}
-              />
+              />}
 
             </>
           )}
 
           {/* API Endpoints Info */}
-          <View style={styles.endpointsContainer}>
+          {VISIBILITY.showRestAvailableEndpoints && <View style={styles.endpointsContainer}>
             <Text style={styles.endpointsTitle}>{t('components.apiSettings.availableEndpoints')}</Text>
 
             <View style={styles.endpointCategory}>
@@ -484,15 +484,15 @@ export const ApiSettingsSection: React.FC<ApiSettingsSectionProps> = ({
                 <Text style={styles.endpoint}>{t('components.apiSettings.postRemoteEndpoints')}</Text>
               </View>
             )}
-          </View>
+          </View>}
 
           {/* Home Assistant Hint */}
-          <View style={styles.hintContainer}>
+          {VISIBILITY.showRestHomeAssistantRestfulInfo && <View style={styles.hintContainer}>
             <Icon name="home-assistant" size={20} color="#41BDF5" />
             <Text style={styles.hintText}>
               {t('components.apiSettings.haHint')}
             </Text>
-          </View>
+          </View>}
         </>
       )}
     </SettingsSection>

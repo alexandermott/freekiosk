@@ -3,6 +3,11 @@
 
 // TODO: figure out device owner exclusive options for all tabs
 
+// TODO: Dashboard tab config
+// TODO: Dynamically hide dashboard tab if dashboard mode is not enabled?
+
+// TODO: Proximity detect display settings (don't have capable device)
+
 export const TABS_VISIBILITY_CONFIG = {
   showGeneralTab: true,
   showDashboardTab: true, // true, //
@@ -19,7 +24,6 @@ export const WELCOME_SCREEN_VISIBILITY_CONFIG = {
   showTapHint: true,
 }
 
-// TODO: Media, external app exclusive options
 export const GENERAL_TAB_VISIBILITY_CONFIG = {
   /** Common Settings */
   showLanguageSelect: true,
@@ -125,11 +129,19 @@ export const GENERAL_TAB_VISIBILITY_CONFIG = {
   showMultiAppAppearanceResetButton: true,
 }
 
-// TODO: Dashboard tab config
 // TODO: Dynamically hide tab if dashboard mode is not enabled?
+/*
+  Card: icon size (no options to hide)
+  Card: tile pages
+    Switch: auto-hide nav bar
+      Slider: hide after seconds
+    Switch: swipe between tiles
+    Switch: keep tiles loaded
+  Card: start on (no options to hide)
+  Card: dashboard tiles (no options to hide)
+*/
 export const DASHBOARD_TAB_VISIBILITY_CONFIG = {}
 
-// TODO: Proximity detect (need capable device)
 export const DISPLAY_TAB_VISIBILITY_CONFIG = {
   /** Brightness Control */
   showBrightnessControlCard: true,
@@ -196,9 +208,43 @@ export const DISPLAY_TAB_VISIBILITY_CONFIG = {
   showKeyboardModeCard: true,
 };
 
-export const SECURITY_TAB_VISIBILITY_CONFIG = {};
+export const SECURITY_TAB_VISIBILITY_CONFIG = {
+  showReturnToSettingsInfo: true,
+  /** Lock Mode */
+  showLockModeCard: true,
+  /** AutoLaunch */
+  showAutoLaunchCard: true,
+  showAutoLaunchBootToggle: true,
+  showAutoLaunchHomeToggle: true,
+  /** Return to Settings */
+  showReturnToSettingsCard: true,
+  showReturnTapModeSelect: true,
+  showReturnTapCountField: true,
+  showReturnTapTimeoutField: true,
+  showTapButtonPositionSelect: true,
+  showTapButtonVisibilityToggle: true,
+  showVolumeControlToggle: true,
+  showVolumeControlSelect: true,
+  /** Touch Blocking */
+  showTouchBlockingCard: true,
+  /** URL Filtering */
+  showUrlFilteringCard: true,
+  showUrlFilteringToggle: true,
+  showUrlFilterAddPatternField: true,
+  showBlockedNotificationToggle: true,
+  showUrlFilteringInfo: true,
+  /** Lock Screen Controls */
+  showLockScreenControlsCard: true,
+  showLockScreenControlsToggle: true,
+  showLockScreenCotnrolsWifiToggle: true,
+  showLockScreenControlsBluetoothToggle: true,
+  showLockScreenControlsEmergencyToggle: true,
+  showLockScreenControlsAudioToggle: true,
+  showLockScreenControlsFlashlightToggle: true,
+  showLockScreenControlsBrightnessToggle: true,
+  showLockScreenControlsRotationToggle: true,
+};
 
-// TODO: ApiSettingsSection.tsx & MqttSettingsSection.tsx
 export const ADVANCED_TAB_VISIBILITY_CONFIG = {
   /*** Cloud Management */
   showCloudManagementCard: true,
@@ -211,6 +257,7 @@ export const ADVANCED_TAB_VISIBILITY_CONFIG = {
   showTrustedCertsCard: true,
   /*** REST API */
   showRestApiCard: true,
+  showRestApiEnableToggle: true,
   showRestPortField: true,
   showRestApiKeyField: true,
   showRestAllowRemoteControlToggle: true,
@@ -224,6 +271,7 @@ export const ADVANCED_TAB_VISIBILITY_CONFIG = {
   showRestHomeAssistantRestfulInfo: true,
   /*** MQTT */
   showMqttCard: true,
+  showMqttEnableToggle: true,
   showMqttBrokerUrlField: true,
   showMqttPortField: true,
   showMqttCredentials: true,
@@ -235,7 +283,14 @@ export const ADVANCED_TAB_VISIBILITY_CONFIG = {
   showMqttAllowRemoteControlToggle: true,
   showMqttAlwaysOnMotionDetectionToggle: true,
   showMqttPublishScreenshotToggle: true,
+  showMqttPublishScreenshotAutoToggle: true,
+  showMqttPublishScreenshotIntervalField: true,
+  showMqttPublishScreenshotQualityField: true,
+  showMqttPublishScreenshotMaxWidthField: true,
   showMqttPublishCameraSnapsToggle: true,
+  showMqttPublishCameraSnapsAutoToggle: true,
+  showMqttPublishCameraSnapsIntervalField: true,
+  showMqttPublishCameraSnapsQualityField: true,
   showMqttHomeAssistantAutoDiscoverInfo: true,
   /** Accessibility Service */
   showAccessibilityServiceCard: true,
@@ -256,56 +311,3 @@ export const ADVANCED_TAB_VISIBILITY_CONFIG = {
   showRemoveDeviceOwnerButton: true,
   showExitKioskModeButton: true,
 };
-
-/*
-## Security ##
-  Card: lock mode (no options to hide)
-  Card: auto launch
-    Switch: launch on boot
-    Switch: set as default
-  Card: return to settings
-    OptionList: tap type
-      Option: tap anywhere
-        Field: num. of taps
-        Field: detection timeout
-      Option: fixed button
-        Field: num. of taps
-        Field: detection timeout
-        OptionList: button position
-          Option: top left
-          Option: top right
-          Option: bottom left
-          Option: bottom right
-        Switch: show button
-      Option: corner taps
-    Switch: Volume button alt.
-      OptionList: volume control
-        Option: normal
-        Option: locked
-        Option: minimum
-          Field: min. vol. %
-  Card: touch blocking (no options to hide)
-  Card: URL filtering
-    _: Filter mode setup
-    Switch: Show blocked notification
-  Card lock screen controls:
-    Switch: enable (always show)
-      Switch: wifi
-      Switch: bluetooth
-      Switch: emergency call
-      Switch: audio controls
-      Switch: flashlight
-      Switch: brightness control
-      Switch: rotation lock
-
-// TODO: hide tab if not enabled?
-## Dashboard tab ##
-  Card: icon size (no options to hide)
-  Card: tile pages
-    Switch: auto-hide nav bar
-      Slider: hide after seconds
-    Switch: swipe between tiles
-    Switch: keep tiles loaded
-  Card: start on (no options to hide)
-  Card: dashboard tiles (no options to hide)
-*/
